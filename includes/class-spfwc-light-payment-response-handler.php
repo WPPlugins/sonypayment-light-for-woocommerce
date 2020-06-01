@@ -1,0 +1,196 @@
+<?php
+/**
+ * SPFWC_Payment_Response_Handler class.
+ *
+ * @package Sony Payment Services light for WooCommerce
+ * @since 1.0.0
+ */
+
+if( !defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class SPFWC_Payment_Response_Handler {
+
+	/**
+	 * Constructor.
+	 *
+	 */
+	public function __construct() {
+		add_action( 'woocommerce_api_wc_sonypayment', array( $this, 'response_handler' ) );
+	}
+
+	/**
+	 * Response handler.
+	 *
+	 */
+	public function response_handler() {
+
+		if( !isset( $_GET['wc-api'] ) || ( 'wc_sonypayment' !== $_GET['wc-api'] ) ) {
+			return;
+		}
+
+		try {
+			// Payment response
+			if( $this->is_valid_payment_notification() ) {
+				$settings = get_option( 'woocommerce_sonypayment-light_cvs_settings', array() );
+				if( $_REQUEST['MerchantId'] === $settings['merchant_id'] ) {
+					$response_data = wp_unslash( $_REQUEST );
+
+					$order_id = absint( $response_data['MerchantFree2'] );
+					$order = wc_get_order( $order_id );
+
+					if( isset( $response_data['CvsCd'] ) ) {
+						$cvs_name = spfwc_get_cvs_name( $response_data['CvsCd'] );
+						$message = sprintf( __( 'Payment completed in %s.', 'spfwc-light' ), $cvs_name );
+					} else {
+						$message = __( 'Payment is completed.', 'spfwc-light' );
+					}
+					$order->update_status( 'processing', $message );
+
+					$trans_code = $response_data['MerchantFree1'];
+					$response_data['OperateId'] = 'paid';
+					SPFWC_Payment_Logger::add_log( $response_data, $order_id, $trans_code );
+				}
+
+				header( 'HTTP/1.1 200 OK' );
+				exit;
+
+			} elseif( isset( $_REQUEST['EncryptValue'] ) ) {
+				$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
+
+				// 3D Secure Authentication response
+				if( 'yes' === $settings['three_d_secure'] ) {
+					$encrypt_value = SPFWC_SLN_Connection::get_decrypt_value_3dsecure( wp_unslash( $_REQUEST['EncryptValue'] ) );
+					if( !$encrypt_value ) {
+						throw new SPFWC_Exception( 'EncryptValue is empty.' );
+					}
+
+					parse_str( $encrypt_value, $response_data );
+					if( !$this->is_valid_3dsecure_response( $response_data ) ) {
+						throw new SPFWC_Exception( 'EncryptValue is invalid.' );
+					}
+
+					// Redirect to error page when authentication fails on (1) (8) (9).
+					if( 1 == $response_data['SecureResultCode'] || 8 == $response_data['SecureResultCode'] || 9 == $response_data['SecureResultCode'] ) {
+						$responsecd = explode( '|', $response_data['ResponseCd'] );
+						foreach( (array)$responsecd as $cd ) {
+							$response_data[$cd] = SPFWC_Payment_Message::response_message( $cd );
+						}
+						$localized_message = __( '3D Secure authentication failed.', 'spfwc-light' );
+						throw new SPFWC_Exception( print_r( $response_data, true ), $localized_message );
+					}
+
+					$post3d = WC()->session->get( 'post3d' );
+					if( $post3d ) :
+						WC()->session->__unset( 'post3d' );
+						?>
+						<!DOCTYPE html>
+						<html lang="ja">
+						<head>
+						<title></title>
+						</head>
+						<body onload="javascript:document.forms['redirectForm'].submit();">
+						<form action="<?php echo esc_url( wc_get_checkout_url() ); ?>" method="post" id="redirectForm">
+						<?php
+						// Revert POST values from SESSION.
+						foreach( (array)$post3d as $key => $value ) {
+							if( is_array( $value ) ) {
+								foreach( (array)$value as $k => $v ) {
+									echo '<input type="hidden" name="'.$key.'['.$k.']" value="'.$v.'" />'."\n";
+								}
+							} else {
+								echo '<input type="hidden" name="'.$key.'" value="'.$value.'" />'."\n";
+							}
+						}
+
+						// Send 3D Secure Authentication results.
+						if( isset( $response_data['EncodeXId3D'] ) ) {
+							echo '<input type="hidden" name="EncodeXId3D" value="'.$response_data['EncodeXId3D'].'" />'."\n";
+							echo '<input type="hidden" name="TransactionId3D" value="'.base64_decode( $response_data['EncodeXId3D'] ).'" />'."\n";
+						}
+						if( isset( $response_data['MessageVersionNo3D'] ) ) {
+							echo '<input type="hidden" name="MessageVersionNo3D" value="'.$response_data['MessageVersionNo3D'].'" />'."\n";
+						}
+						if( isset( $response_data['TransactionStatus3D'] ) ) {
+							echo '<input type="hidden" name="TransactionStatus3D" value="'.$response_data['TransactionStatus3D'].'" />'."\n";
+						}
+						if( isset( $response_data['CAVVAlgorithm3D'] ) ) {
+							echo '<input type="hidden" name="CAVVAlgorithm3D" value="'.$response_data['CAVVAlgorithm3D'].'" />'."\n";
+						}
+						if( isset( $response_data['ECI3D'] ) ) {
+							echo '<input type="hidden" name="ECI3D" value="'.$response_data['ECI3D'].'" />'."\n";
+						}
+						if( isset( $response_data['CAVV3D'] ) ) {
+							echo '<input type="hidden" name="CAVV3D" value="'.$response_data['CAVV3D'].'" />'."\n";
+						}
+						if( isset( $response_data['SecureResultCode'] ) ) {
+							echo '<input type="hidden" name="SecureResultCode" value="'.$response_data['SecureResultCode'].'" />'."\n";
+						}
+						?>
+						<?php // 3D Secure Authentication complete. ?>
+						<input type="hidden" name="done3d" value="1" />
+						<div class="wait_message" style="text-align: center; margin-top: 100px;"><?php esc_html_e( __( 'Please wait a moment.', 'spfwc-light' ) ); ?></div>
+						</form>
+						</body>
+						</html>
+						<?php
+					endif;
+					exit;
+				}
+			}
+
+		} catch( Exception $e ) {
+			wc_add_notice( $e->getLocalizedMessage(), 'error' );
+			SPFWC_Logger::add_log( 'Error: '.$e->getMessage() );
+
+			wp_die(
+				$e->getMessage(),
+				'Bad request',
+				array(
+					'response' => 400,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Checks if required items are set.
+	 *
+	 * @return bool
+	 */
+	public function is_valid_payment_notification() {
+
+		if( !isset( $_REQUEST['MerchantId'] ) || 
+			!isset( $_REQUEST['TransactionId'] ) || 
+			!isset( $_REQUEST['RecvNum'] ) || 
+			!isset( $_REQUEST['NyukinDate'] ) || 
+			!isset( $_REQUEST['MerchantFree1'] ) || 
+			!isset( $_REQUEST['MerchantFree2'] ) ) {
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Checks if required items are set.
+	 *
+	 * @return bool
+	 */
+	public function is_valid_3dsecure_response( $response_data = null ) {
+
+		if( null === $response_data ) {
+			return false;
+		}
+
+		if( !isset( $response_data['SecureResultCode'] ) || 
+			!isset( $response_data['ResponseCd'] ) ) {
+			return false;
+		}
+
+		return true;
+	}
+}
+
+new SPFWC_Payment_Response_Handler();

@@ -1,0 +1,89 @@
+=== Sony Payment Services light for WooCommerce ===
+Contributors: collne, sonypaymentservices
+Tags: credit card, payment, woocommerce, sonypayment
+Donate link: https://www.collne.com/
+Requires at least: 4.7
+Tested up to: 5.4
+Requires PHP: 5.6
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+
+== Description ==
+Sony Payment Services light for WooCommerce plugin allows you to accept Credit Cards, Convenience Stores, Pay-easy, E-money Payments via e-SCOTT Smart system Powered by Sony Payment Services.
+This plugin acts as an addon to add a payment method on WooCommerce checkout page.
+On the checkout page, our plugin connects to e-SCOTT Smart system.
+
+Sony Payment Services light for WooCommerce is currently only available for customers having their registered office in Japan.
+And available currency is only JPY.
+
+= The diffrence between "Sony Payment Services light for WooCommerce" and "Sony Payment Services Pro for WooCommerce" =
+1. Sony Payment Services light doesn't support a recurring payment.
+2. In Sony Payment Services light, you can't update the status and the amounts in the WooCommerce admin page. You must update them in each system.
+Note:Even if you stop using Sony Payment Services light for WooCommerce and install and enable Sony Payment Services pro for WooCommerce, you will not be able to use the features of the pro version.
+Please be sure to ask change your contract to Sony Payment Services.
+And these versions can't be activated and used at the same time.
+
+= About e-SCOTT Smart system =
+e-SCOTT Smart system is an online payment gateway Powered by Sony Payment Services that allows both individuals and businesses to accept payments over the Internet.
+The highest level of security of payments processed by e-SCOTT Smart system is verified by PCI DSS.
+System guarantees convenience and instant order execution. 
+
+Service: https://www.sonypaymentservices.jp/
+Privacy Policy: https://www.sonypaymentservices.jp/policy/
+
+In order to use this plugin you will need a merchant services account.
+Sony Payment Services offers merchant accounts. 
+Please go to the signup page by clicking the link below to create a new account.
+
+Signup page: https://form.sonypaymentservices.jp/input_woocommerce_light.html
+
+
+= Credit Card Payment =
+
+Either token payment(non-passage) type or external link type can be chosen for credit card payment.
+
+= Online Payment Collection Agency Service(Convenience Stores, Pay-easy, E-money Payments) =
+
+Online Payment Collection Agency Service is only available for legal entity.
+Your customers will choose the settlement type on the checkout page provided from Sony Payment Services.(Extrnal link type.) 
+Payment status automatically changed to "Paid" when the customers payments has been confirmed.
+
+
+== Installation ==
+
+= Minimum Requirements =
+
+* WooCommerce 3.0 or greater
+
+= Automatic installation =
+
+Automatic installation is the easiest option as WordPress handles the file transfers itself and you don't need to leave your web browser. To do an automatic install of Sony Payment Services light for WooCommerce, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
+
+In the search field type Sony Payment Services light for WooCommerce and click Search Plugins. Once you've found our plugin you can view details about it such as the the rating and description. Most importantly, of course, you can install it by simply clicking Install Now.
+
+= Manual installation =
+
+Download page
+https://ja.wordpress.org/plugins/sonypayment-light-for-woocommerce/
+
+1.Go to WordPress Plugins > Add New
+2.Click Upload Plugin Zip File
+3.Upload the zipped Sony Payment Services light for WooCommerce file and click "Upload Now"
+4.Go to Installed Plugins
+5.Activate the "Sony Payment Services light for WooCommerce"
+
+
+== Frequently Asked Questions ==
+
+= In case of convinience store payment, payment status doesn't change to "Paid" althogh the customers payments has been confirmed. =
+
+Please apply for "Payment result notification URL" to Sony Payment Services.
+If you already applied for it, please confirm that there are no mistakes.
+
+== Changelog ==
+
+= 1.0.0 - 2020-06-01 =
+* Feature - SonyPayment Credit Card Payment
+* Feature - SonyPayment Online Payment Collection Agency Service

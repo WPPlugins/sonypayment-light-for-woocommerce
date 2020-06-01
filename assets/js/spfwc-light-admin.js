@@ -1,0 +1,24 @@
+jQuery( function($) {
+
+	var spfwc_admin = {
+
+		init: function() {
+
+			if( $( '#woocommerce_sonypayment-light_cardmember' ).is( ':checked' ) ) {
+				$( '#woocommerce_sonypayment-light_always_save' ).closest( 'tr' ).show();
+			} else {
+				$( '#woocommerce_sonypayment-light_always_save' ).closest( 'tr' ).hide();
+			}
+
+			$( document ).on( 'change', '#woocommerce_sonypayment-light_cardmember', function() {
+				if( $( this ).is( ':checked' ) ) {
+					$( '#woocommerce_sonypayment-light_always_save' ).closest( 'tr' ).show();
+				} else {
+					$( '#woocommerce_sonypayment-light_always_save' ).closest( 'tr' ).hide();
+				}
+			});
+		}
+	};
+
+	spfwc_admin.init();
+});

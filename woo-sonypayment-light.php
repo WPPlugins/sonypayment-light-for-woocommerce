@@ -1,0 +1,32 @@
+<?php
+/**
+ * Plugin Name: Sony Payment Services light for WooCommerce
+ * Plugin URI: https://www.collne.com/sonypayment-light-for-woocommerce/
+ * Description: When using Sony Payment Services, the payment of credit card, convenience store, bank ATM, online banking will be available.
+ * Author: Collne Inc.
+ * Author URI: https://www.collne.com/
+ * Version: 1.0.0
+ * WC requires at least: 3.0
+ * WC tested up to: 4.1
+ * License: GNU General Public License v2.0
+ * License URI: http://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: spfwc-light
+ * Domain Path: /languages
+ */
+
+if( !defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'SPFWC_LIGHT_VERSION', '1.0.0.2006011' );
+define( 'SPFWC_LIGHT_PLUGIN_FILE', __FILE__ );
+define( 'SPFWC_LIGHT_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
+define( 'SPFWC_LIGHT_PLUGIN_URL', untrailingslashit( plugin_dir_url( __FILE__ ) ) );
+define( 'SPFWC_LIGHT_PLUGIN_BASENAME', untrailingslashit( plugin_basename( __FILE__ ) ) );
+
+if( !class_exists( 'Woo_SonyPayment_light' ) ) {
+	include_once( SPFWC_LIGHT_PLUGIN_DIR.'/includes/class-spfwc-light.php' );
+}
+
+global $spfwc_light;
+$spfwc_light = Woo_SonyPayment_light::get_instance();
