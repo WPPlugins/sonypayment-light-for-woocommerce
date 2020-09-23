@@ -6,7 +6,7 @@
  * @since 1.0.0
  */
 
-if( !defined( 'ABSPATH' ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
@@ -14,24 +14,22 @@ class WC_Payment_Support {
 
 	/**
 	 * Constructor.
-	 *
 	 */
 	public function __construct() {
 		$this->add_user_profile();
 		$this->add_kana_fields();
 
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
-		if( !empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) {
+		if ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) {
 			add_action( 'spfwc_delete_card_member', array( $this, 'delete_card_member' ), 10, 2 );
 		}
 	}
 
 	/**
 	 * Card member deletion processing in test mode.
-	 *
 	 */
 	public function delete_card_member( $param_list, $response ) {
-		if( 'K71' === $response['ResponseCd'] && isset( $response['MerchantFree3'] ) ) {
+		if ( 'K71' === $response['ResponseCd'] && isset( $response['MerchantFree3'] ) ) {
 			$customer_id = absint( $response['MerchantFree3'] );
 			delete_user_meta( $customer_id, '_spfwc_member_id' );
 			delete_user_meta( $customer_id, '_spfwc_member_pass' );
@@ -41,11 +39,10 @@ class WC_Payment_Support {
 	/**
 	 * Add card member information to edit user pages.
 	 * The administrator can delete the card member information of the user.
-	 *
 	 */
 	public function add_user_profile() {
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
-		if( ( isset( $settings['enabled'] ) && $settings['enabled'] !== 'no' ) &&
+		if ( ( isset( $settings['enabled'] ) && $settings['enabled'] !== 'no' ) &&
 			( isset( $settings['cardmember'] ) && $settings['cardmember'] === 'yes' ) ) {
 			add_action( 'show_user_profile', array( $this, 'add_card_member_fields' ), 11 );
 			add_action( 'edit_user_profile', array( $this, 'add_card_member_fields' ), 11 );
@@ -57,12 +54,11 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields.
 	 * Only when "Woo Commerce For Japan" is not effective.
-	 *
 	 */
 	public function add_kana_fields() {
 		$settings = get_option( 'woocommerce_sonypayment-light_cvs_settings', array() );
-		if( isset( $settings['enabled'] ) && $settings['enabled'] !== 'no' ) {
-			if( !get_option( 'wc4jp-yomigana' ) ) {
+		if ( isset( $settings['enabled'] ) && $settings['enabled'] !== 'no' ) {
+			if ( ! get_option( 'wc4jp-yomigana' ) ) {
 				add_filter( 'woocommerce_default_address_fields', array( $this, 'default_address_fields' ), 11 );
 				add_action( 'woocommerce_formatted_address_replacements', array( $this, 'address_replacements' ), 21, 2 );
 				add_filter( 'woocommerce_localisation_address_formats', array( $this, 'address_formats' ), 21 );
@@ -84,37 +80,37 @@ class WC_Payment_Support {
 	 */
 	public function add_card_member_fields( $user ) {
 
-		if( !current_user_can( 'manage_woocommerce' ) ) {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
 
 		$customer_id = $user->ID;
-		$member = new SPFWC_Card_Member( $customer_id );
-		$cardlast4 = '';
-		if( $member->is_card_member() ) {
+		$member      = new SPFWC_Card_Member( $customer_id );
+		$cardlast4   = '';
+		if ( $member->is_card_member() ) {
 			$response_member = $member->search_card_member();
-			if( 'OK' === $response_member['ResponseCd'] ) {
+			if ( 'OK' === $response_member['ResponseCd'] ) {
 				$cardlast4 = substr( $response_member['CardNo'], -4 );
 			}
-		?>
-		<h2><?php echo esc_html__( 'SonyPayment Card Member', 'spfwc-light' ); ?></h2>
+			?>
+		<h2><?php echo esc_html__( 'SonyPayment Card Member', 'sonypayment-light-for-woocommerce' ); ?></h2>
 		<table class="form-table" id="fieldset-sonypayment-card-member'">
-		<?php if( !empty( $cardlast4 ) ) : ?>
+			<?php if ( ! empty( $cardlast4 ) ) : ?>
 			<tr>
-				<th scope="row"><?php echo esc_html__( 'Last 4 digits of the saved card number', 'spfwc-light' ); ?></th>
+				<th scope="row"><?php echo esc_html__( 'Last 4 digits of the saved card number', 'sonypayment-light-for-woocommerce' ); ?></th>
 				<td><span id="sonypayment-card-member-cardlast4"><?php echo esc_html( $cardlast4 ); ?></span></td>
 			</tr>
 		<?php endif; ?>
 			<tr>
-				<th scope="row"><?php echo esc_html__( 'Delete the saved card member', 'spfwc-light' ); ?></th>
+				<th scope="row"><?php echo esc_html__( 'Delete the saved card member', 'sonypayment-light-for-woocommerce' ); ?></th>
 				<td>
-					<label for="sonypayment-card-member-delete"><input name="sonypayment_card_member_delete" type="checkbox" id="sonypayment-card-member-delete" value="false"><?php echo esc_html__( 'Delete a card member information registered in SonyPayment.', 'spfwc-light' ); ?></label>
+					<label for="sonypayment-card-member-delete"><input name="sonypayment_card_member_delete" type="checkbox" id="sonypayment-card-member-delete" value="false"><?php echo esc_html__( 'Delete a card member information registered in SonyPayment.', 'sonypayment-light-for-woocommerce' ); ?></label>
 					<br/>
-					<span class="description"><?php echo esc_html__( 'Don\'t delete in case of the sales isn\'t recorded or the subscription products is ongoing.', 'spfwc-light' ); ?></span>
+					<span class="description"><?php echo esc_html__( 'Don\'t delete in case of the sales isn\'t recorded or the subscription products is ongoing.', 'sonypayment-light-for-woocommerce' ); ?></span>
 				</td>
 			</tr>
 		</table>
-		<?php
+			<?php
 		}
 	}
 
@@ -125,18 +121,18 @@ class WC_Payment_Support {
 	 */
 	public function save_card_member_fields( $user_id ) {
 
-		if( isset( $_POST[ 'sonypayment_card_member_delete' ] ) ) {
+		if ( isset( $_POST['sonypayment_card_member_delete'] ) ) {
 			$member = new SPFWC_Card_Member( $user_id );
-			if( $member->is_card_member() ) {
+			if ( $member->is_card_member() ) {
 				// Delete of card member.
 				$response_member = $member->delete_card_member();
-				if( 'OK' !== $response_member['ResponseCd'] ) {
+				if ( 'OK' !== $response_member['ResponseCd'] ) {
 					$responsecd = explode( '|', $response_member['ResponseCd'] );
-					foreach( (array)$responsecd as $cd ) {
-						$response_member[$cd] = SPFWC_Payment_Message::response_message( $cd );
+					foreach ( (array) $responsecd as $cd ) {
+						$response_member[ $cd ] = SPFWC_Payment_Message::response_message( $cd );
 					}
-					$localized_message = __( 'Failed deleting card member.', 'spfwc-light' );
-					SPFWC_Logger::add_log( '[4MemDel] Error: '.print_r( $response_member, true ) );
+					$localized_message = __( 'Failed deleting card member.', 'sonypayment-light-for-woocommerce' );
+					SPFWC_Logger::add_log( '[4MemDel] Error: ' . print_r( $response_member, true ) );
 				}
 			}
 		}
@@ -150,21 +146,21 @@ class WC_Payment_Support {
 	public function default_address_fields( $fields ) {
 
 		$address_fields = array();
-		foreach( $fields as $key => $field ) {
-			if( strpos( $key, 'company' ) !== false ) {
+		foreach ( $fields as $key => $field ) {
+			if ( strpos( $key, 'company' ) !== false ) {
 				$address_fields['first_name_kana'] = array(
-					'label'    => __( 'First name (kana)', 'spfwc-light' ),
+					'label'    => __( 'First name (kana)', 'sonypayment-light-for-woocommerce' ),
 					'required' => false,
 					'class'    => array( 'form-row-first' ),
 				);
-				$address_fields['last_name_kana'] = array(
-					'label'    => __( 'Last name (kana)', 'spfwc-light' ),
+				$address_fields['last_name_kana']  = array(
+					'label'    => __( 'Last name (kana)', 'sonypayment-light-for-woocommerce' ),
 					'class'    => array( 'form-row-last' ),
 					'required' => false,
-					'clear'    => true
+					'clear'    => true,
 				);
 			}
-			$address_fields[$key] = $field;
+			$address_fields[ $key ] = $field;
 		}
 		return apply_filters( 'spfwc_default_address_fields', $address_fields, $fields );
 	}
@@ -177,7 +173,7 @@ class WC_Payment_Support {
 	 */
 	public function address_replacements( $fields, $args ) {
 		$fields['{first_name_kana}'] = ( isset( $args['first_name_kana'] ) ) ? $args['first_name_kana'] : '';
-		$fields['{last_name_kana}'] = ( isset( $args['last_name_kana'] ) ) ? $args['last_name_kana'] : '';
+		$fields['{last_name_kana}']  = ( isset( $args['last_name_kana'] ) ) ? $args['last_name_kana'] : '';
 		return apply_filters( 'spfwc_formatted_address_replacements', $fields );
 	}
 
@@ -194,13 +190,13 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields to myaccount address.
 	 *
-	 * @param array $address
+	 * @param array  $address
 	 * @param string $customer_id
 	 * @param string $address_type
 	 */
 	public function formatted_address( $address, $customer_id, $address_type ) {
-		$address['first_name_kana'] = get_user_meta( $customer_id, $address_type.'_first_name_kana', true );
-		$address['last_name_kana'] = get_user_meta( $customer_id, $address_type.'_last_name_kana', true );
+		$address['first_name_kana'] = get_user_meta( $customer_id, $address_type . '_first_name_kana', true );
+		$address['last_name_kana']  = get_user_meta( $customer_id, $address_type . '_last_name_kana', true );
 		return apply_filters( 'spfwc_my_account_my_address_formatted_address', $address, $customer_id, $address_type );
 	}
 
@@ -211,9 +207,9 @@ class WC_Payment_Support {
 	 * @param array $order
 	 */
 	public function billing_address( $address, $order ) {
-		$order_id = $order->get_id();
+		$order_id                   = $order->get_id();
 		$address['first_name_kana'] = get_post_meta( $order_id, '_billing_first_name_kana', true );
-		$address['last_name_kana'] = get_post_meta( $order_id, '_billing_last_name_kana', true );
+		$address['last_name_kana']  = get_post_meta( $order_id, '_billing_last_name_kana', true );
 		return apply_filters( 'spfwc_order_formatted_billing_address', $address, $order );
 	}
 
@@ -224,27 +220,27 @@ class WC_Payment_Support {
 	 * @param array $order
 	 */
 	public function shipping_address( $address, $order ) {
-		$order_id = $order->get_id();
+		$order_id                   = $order->get_id();
 		$address['first_name_kana'] = get_post_meta( $order_id, '_shipping_first_name_kana', true );
-		$address['last_name_kana'] = get_post_meta( $order_id, '_shipping_last_name_kana', true );
+		$address['last_name_kana']  = get_post_meta( $order_id, '_shipping_last_name_kana', true );
 		return apply_filters( 'spfwc_order_formatted_shipping_address', $address, $order );
 	}
 
 	/**
 	 * Add kana fields to order data.
 	 *
-	 * @param array $address
+	 * @param array  $address
 	 * @param string $address_type
-	 * @param array $order
+	 * @param array  $order
 	 */
 	public function get_order_address( $address, $address_type, $order ) {
 		$order_id = $order->get_id();
-		if( 'billing' === $address_type ) {
+		if ( 'billing' === $address_type ) {
 			$address['first_name_kana'] = get_post_meta( $order_id, '_billing_first_name_kana', true );
-			$address['last_name_kana'] = get_post_meta( $order_id, '_billing_last_name_kana', true );
+			$address['last_name_kana']  = get_post_meta( $order_id, '_billing_last_name_kana', true );
 		} else {
 			$address['first_name_kana'] = get_post_meta( $order_id, '_shipping_first_name_kana', true );
-			$address['last_name_kana'] = get_post_meta( $order_id, '_shipping_last_name_kana', true );
+			$address['last_name_kana']  = get_post_meta( $order_id, '_shipping_last_name_kana', true );
 		}
 		return apply_filters( 'spfwc_get_order_address', $address, $address_type, $order );
 	}
@@ -255,34 +251,34 @@ class WC_Payment_Support {
 	 * @param array $fields
 	 */
 	public function customer_meta_fields( $fields ) {
-		$customer_meta_fields = array();
+		$customer_meta_fields                     = array();
 		$customer_meta_fields['billing']['title'] = $fields['billing']['title'];
-		foreach( $fields['billing']['fields'] as $key => $field ) {
-			if( strpos( $key, 'company' ) !== false ) {
+		foreach ( $fields['billing']['fields'] as $key => $field ) {
+			if ( strpos( $key, 'company' ) !== false ) {
 				$customer_meta_fields['billing']['fields']['billing_first_name_kana'] = array(
-					'label' => __( 'First name kana', 'spfwc-light' ),
+					'label'       => __( 'First name kana', 'sonypayment-light-for-woocommerce' ),
 					'description' => '',
 				);
-				$customer_meta_fields['billing']['fields']['billing_last_name_kana'] = array(
-					'label' => __( 'Last name kana', 'spfwc-light' ),
+				$customer_meta_fields['billing']['fields']['billing_last_name_kana']  = array(
+					'label'       => __( 'Last name kana', 'sonypayment-light-for-woocommerce' ),
 					'description' => '',
 				);
 			}
-			$customer_meta_fields['billing']['fields'][$key] = $field;
+			$customer_meta_fields['billing']['fields'][ $key ] = $field;
 		}
 		$customer_meta_fields['shipping']['title'] = $fields['shipping']['title'];
-		foreach( $fields['shipping']['fields'] as $key => $field ) {
-			if( strpos( $key, 'company' ) !== false ) {
+		foreach ( $fields['shipping']['fields'] as $key => $field ) {
+			if ( strpos( $key, 'company' ) !== false ) {
 				$customer_meta_fields['shipping']['fields']['shipping_first_name_kana'] = array(
-					'label' => __( 'First name kana', 'spfwc-light' ),
+					'label'       => __( 'First name kana', 'sonypayment-light-for-woocommerce' ),
 					'description' => '',
 				);
-				$customer_meta_fields['shipping']['fields']['shipping_last_name_kana'] = array(
-					'label' => __( 'Last name kana', 'spfwc-light' ),
+				$customer_meta_fields['shipping']['fields']['shipping_last_name_kana']  = array(
+					'label'       => __( 'Last name kana', 'sonypayment-light-for-woocommerce' ),
 					'description' => '',
 				);
 			}
-			$customer_meta_fields['shipping']['fields'][$key] = $field;
+			$customer_meta_fields['shipping']['fields'][ $key ] = $field;
 		}
 		return apply_filters( 'spfwc_customer_meta_fields', $customer_meta_fields, $fields );
 	}
@@ -294,18 +290,18 @@ class WC_Payment_Support {
 	 */
 	public function admin_billing_fields( $fields ) {
 		$billing_fields = array();
-		foreach( $fields as $key => $field ) {
-			if( strpos( $key, 'company' ) !== false ) {
+		foreach ( $fields as $key => $field ) {
+			if ( strpos( $key, 'company' ) !== false ) {
 				$billing_fields['first_name_kana'] = array(
-					'label' => __( 'First name kana', 'spfwc-light' ),
-					'show' => false
+					'label' => __( 'First name kana', 'sonypayment-light-for-woocommerce' ),
+					'show'  => false,
 				);
-				$billing_fields['last_name_kana'] = array(
-					'label' => __( 'Last name kana', 'spfwc-light' ),
-					'show' => false
+				$billing_fields['last_name_kana']  = array(
+					'label' => __( 'Last name kana', 'sonypayment-light-for-woocommerce' ),
+					'show'  => false,
 				);
 			}
-			$billing_fields[$key] = $field;
+			$billing_fields[ $key ] = $field;
 		}
 		return apply_filters( 'spfwc_admin_billing_fields', $billing_fields, $fields );
 	}
@@ -317,18 +313,18 @@ class WC_Payment_Support {
 	 */
 	public function admin_shipping_fields( $fields ) {
 		$shipping_fields = array();
-		foreach( $fields as $key => $field ) {
-			if( strpos( $key, 'company' ) !== false ) {
+		foreach ( $fields as $key => $field ) {
+			if ( strpos( $key, 'company' ) !== false ) {
 				$shipping_fields['first_name_kana'] = array(
-					'label' => __( 'First name kana', 'spfwc-light' ),
-					'show' => false
+					'label' => __( 'First name kana', 'sonypayment-light-for-woocommerce' ),
+					'show'  => false,
 				);
-				$shipping_fields['last_name_kana'] = array(
-					'label' => __( 'Last name kana', 'spfwc-light' ),
-					'show' => false
+				$shipping_fields['last_name_kana']  = array(
+					'label' => __( 'Last name kana', 'sonypayment-light-for-woocommerce' ),
+					'show'  => false,
 				);
 			}
-			$shipping_fields[$key] = $field;
+			$shipping_fields[ $key ] = $field;
 		}
 		return apply_filters( 'spfwc_admin_shipping_fields', $shipping_fields, $fields );
 	}

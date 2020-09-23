@@ -421,6 +421,9 @@ msgstr "お支払いが完了しました。"
 msgid "Please wait a moment."
 msgstr "そのまましばらくお待ちください。"
 
+msgid "Failed to return from 3D secure authentication."
+msgstr "3Dセキュア認証からの復帰に失敗しました。"
+
 #: includes/class-spfwc-light-payment-gateway-cvs.php
 
 msgid "When you contract with Sony Payment Services, the payment of convenience store, bank ATM, online banking will be available. Note that sole proprietorship can not be accepted."

@@ -4,15 +4,15 @@ jQuery( function($) {
 
 		init: function() {
 
-			if( $( 'form.woocommerce-checkout' ).length ) {
+			if ( $( 'form.woocommerce-checkout' ).length ) {
 				this.form = $( 'form.woocommerce-checkout' );
 			}
 
 			$( document.body ).on( 'click', '#place_order', function() {
-				if( spfwc_payment.isSonyPaymentChosen() ) {
-					if( sonypayment_params.is_user_logged_in && sonypayment_params.cardmember && sonypayment_params.is_card_member ) {
+				if ( spfwc_payment.isSonyPaymentChosen() ) {
+					if ( sonypayment_params.is_user_logged_in && sonypayment_params.cardmember && sonypayment_params.is_card_member ) {
 						var card_member = spfwc_payment.getCardMemberOption();
-						if( card_member == 'saved' ) {
+						if ( card_member == 'saved' ) {
 							$( '<input>', {
 								type: 'hidden',
 								name: 'woocommerce_checkout_place_order',
@@ -20,7 +20,7 @@ jQuery( function($) {
 							}).appendTo( this.form );
 							this.form.submit();
 							return false;
-						} else if( card_member == 'unsaved' || card_member == 'change' ) {
+						} else if ( card_member == 'unsaved' || card_member == 'change' ) {
 							spfwc_payment.getToken();
 							return false;
 						} else {
@@ -36,11 +36,11 @@ jQuery( function($) {
 		},
 
 		isSonyPaymentChosen: function() {
-			return $( '#payment_method_sonypayment-light' ).is( ':checked' );
+			return $( '#payment_method_sonypayment-light' ).prop( 'checked' );
 		},
 
 		isSonyPaymentCvsChosen: function() {
-			return $( '#payment_method_sonypayment-light_cvs' ).is( ':checked' );
+			return $( '#payment_method_sonypayment-light_cvs' ).prop( 'checked' );
 		},
 
 		getCardMemberOption: function() {
@@ -67,13 +67,13 @@ jQuery( function($) {
 
 		getPayType: function() {
 			var paytype = '01';
-			if( ! $( '#sonypayment-light-card-paytype-default' ).prop( 'disabled' ) ) {
+			if ( ! $( '#sonypayment-light-card-paytype-default' ).prop( 'disabled' ) ) {
 				paytype = $( '#sonypaymen-lightt-card-paytype-default option:selected' ).val();
-			} else if( ! $( '#sonypayment-light-card-paytype-4535' ).prop( 'disabled' ) ) {
+			} else if ( ! $( '#sonypayment-light-card-paytype-4535' ).prop( 'disabled' ) ) {
 				paytype = $( '#sonypayment-light-card-paytype-4535 option:selected' ).val();
-			} else if( ! $( '#sonypayment-light-card-paytype-37' ).prop( 'disabled' ) ) {
+			} else if ( ! $( '#sonypayment-light-card-paytype-37' ).prop( 'disabled' ) ) {
 				paytype = $( '#sonypayment-light-card-paytype-37 option:selected' ).val();
-			} else if( ! $( '#sonypayment-light-card-paytype-36' ).prop( 'disabled' ) ) {
+			} else if ( ! $( '#sonypayment-light-card-paytype-36' ).prop( 'disabled' ) ) {
 				paytype = $( '#sonypayment-light-card-paytype-36 option:selected' ).val();
 			}
 			return paytype;
@@ -83,21 +83,21 @@ jQuery( function($) {
 			spfwc_payment.block();
 
 			var error_message = '';
-			if( '' == $( '#sonypayment-light-card-number' ).val() ) {
+			if ( '' == $( '#sonypayment-light-card-number' ).val() ) {
 				error_message += '<li>' + sonypayment_params.message.error_card_number + '</li>';
 			}
-			if( '' == $( '#sonypayment-light-card-expmm' ).val() ) {
+			if ( '' == $( '#sonypayment-light-card-expmm' ).val() ) {
 				error_message += '<li>' + sonypayment_params.message.error_card_expmm + '</li>';
 			}
-			if( '' == $( '#sonypayment-light-card-expyy' ).val() ) {
+			if ( '' == $( '#sonypayment-light-card-expyy' ).val() ) {
 				error_message += '<li>' + sonypayment_params.message.error_card_expyy + '</li>';
 			}
-			if( $( '#sonypayment-light-card-seccd' ).val() != undefined ) {
-				if( '' == $( '#sonypayment-light-card-seccd' ).val() ) {
+			if ( $( '#sonypayment-light-card-seccd' ).val() != undefined ) {
+				if ( '' == $( '#sonypayment-light-card-seccd' ).val() ) {
 					error_message += '<li>' + sonypayment_params.message.error_card_seccd + '</li>';
 				}
 			}
-			if( error_message.length > 0 ) {
+			if ( error_message.length > 0 ) {
 				spfwc_payment.submit_error( '<div class="woocommerce-error">' + error_message + '</div>' );
 				return false;
 			}
@@ -125,12 +125,12 @@ jQuery( function($) {
 			var scrollElement = $( '.woocommerce-NoticeGroup-updateOrderReview, .woocommerce-NoticeGroup-checkout' ),
 				isSmoothScrollSupported = 'scrollBehavior' in document.documentElement.style;
 
-			if( ! scrollElement.length ) {
+			if ( ! scrollElement.length ) {
 				scrollElement = $( '.form.checkout' );
 			}
 
-			if( scrollElement.length ) {
-				if( isSmoothScrollSupported ) {
+			if ( scrollElement.length ) {
+				if ( isSmoothScrollSupported ) {
 					scrollElement[0].scrollIntoView({
 						behavior: 'smooth'
 					});

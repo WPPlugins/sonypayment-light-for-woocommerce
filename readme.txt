@@ -3,9 +3,9 @@ Contributors: collne, sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
 Donate link: https://www.collne.com/
 Requires at least: 4.7
-Tested up to: 5.4
-Requires PHP: 5.6
-Stable tag: 1.0.0
+Tested up to: 5.5
+Requires PHP: 7.0 - 7.3
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,9 +21,6 @@ And available currency is only JPY.
 = The diffrence between "Sony Payment Services light for WooCommerce" and "Sony Payment Services Pro for WooCommerce" =
 1. Sony Payment Services light doesn't support a recurring payment.
 2. In Sony Payment Services light, you can't update the status and the amounts in the WooCommerce admin page. You must update them in each system.
-Note:Even if you stop using Sony Payment Services light for WooCommerce and install and enable Sony Payment Services pro for WooCommerce, you will not be able to use the features of the pro version.
-Please be sure to ask change your contract to Sony Payment Services.
-And these versions can't be activated and used at the same time.
 
 = About e-SCOTT Smart system =
 e-SCOTT Smart system is an online payment gateway Powered by Sony Payment Services that allows both individuals and businesses to accept payments over the Internet.
@@ -56,6 +53,7 @@ Payment status automatically changed to "Paid" when the customers payments has b
 = Minimum Requirements =
 
 * WooCommerce 3.0 or greater
+* PHP 7.0 or greater
 
 = Automatic installation =
 
@@ -83,6 +81,14 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.0.1 - 2020-09-23 =
+* Update - WordPress tested up to 5.5
+* Update - WC tested up to 4.5
+* Fix - Fixed the bug that the input field does not appear when the "Set Payment Charges" is checked.
+* Fix - Fixed the bug that a payment error is caused when failing to recover from the 3D secure authentication screen.
+* Fix - Changed the text domain to "sonypayment-light-for-woocommerce".
+* Fix - Fixed the sanitization.
 
 = 1.0.0 - 2020-06-01 =
 * Feature - SonyPayment Credit Card Payment

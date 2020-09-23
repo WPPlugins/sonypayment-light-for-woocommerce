@@ -4,7 +4,7 @@ jQuery( function($) {
 
 		init: function() {
 
-			if( $( 'form.spfwc-edit-cardmember-form' ).length ) {
+			if ( $( 'form.spfwc-edit-cardmember-form' ).length ) {
 				this.form = $( 'form.spfwc-edit-cardmember-form' );
 			}
 
@@ -15,7 +15,7 @@ jQuery( function($) {
 			});
 
 			$( document ).on( 'click', '#delete-cardmember', function() {
-				if( ! window.confirm( sonypayment_params.message.confirm_delete ) ) {
+				if ( ! window.confirm( sonypayment_params.message.confirm_delete ) ) {
 					return false;
 				}
 				$( '#edit-cardmember-action' ).val( 'delete_cardmember' );
@@ -44,21 +44,21 @@ jQuery( function($) {
 			spfwc_myaccount.block();
 
 			var error_message = '';
-			if( '' == $( '#sonypayment-card-number' ).val() ) {
+			if ( '' == $( '#sonypayment-card-number' ).val() ) {
 				error_message += '<li>' + sonypayment_params.message.error_card_number + '</li>';
 			}
-			if( '' == $( '#sonypayment-card-expmm' ).val() ) {
+			if ( '' == $( '#sonypayment-card-expmm' ).val() ) {
 				error_message += '<li>' + sonypayment_params.message.error_card_expmm + '</li>';
 			}
-			if( '' == $( '#sonypayment-card-expyy' ).val() ) {
+			if ( '' == $( '#sonypayment-card-expyy' ).val() ) {
 				error_message += '<li>' + sonypayment_params.message.error_card_expyy + '</li>';
 			}
-			if( $( '#sonypayment-card-seccd' ).val() != undefined ) {
-				if( '' == $( '#sonypayment-card-seccd' ).val() ) {
+			if ( $( '#sonypayment-card-seccd' ).val() != undefined ) {
+				if ( '' == $( '#sonypayment-card-seccd' ).val() ) {
 					error_message += '<li>' + sonypayment_params.message.error_card_seccd + '</li>';
 				}
 			}
-			if( error_message.length > 0 ) {
+			if ( error_message.length > 0 ) {
 				spfwc_myaccount.submit_error( '<div class="woocommerce-error">' + error_message + '</div>' );
 				return false;
 			}
@@ -85,12 +85,12 @@ jQuery( function($) {
 			var scrollElement = $( '.woocommerce-NoticeGroup-updateOrderReview, .woocommerce-NoticeGroup-myaccount' ),
 				isSmoothScrollSupported = 'scrollBehavior' in document.documentElement.style;
 
-			if( ! scrollElement.length ) {
+			if ( ! scrollElement.length ) {
 				scrollElement = $( '.form.myaccount' );
 			}
 
-			if( scrollElement.length ) {
-				if( isSmoothScrollSupported ) {
+			if ( scrollElement.length ) {
+				if ( isSmoothScrollSupported ) {
 					scrollElement[0].scrollIntoView({
 						behavior: 'smooth'
 					});

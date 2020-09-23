@@ -16,7 +16,7 @@ jQuery( document ).ready( function($) {
 		getAjaxURL: function( endpoint ) {
 			return sonypayment_request_params.ajax_url
 				.toString()
-				.replace( '%%endpoint%%', 'spfwc_'+endpoint );
+				.replace( '%%endpoint%%', 'spfwc_' + endpoint );
 		},
 
 		getCardMember: function() {
@@ -29,7 +29,7 @@ jQuery( document ).ready( function($) {
 					customer_id: sonypayment_request_params.customer_id
 				}
 			}).done( function( retVal ) {
-				if( 'success' == retVal.status ) {
+				if ( 'success' == retVal.status ) {
 					$( '#sonypayment-card-member-option-saved' ).prop( 'checked', true );
 					$( '#sonypayment-card-member-cardlast4' ).text( retVal.cardlast4 );
 					spfwc_request.changePayType( retVal.cardfirst4 );
@@ -41,7 +41,7 @@ jQuery( document ).ready( function($) {
 		},
 
 		paymentMethodSelected: function() {
-			if( $( '#payment_method_sonypayment-light' ).is( ':checked' ) && sonypayment_request_params.customer_id.length > 0 ) {
+			if ( $( '#payment_method_sonypayment-light' ).prop( 'checked' ) && sonypayment_request_params.customer_id.length > 0 ) {
 				spfwc_request.getCardMember();
 			}
 		},
@@ -49,30 +49,29 @@ jQuery( document ).ready( function($) {
 		changePayType: function( cnum ) {
 			var first_c = cnum.substr( 0, 1 );
 			var second_c = cnum.substr( 1, 1 );
-			if( '4' == first_c || '5' == first_c || ( '3' == first_c && '5' == second_c ) ) {
-				$( '#sonypayment-card-paytype-default' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-				$( '#sonypayment-card-paytype-4535' ).removeAttr( 'disabled' ).css( 'display', 'inline' );
-				$( '#sonypayment-card-paytype-37' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-				$( '#sonypayment-card-paytype-36' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-			} else if( '3' == first_c && '6' == second_c ) {
-				$( '#sonypayment-card-paytype-default' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-				$( '#sonypayment-card-paytype-4535' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-				$( '#sonypayment-card-paytype-37' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-				$( '#sonypayment-card-paytype-36' ).removeAttr( 'disabled' ).css( 'display', 'inline' );
-			} else if( '3' == first_c && '7' == second_c ) {
-				$( '#sonypayment-card-paytype-default' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-				$( '#sonypayment-card-paytype-4535' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-				$( '#sonypayment-card-paytype-37' ).removeAttr( 'disabled' ).css( 'display', 'inline' );
-				$( '#sonypayment-card-paytype-36' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
+			if ( '4' == first_c || '5' == first_c || ( '3' == first_c && '5' == second_c ) ) {
+				$( '#sonypayment-card-paytype-default' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-4535' ).prop( 'disabled', false ).css( 'display', 'inline' );
+				$( '#sonypayment-card-paytype-37' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-36' ).prop( 'disabled', true ).css( 'display', 'none' );
+			} else if ( '3' == first_c && '6' == second_c ) {
+				$( '#sonypayment-card-paytype-default' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-4535' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-37' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-36' ).prop( 'disabled', false ).css( 'display', 'inline' );
+			} else if ( '3' == first_c && '7' == second_c ) {
+				$( '#sonypayment-card-paytype-default' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-4535' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-37' ).prop( 'disabled', false ).css( 'display', 'inline' );
+				$( '#sonypayment-card-paytype-36' ).prop( 'disabled', true ).css( 'display', 'none' );
 			} else {
-				$( '#sonypayment-card-paytype-default' ).removeAttr( 'disabled' ).css( 'display', 'inline' );
-				$( '#sonypayment-card-paytype-4535' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-				$( '#sonypayment-card-paytype-37' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
-				$( '#sonypayment-card-paytype-36' ).attr( 'disabled', 'disabled' ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-default' ).prop( 'disabled', false ).css( 'display', 'inline' );
+				$( '#sonypayment-card-paytype-4535' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-37' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-card-paytype-36' ).prop( 'disabled', true ).css( 'display', 'none' );
 			}
 		}
 	};
 
 	spfwc_request.init();
-
 });

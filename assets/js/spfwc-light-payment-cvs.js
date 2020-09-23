@@ -4,19 +4,19 @@ jQuery( function($) {
 
 		init: function() {
 
-			if( $( 'form.woocommerce-checkout' ).length ) {
+			if ( $( 'form.woocommerce-checkout' ).length ) {
 				this.form = $( 'form.woocommerce-checkout' );
 			}
 
 			$( document.body ).on( 'click', '#place_order', function() {
-				if( spfwc_payment_cvs.isSonyPaymentCvsChosen() ) {
+				if ( spfwc_payment_cvs.isSonyPaymentCvsChosen() ) {
 					return spfwc_payment_cvs.checkKanaFields();
 				}
 			});
 		},
 
 		isSonyPaymentCvsChosen: function() {
-			return $( '#payment_method_sonypayment-light_cvs' ).is( ':checked' );
+			return $( '#payment_method_sonypayment-light_cvs' ).prop( 'checked' );
 		},
 
 		block: function() {
@@ -39,17 +39,17 @@ jQuery( function($) {
 
 		checkKanaFields: function() {
 			var error_message = '';
-			if( $( '#billing_last_name_kana' ).val() != undefined ) {
-				if( '' == $( '#billing_last_name_kana' ).val() ) {
+			if ( $( '#billing_last_name_kana' ).val() != undefined ) {
+				if ( '' == $( '#billing_last_name_kana' ).val() ) {
 					error_message += '<li>' + sonypayment_cvs_params.message.error_billing_last_name_kana + '</li>';
 				}
 			}
-			if( $( '#billing_first_name_kana' ).val() != undefined ) {
-				if( '' == $( '#billing_first_name_kana' ).val() ) {
+			if ( $( '#billing_first_name_kana' ).val() != undefined ) {
+				if ( '' == $( '#billing_first_name_kana' ).val() ) {
 					error_message += '<li>' + sonypayment_cvs_params.message.error_billing_first_name_kana + '</li>';
 				}
 			}
-			if( error_message.length > 0 ) {
+			if ( error_message.length > 0 ) {
 				spfwc_payment_cvs.submit_error( '<div class="woocommerce-error">' + error_message + '</div>' );
 				return false;
 			}
@@ -71,12 +71,12 @@ jQuery( function($) {
 			var scrollElement = $( '.woocommerce-NoticeGroup-updateOrderReview, .woocommerce-NoticeGroup-checkout' ),
 				isSmoothScrollSupported = 'scrollBehavior' in document.documentElement.style;
 
-			if( ! scrollElement.length ) {
+			if ( ! scrollElement.length ) {
 				scrollElement = $( '.form.checkout' );
 			}
 
-			if( scrollElement.length ) {
-				if( isSmoothScrollSupported ) {
+			if ( scrollElement.length ) {
+				if ( isSmoothScrollSupported ) {
 					scrollElement[0].scrollIntoView({
 						behavior: 'smooth'
 					});

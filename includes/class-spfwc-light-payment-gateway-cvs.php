@@ -7,7 +7,7 @@
  * @since 1.0.0
  */
 
-if( !defined( 'ABSPATH' ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
@@ -15,14 +15,13 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Constructor for the gateway.
-	 *
 	 */
 	public function __construct() {
-		$this->id                   = 'sonypayment-light_cvs';
-		$this->has_fields           = true;
-		$this->method_title         = __( 'SonyPayment Online Payment Collection Agency Service', 'spfwc-light' );
-		$this->method_description   = __( 'When you contract with Sony Payment Services, the payment of convenience store, bank ATM, online banking will be available. Note that sole proprietorship can not be accepted.', 'spfwc-light' );
-		$this->supports             = array(
+		$this->id                 = 'sonypayment-light_cvs';
+		$this->has_fields         = true;
+		$this->method_title       = __( 'SonyPayment Online Payment Collection Agency Service', 'sonypayment-light-for-woocommerce' );
+		$this->method_description = __( 'When you contract with Sony Payment Services, the payment of convenience store, bank ATM, online banking will be available. Note that sole proprietorship can not be accepted.', 'sonypayment-light-for-woocommerce' );
+		$this->supports           = array(
 			'products',
 			'refunds',
 		);
@@ -34,22 +33,22 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 		$this->init_settings();
 
 		// Define user set variables.
-		$this->enabled              = $this->get_option( 'enabled' );
-		$this->title                = $this->get_option( 'title' );
-		$this->description          = $this->get_option( 'description' );
-		$this->testmode             = 'yes' === $this->get_option( 'testmode' );
-		$this->merchant_id          = $this->get_option( 'merchant_id' );
-		$this->merchant_pass        = $this->get_option( 'merchant_pass' );
-		$this->paylimit             = $this->get_option( 'paylimit' );
-		$this->settlement_fee       = 'yes' === $this->get_option( 'settlement_fee' );
-		$this->logging              = 'yes' === $this->get_option( 'logging', 'yes' );
+		$this->enabled        = $this->get_option( 'enabled' );
+		$this->title          = $this->get_option( 'title' );
+		$this->description    = $this->get_option( 'description' );
+		$this->testmode       = 'yes' === $this->get_option( 'testmode' );
+		$this->merchant_id    = $this->get_option( 'merchant_id' );
+		$this->merchant_pass  = $this->get_option( 'merchant_pass' );
+		$this->paylimit       = $this->get_option( 'paylimit' );
+		$this->settlement_fee = 'yes' === $this->get_option( 'settlement_fee' );
+		$this->logging        = 'yes' === $this->get_option( 'logging', 'yes' );
 
-		$this->order_button_text = __( 'Continue to payment', 'spfwc-light' );
+		$this->order_button_text = __( 'Continue to payment', 'sonypayment-light-for-woocommerce' );
 
 		// Hooks.
 		add_action( 'wp_enqueue_scripts', array( $this, 'payment_scripts' ) );
-		add_action( 'woocommerce_update_options_payment_gateways_'.$this->id, array( $this, 'process_admin_options' ) );
-	    add_action( 'woocommerce_email_after_order_table', array( $this, 'email_payment_detail' ), 10, 4 );
+		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
+		add_action( 'woocommerce_email_after_order_table', array( $this, 'email_payment_detail' ), 10, 4 );
 	}
 
 	/**
@@ -64,43 +63,41 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Admin save options.
-	 *
 	 */
 	public function admin_options() {
 
-		if( $this->is_valid_for_use() ) {
+		if ( $this->is_valid_for_use() ) {
 			parent::admin_options();
 		} else {
 			?>
-			<div class="inline error"><p><strong><?php echo esc_html__( 'Gateway disabled', 'spfwc-light' ); ?></strong>: <?php echo esc_html__( 'SonyPayment does not support your store currency.', 'spfwc-light' ); ?></p></div>
+			<div class="inline error"><p><strong><?php echo esc_html__( 'Gateway disabled', 'sonypayment-light-for-woocommerce' ); ?></strong>: <?php echo esc_html__( 'SonyPayment does not support your store currency.', 'sonypayment-light-for-woocommerce' ); ?></p></div>
 			<?php
 		}
 	}
 
 	/**
 	 * Save settings.
-	 *
 	 */
 	public function process_admin_options() {
 		global $current_section;
 
-		if( $this->id == $current_section ) {
+		if ( $this->id == $current_section ) {
 			parent::process_admin_options();
 
 			$settings = get_option( 'woocommerce_sonypayment-light_cvs_settings', array() );
-			if( ( isset( $settings['settlement_fee'] ) && 'yes' === $settings['settlement_fee'] ) &&
+			if ( ( isset( $settings['settlement_fee'] ) && 'yes' === $settings['settlement_fee'] ) &&
 				isset( $_POST['cvs_amount_from'] ) && isset( $_POST['cvs_amount_to'] ) && isset( $_POST['cvs_fee'] ) ) {
 
 				$cvs_amount_from = wc_clean( wp_unslash( $_POST['cvs_amount_from'] ) );
-				$cvs_amount_to = wc_clean( wp_unslash( $_POST['cvs_amount_to'] ) );
-				$cvs_fee = wc_clean( wp_unslash( $_POST['cvs_fee'] ) );
+				$cvs_amount_to   = wc_clean( wp_unslash( $_POST['cvs_amount_to'] ) );
+				$cvs_fee         = wc_clean( wp_unslash( $_POST['cvs_fee'] ) );
 
 				$settlement_fees = array();
-				foreach( (array)$cvs_fee as $i => $value ) {
-					$settlement_fees[$i] = array(
-						'amount_from' => $cvs_amount_from[$i],
-						'amount_to' => $cvs_amount_to[$i],
-						'fee' => $cvs_fee[$i],
+				foreach ( (array) $cvs_fee as $i => $value ) {
+					$settlement_fees[ $i ] = array(
+						'amount_from' => $cvs_amount_from[ $i ],
+						'amount_to'   => $cvs_amount_to[ $i ],
+						'fee'         => $cvs_fee[ $i ],
 					);
 				}
 				update_option( 'spfwc_cvs_settlement_fees', $settlement_fees );
@@ -115,7 +112,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 	 */
 	public function is_valid_setting() {
 
-		if( empty( $this->merchant_id ) || empty( $this->merchant_pass ) ) {
+		if ( empty( $this->merchant_id ) || empty( $this->merchant_pass ) ) {
 			return false;
 		}
 		return true;
@@ -128,7 +125,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 	 */
 	public function is_available() {
 
-		if( !$this->is_valid_setting() ) {
+		if ( ! $this->is_valid_setting() ) {
 			return false;
 		}
 		return parent::is_available();
@@ -136,81 +133,81 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Initialise gateway settings form fields.
-	 *
 	 */
 	public function init_form_fields() {
 
-		$this->form_fields = apply_filters( 'spfwc_gateway_settings_cvs',
+		$this->form_fields = apply_filters(
+			'spfwc_gateway_settings_cvs',
 			array(
-				'enabled' => array(
-					'title'       => __( 'Enable/Disable', 'spfwc-light' ),
-					'type'        => 'checkbox',
-					'label'       => __( 'Enable SonyPayment Online Payment Collection Agency Service', 'spfwc-light' ),
-					'default'     => 'no',
+				'enabled'              => array(
+					'title'   => __( 'Enable/Disable', 'sonypayment-light-for-woocommerce' ),
+					'type'    => 'checkbox',
+					'label'   => __( 'Enable SonyPayment Online Payment Collection Agency Service', 'sonypayment-light-for-woocommerce' ),
+					'default' => 'no',
 				),
-				'title' => array(
-					'title'       => __( 'Title', 'spfwc-light' ),
+				'title'                => array(
+					'title'       => __( 'Title', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'This controls the title which the user sees during checkout.', 'spfwc-light' ),
-					'default'     => __( 'Convenience store / Electronic money / Pay-easy', 'spfwc-light' ),
+					'description' => __( 'This controls the title which the user sees during checkout.', 'sonypayment-light-for-woocommerce' ),
+					'default'     => __( 'Convenience store / Electronic money / Pay-easy', 'sonypayment-light-for-woocommerce' ),
 					'desc_tip'    => true,
 				),
-				'description' => array(
-					'title'       => __( 'Description', 'spfwc-light' ),
+				'description'          => array(
+					'title'       => __( 'Description', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
 					'desc_tip'    => true,
-					'description' => __( 'This controls the description which the user sees during checkout.', 'spfwc-light' ),
-					'default'     => __( 'Pay by convenience store / Electronic money / Pay-easy', 'spfwc-light' ),
+					'description' => __( 'This controls the description which the user sees during checkout.', 'sonypayment-light-for-woocommerce' ),
+					'default'     => __( 'Pay by convenience store / Electronic money / Pay-easy', 'sonypayment-light-for-woocommerce' ),
 				),
-				'testmode' => array(
-					'title'       => __( 'Test mode', 'spfwc-light' ),
+				'testmode'             => array(
+					'title'       => __( 'Test mode', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'checkbox',
-					'label'       => __( 'Enable Test mode', 'spfwc-light' ),
+					'label'       => __( 'Enable Test mode', 'sonypayment-light-for-woocommerce' ),
 					'default'     => 'yes',
-					'description' => __( 'Connect to test environment and run in test mode.', 'spfwc-light' ),
+					'description' => __( 'Connect to test environment and run in test mode.', 'sonypayment-light-for-woocommerce' ),
 				),
-				'merchant_id' => array(
-					'title'       => __( 'Merchant ID', 'spfwc-light' ),
+				'merchant_id'          => array(
+					'title'       => __( 'Merchant ID', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Merchant ID\' (single-byte numbers only) issued from Sony Payment Services.', 'spfwc-light' ),
+					'description' => __( 'Enter \'Merchant ID\' (single-byte numbers only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
 					'desc_tip'    => true,
 					'placeholder' => '',
 				),
-				'merchant_pass' => array(
-					'title'       => __( 'Merchant Password', 'spfwc-light' ),
+				'merchant_pass'        => array(
+					'title'       => __( 'Merchant Password', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Merchant Password\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'spfwc-light' ),
+					'description' => __( 'Enter \'Merchant Password\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
 					'desc_tip'    => true,
 					'placeholder' => '',
 				),
-				'paylimit' => array(
-					'title'       => __( 'Due date for payment', 'spfwc-light' ),
+				'paylimit'             => array(
+					'title'       => __( 'Due date for payment', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Due date for payment\'. The date on which the number of days specified from the purchase has passed is the payment deadline.', 'spfwc-light' ),
+					'description' => __( 'Enter \'Due date for payment\'. The date on which the number of days specified from the purchase has passed is the payment deadline.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '7',
 					'desc_tip'    => true,
 					'placeholder' => '',
 				),
-				'settlement_fee' => array(
-					'title'       => __( 'Settlement fee', 'spfwc-light' ),
+				'settlement_fee'       => array(
+					'title'       => __( 'Settlement fee', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'checkbox',
-					'label'       => __( 'Set the settlement fee', 'spfwc-light' ),
+					'label'       => __( 'Set the settlement fee', 'sonypayment-light-for-woocommerce' ),
 					'desc_tip'    => true,
-					'description' => __( 'It will be added to the total amount as a settlement fee.', 'spfwc-light' ),
+					'description' => __( 'It will be added to the total amount as a settlement fee.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => 'no',
 				),
 				'settlement_fee_table' => array(
 					'type'        => 'hidden',
 					'default'     => '',
-					'description' => __( 'Please set the settlement fee by the amount including tax. In case of the the online payment collection agency, the settlement fee is added to the total amount which is included shipping and consumption tax.', 'spfwc-light' ),
+					'description' => __( 'Please set the settlement fee by the amount including tax. In case of the the online payment collection agency, the settlement fee is added to the total amount which is included shipping and consumption tax.', 'sonypayment-light-for-woocommerce' ),
 				),
-				'logging' => array(
-					'title'       => __( 'Save the log', 'spfwc-light' ),
-					'label'       => __( 'Save the log of payment results', 'spfwc-light' ),
+				'logging'              => array(
+					'title'       => __( 'Save the log', 'sonypayment-light-for-woocommerce' ),
+					'label'       => __( 'Save the log of payment results', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'checkbox',
-					'description' => __( 'Save the log of payment results to WooCommerce System Status log.', 'spfwc-light' ),
+					'description' => __( 'Save the log of payment results to WooCommerce System Status log.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => 'yes',
 					'desc_tip'    => true,
 				),
@@ -220,7 +217,6 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Payment form on checkout page.
-	 *
 	 */
 	public function payment_fields() {
 
@@ -228,19 +224,19 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 		ob_start();
 		echo '<div id="sonypayment-cvs-payment-data">';
-		if( $description ) {
-			if( $this->testmode ) {
-				$description .= ' '.__( 'TESTMODE RUNNING.', 'spfwc-light' );
+		if ( $description ) {
+			if ( $this->testmode ) {
+				$description .= ' ' . __( 'TESTMODE RUNNING.', 'sonypayment-light-for-woocommerce' );
 				$description  = trim( $description );
 			}
 			echo apply_filters( 'spfwc_payment_description_cvs', wpautop( wp_kses_post( $description ) ), $this->id );
 		}
-		if( $this->settlement_fee ) {
+		if ( $this->settlement_fee ) {
 			$cart_totals = WC()->session->get( 'cart_totals' );
-			if( isset( $cart_totals['total'] ) ) {
+			if ( isset( $cart_totals['total'] ) ) {
 				$fee = $this->get_settlement_fee( $cart_totals['total'] );
-				if( 0 < $fee ) {
-					echo '<div class="sonypayment-cvs-settlement-fee">'.sprintf( __( '* A settlement fee of <strong>%s</strong> will be added at the time of settlement.', 'spfwc-light' ), wc_price( $fee ) ).'</div>';
+				if ( 0 < $fee ) {
+					echo '<div class="sonypayment-cvs-settlement-fee">' . sprintf( __( '* A settlement fee of <strong>%s</strong> will be added at the time of settlement.', 'sonypayment-light-for-woocommerce' ), wc_price( $fee ) ) . '</div>';
 				}
 			}
 		}
@@ -250,22 +246,21 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Outputs scripts.
-	 *
 	 */
 	public function payment_scripts() {
 
-		if( !is_cart() && !is_checkout() && !isset( $_GET['pay_for_order'] ) && !is_add_payment_method_page() && !isset( $_GET['change_payment_method'] ) ) {
+		if ( ! is_cart() && ! is_checkout() && ! isset( $_GET['pay_for_order'] ) && ! is_add_payment_method_page() && ! isset( $_GET['change_payment_method'] ) ) {
 			return;
 		}
-		if( 'no' === $this->enabled ) {
+		if ( 'no' === $this->enabled ) {
 			return;
 		}
 
 		wp_register_script( 'sonypayment_cvs_script', plugins_url( 'assets/js/spfwc-light-payment-cvs.js', SPFWC_LIGHT_PLUGIN_FILE ), array(), SPFWC_LIGHT_VERSION, true );
-		$sonypayment_cvs_params = array();
+		$sonypayment_cvs_params            = array();
 		$sonypayment_cvs_params['message'] = array(
-			'error_billing_last_name_kana' => __( 'Please enter billing last name (kana).', 'spfwc-light' ),
-			'error_billing_first_name_kana' => __( 'Please enter billing first name (kana).', 'spfwc-light' ),
+			'error_billing_last_name_kana'  => __( 'Please enter billing last name (kana).', 'sonypayment-light-for-woocommerce' ),
+			'error_billing_first_name_kana' => __( 'Please enter billing first name (kana).', 'sonypayment-light-for-woocommerce' ),
 		);
 		wp_localize_script( 'sonypayment_cvs_script', 'sonypayment_cvs_params', apply_filters( 'sonypayment_cvs_params', $sonypayment_cvs_params ) );
 		wp_enqueue_script( 'sonypayment_cvs_script' );
@@ -282,41 +277,41 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 		$order = wc_get_order( $order_id );
 
 		try {
-			if( $order->get_total() > 0 ) {
-				$billing_name = $order->get_billing_last_name().$order->get_billing_first_name();
-				if( get_option( 'wc4jp-yomigana' ) ) {
-					$last_name_kana = get_post_meta( $order_id, '_billing_yomigana_last_name', true );
+			if ( $order->get_total() > 0 ) {
+				$billing_name = $order->get_billing_last_name() . $order->get_billing_first_name();
+				if ( get_option( 'wc4jp-yomigana' ) ) {
+					$last_name_kana  = get_post_meta( $order_id, '_billing_yomigana_last_name', true );
 					$first_name_kana = get_post_meta( $order_id, '_billing_yomigana_first_name', true );
 				} else {
-					$last_name_kana = get_post_meta( $order_id, '_billing_last_name_kana', true );
+					$last_name_kana  = get_post_meta( $order_id, '_billing_last_name_kana', true );
 					$first_name_kana = get_post_meta( $order_id, '_billing_first_name_kana', true );
 				}
-				$billing_name_kana = mb_convert_kana( $last_name_kana, 'KVC' ).mb_convert_kana( $first_name_kana, 'KVC' );
-				$item_name = '';
-				$order_items = $order->get_items();
-				foreach( $order->get_items() as $item_id => $item ) {
+				$billing_name_kana = mb_convert_kana( $last_name_kana, 'KVC' ) . mb_convert_kana( $first_name_kana, 'KVC' );
+				$item_name         = '';
+				$order_items       = $order->get_items();
+				foreach ( $order->get_items() as $item_id => $item ) {
 					$item_name = mb_convert_kana( $item->get_name(), 'ASKV' );
 					break;
 				}
-				if( 1 < count( $order_items ) ) {
-					if( 16 < mb_strlen( $item_name.__( ' etc.', 'spfwc-light' ), 'UTF-8' ) ) {
-						$item_name = mb_substr( $item_name, 0, 12, 'UTF-8' ).__( ' etc.', 'spfwc-light' );
+				if ( 1 < count( $order_items ) ) {
+					if ( 16 < mb_strlen( $item_name . __( ' etc.', 'sonypayment-light-for-woocommerce' ), 'UTF-8' ) ) {
+						$item_name = mb_substr( $item_name, 0, 12, 'UTF-8' ) . __( ' etc.', 'sonypayment-light-for-woocommerce' );
 					}
 				} else {
-					if( 16 < mb_strlen( $item_name, 'UTF-8' ) ) {
-						$item_name = mb_substr( $item_name, 0, 13, 'UTF-8' ).__( '...', 'spfwc-light' );
+					if ( 16 < mb_strlen( $item_name, 'UTF-8' ) ) {
+						$item_name = mb_substr( $item_name, 0, 13, 'UTF-8' ) . __( '...', 'sonypayment-light-for-woocommerce' );
 					}
 				}
-				$paylimit = date_i18n( 'Ymd', current_time( 'timestamp' ) + ( 86400 * $this->paylimit ) ).'2359';
+				$paylimit = date_i18n( 'Ymd', current_time( 'timestamp' ) + ( 86400 * $this->paylimit ) ) . '2359';
 				$home_url = str_replace( 'http://', 'https://', home_url( '/' ) );
 
-				if( $this->settlement_fee ) {
+				if ( $this->settlement_fee ) {
 					// Add settlement fee.
 					$fee = $this->get_settlement_fee( $order->get_total() );
-					if( $fee ) {
-						$fee = floatval( $fee );
+					if ( $fee ) {
+						$fee           = floatval( $fee );
 						$formatted_fee = wc_price( $fee, array( 'currency' => $order->get_currency() ) );
-						$item_fee = new WC_Order_Item_Fee();
+						$item_fee      = new WC_Order_Item_Fee();
 						$item_fee->set_amount( $fee );
 						$item_fee->set_total( $fee );
 						$item_fee->set_name( sprintf( __( '%s fee', 'woocommerce' ), wc_clean( $formatted_fee ) ) );
@@ -327,31 +322,37 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				}
 
 				// Online storage agency payment connection.
-				$SLN = new SPFWC_SLN_Connection();
-				$params = array();
-				$param_list = array();
-				$param_list['MerchantId'] = $this->merchant_id;
-				$param_list['MerchantPass'] = $this->merchant_pass;
+				$sln                           = new SPFWC_SLN_Connection();
+				$params                        = array();
+				$param_list                    = array();
+				$param_list['MerchantId']      = $this->merchant_id;
+				$param_list['MerchantPass']    = $this->merchant_pass;
 				$param_list['TransactionDate'] = spfwc_get_transaction_date();
-				$param_list['MerchantFree1'] = spfwc_get_transaction_code();
-				$param_list['MerchantFree2'] = $order_id;
-				$param_list['Amount'] = $order->get_total();
-				$param_list['OperateId'] = '2Add';
-				$param_list['PayLimit'] = $paylimit;
-				$param_list['NameKanji'] = $billing_name;
-				$param_list['NameKana'] = $billing_name_kana;
-				$param_list['TelNo'] = $order->get_billing_phone();
-				$param_list['ShouhinName'] = $item_name;
-				$param_list['ReturnURL'] = $home_url;
-				$params['param_list'] = $param_list;
-				$params['send_url'] = $SLN->send_url_cvs();
-				$response_data = $SLN->connection( $params );
-				if( 'OK' === $response_data['ResponseCd'] ) {
+				$param_list['MerchantFree1']   = spfwc_get_transaction_code();
+				$param_list['MerchantFree2']   = $order_id;
+				$param_list['Amount']          = $order->get_total();
+				$param_list['OperateId']       = '2Add';
+				$param_list['PayLimit']        = $paylimit;
+				$param_list['NameKanji']       = $billing_name;
+				$param_list['NameKana']        = $billing_name_kana;
+				$param_list['TelNo']           = $order->get_billing_phone();
+				$param_list['ShouhinName']     = $item_name;
+				$param_list['ReturnURL']       = $home_url;
+				$params['param_list']          = $param_list;
+				$params['send_url']            = $sln->send_url_cvs();
+				$response_data                 = $sln->connection( $params );
+				if ( 'OK' === $response_data['ResponseCd'] ) {
 					do_action( 'spfwc_process_payment_cvs', $response_data, $order, $params );
 					$this->process_response( $response_data, $order, $params );
 
 					$FreeArea = trim( $response_data['FreeArea'] );
-					$url = add_query_arg( array( 'code' => $FreeArea, 'rkbn' => 1 ), SPFWC_SLN_Connection::redirect_url_cvs() );
+					$url      = add_query_arg(
+						array(
+							'code' => $FreeArea,
+							'rkbn' => 1,
+						),
+						SPFWC_SLN_Connection::redirect_url_cvs()
+					);
 
 					// Remove cart.
 					WC()->cart->empty_cart();
@@ -364,10 +365,10 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 				} else {
 					$responsecd = explode( '|', $response_data['ResponseCd'] );
-					foreach( (array)$responsecd as $cd ) {
-						$response_data[$cd] = SPFWC_Payment_Message::response_message( $cd );
+					foreach ( (array) $responsecd as $cd ) {
+						$response_data[ $cd ] = SPFWC_Payment_Message::response_message( $cd );
 					}
-					$localized_message = __( 'Payment processing failed. Please retry.', 'spfwc-light' );
+					$localized_message = __( 'Payment processing failed. Please retry.', 'sonypayment-light-for-woocommerce' );
 					throw new SPFWC_Exception( print_r( $response_data, true ), $localized_message );
 				}
 			} else {
@@ -383,9 +384,9 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				'redirect' => $this->get_return_url( $order ),
 			);
 
-		} catch( SPFWC_Exception $e ) {
+		} catch ( SPFWC_Exception $e ) {
 			wc_add_notice( $e->getLocalizedMessage(), 'error' );
-			SPFWC_Logger::add_log( 'Error: '.$e->getMessage() );
+			SPFWC_Logger::add_log( 'Error: ' . $e->getMessage() );
 
 			do_action( 'spfwc_process_payment_cvs_error', $e, $order );
 
@@ -400,30 +401,35 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Store extra meta data for an order.
-	 *
 	 */
 	public function process_response( $response_data, $order, $params ) {
 
-		if( 'OK' === $response_data['ResponseCd'] && !empty( $response_data['MerchantFree1'] ) ) {
-			$order_id = $order->get_id();
+		if ( 'OK' === $response_data['ResponseCd'] && ! empty( $response_data['MerchantFree1'] ) ) {
+			$order_id   = $order->get_id();
 			$trans_code = $response_data['MerchantFree1'];
 			update_post_meta( $order_id, '_spfwc_trans_code', $trans_code );
 
 			$response_data['PayLimit'] = $params['param_list']['PayLimit'];
-			$response_data['Amount'] = $params['param_list']['Amount'];
-			$url = add_query_arg( array( 'code' => trim( $response_data['FreeArea'] ), 'rkbn' => 2 ), SPFWC_SLN_Connection::redirect_url_cvs() );
+			$response_data['Amount']   = $params['param_list']['Amount'];
+			$url                       = add_query_arg(
+				array(
+					'code' => trim( $response_data['FreeArea'] ),
+					'rkbn' => 2,
+				),
+				SPFWC_SLN_Connection::redirect_url_cvs()
+			);
 			update_post_meta( $order_id, '_spfwc_cvs_url', $url );
 			update_post_meta( $order_id, '_spfwc_cvs_paylimit', $params['param_list']['PayLimit'] );
 			SPFWC_Payment_Logger::add_log( $response_data, $order_id, $trans_code );
 
 			$order->payment_complete( $trans_code );
-			$order->update_status( 'on-hold', __( 'Awaiting payment of online', 'spfwc-light' ) );
+			$order->update_status( 'on-hold', __( 'Awaiting payment of online', 'sonypayment-light-for-woocommerce' ) );
 
-			//$message = __( 'Payment procedure is completed.', 'spfwc-light' );
-			//$order->add_order_note( $message );
+			// $message = __( 'Payment procedure is completed.', 'sonypayment-light-for-woocommerce' );
+			// $order->add_order_note( $message );
 		}
 
-		if( is_callable( array( $order, 'save' ) ) ) {
+		if ( is_callable( array( $order, 'save' ) ) ) {
 			$order->save();
 		}
 
@@ -432,41 +438,40 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Payment detail in emails.
-	 *
 	 */
 	public function email_payment_detail( $order, $sent_to_admin, $plain_text, $email ) {
 
-		if( $this->id !== $order->get_payment_method() ) {
+		if ( $this->id !== $order->get_payment_method() ) {
 			return;
 		}
 
-		$order_id = $order->get_id();
-		$url = get_post_meta( $order_id, '_spfwc_cvs_url', true );
-		$paylimit = get_post_meta( $order_id, '_spfwc_cvs_paylimit', true );
+		$order_id           = $order->get_id();
+		$url                = get_post_meta( $order_id, '_spfwc_cvs_url', true );
+		$paylimit           = get_post_meta( $order_id, '_spfwc_cvs_paylimit', true );
 		$paylimit_formatted = ( $paylimit ) ? spfwc_get_formatted_date( $paylimit ) : $paylimit;
 
-		if( $plain_text ) {
-			echo esc_html__( 'Payment method', 'spfwc-light' )."\n\n";
-			echo esc_html( $paylimit_formatted )."\n\n";
-			echo esc_html__( 'If the payment has not been completed yet, please proceed the payment process from the following URL.', 'spfwc-light' )."\n\n";
-			echo esc_html__( 'Payment URL', 'spfwc-light' ).':'."\n\n";
-			echo esc_html__( 'The due date of the payment', 'spfwc-light' ).':'."\n\n";
-			echo esc_html( $url )."\n\n";
+		if ( $plain_text ) {
+			echo esc_html__( 'Payment method', 'sonypayment-light-for-woocommerce' ) . "\n\n";
+			echo esc_html( $paylimit_formatted ) . "\n\n";
+			echo esc_html__( 'If the payment has not been completed yet, please proceed the payment process from the following URL.', 'sonypayment-light-for-woocommerce' ) . "\n\n";
+			echo esc_html__( 'Payment URL', 'sonypayment-light-for-woocommerce' ) . ':' . "\n\n";
+			echo esc_html__( 'The due date of the payment', 'sonypayment-light-for-woocommerce' ) . ':' . "\n\n";
+			echo esc_html( $url ) . "\n\n";
 		} else {
 			$text_align = ( is_rtl() ) ? 'right' : 'left';
-			$email = '<table id="spfwc-email-payment-detail" cellspacing="0" cellpadding="0" style="width: 100%; vertical-align: top; margin-bottom: 40px; padding:0;" border="0">
+			$email      = '<table id="spfwc-email-payment-detail" cellspacing="0" cellpadding="0" style="width: 100%; vertical-align: top; margin-bottom: 40px; padding:0;" border="0">
 				<tr>
 				<td style="text-align:<?php echo $text_align; ?>; font-family: \'Helvetica Neue\', Helvetica, Roboto, Arial, sans-serif; border:0; padding:0;" valign="top" width="50%">
-					<h2>'.esc_html__( 'Payment method', 'spfwc-light' ).'</h2>
+					<h2>' . esc_html__( 'Payment method', 'sonypayment-light-for-woocommerce' ) . '</h2>
 					<div style="padding:12px 12px 0;color:#636363;border:1px solid #e5e5e5">
 						<div>
-							<span class="text">'.__( 'If the payment has not been completed yet, please proceed the payment process from the following URL.', 'spfwc-light' ).'</span>
+							<span class="text">' . __( 'If the payment has not been completed yet, please proceed the payment process from the following URL.', 'sonypayment-light-for-woocommerce' ) . '</span>
 						</div>
 						<div>
-							<strong>'.esc_html__( 'Payment URL', 'spfwc-light' ).':</strong> <span class="text">'.esc_html( $url ).'</span>
+							<strong>' . esc_html__( 'Payment URL', 'sonypayment-light-for-woocommerce' ) . ':</strong> <span class="text">' . esc_html( $url ) . '</span>
 						</div>
 						<div>
-							<strong>'.esc_html__( 'The due date of the payment', 'spfwc-light' ).':</strong> <span class="text">'.esc_html( $paylimit_formatted ).'</span>
+							<strong>' . esc_html__( 'The due date of the payment', 'sonypayment-light-for-woocommerce' ) . ':</strong> <span class="text">' . esc_html( $paylimit_formatted ) . '</span>
 						</div>
 					</div>
 				</td></tr>
@@ -477,16 +482,15 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Get settlement fee.
-	 *
 	 */
 	public function get_settlement_fee( $amount ) {
-		$fee = 0;
+		$fee                 = 0;
 		$cvs_settlement_fees = get_option( 'spfwc_cvs_settlement_fees', array() );
-		foreach( $cvs_settlement_fees as $fees ) {
-			if( !empty( $fees['fee'] ) ) {
-				if( (float)$fees['amount_from'] <= (float)$amount ) {
+		foreach ( $cvs_settlement_fees as $fees ) {
+			if ( ! empty( $fees['fee'] ) ) {
+				if ( (float) $fees['amount_from'] <= (float) $amount ) {
 					$fee = $fees['fee'];
-					if( empty( $fees['amount_to'] ) || (float)$amount <= (float)$fees['amount_to'] ) {
+					if ( empty( $fees['amount_to'] ) || (float) $amount <= (float) $fees['amount_to'] ) {
 						break;
 					}
 				}
