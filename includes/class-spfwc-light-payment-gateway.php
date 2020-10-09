@@ -515,28 +515,28 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			if ( $this->three_d_secure && isset( $_POST['done3d'] ) ) {
 				$param_list['Token'] = $token;
 				if ( isset( $_POST['EncodeXId3D'] ) ) {
-					$param_list['EncodeXId3D'] = wp_unslash( $_POST['EncodeXId3D'] );
+					$param_list['EncodeXId3D'] = sanitize_text_field( wp_unslash( $_POST['EncodeXId3D'] ) );
 				}
 				if ( isset( $_POST['TransactionId3D'] ) ) {
-					$param_list['TransactionId3D'] = wp_unslash( $_POST['TransactionId3D'] );
+					$param_list['TransactionId3D'] = sanitize_text_field( wp_unslash( $_POST['TransactionId3D'] ) );
 				}
 				if ( isset( $_POST['MessageVersionNo3D'] ) ) {
-					$param_list['MessageVersionNo3D'] = wp_unslash( $_POST['MessageVersionNo3D'] );
+					$param_list['MessageVersionNo3D'] = sanitize_text_field( wp_unslash( $_POST['MessageVersionNo3D'] ) );
 				}
 				if ( isset( $_POST['TransactionStatus3D'] ) ) {
-					$param_list['TransactionStatus3D'] = wp_unslash( $_POST['TransactionStatus3D'] );
+					$param_list['TransactionStatus3D'] = sanitize_text_field( wp_unslash( $_POST['TransactionStatus3D'] ) );
 				}
 				if ( isset( $_POST['CAVVAlgorithm3D'] ) ) {
-					$param_list['CAVVAlgorithm3D'] = wp_unslash( $_POST['CAVVAlgorithm3D'] );
+					$param_list['CAVVAlgorithm3D'] = sanitize_text_field( wp_unslash( $_POST['CAVVAlgorithm3D'] ) );
 				}
 				if ( isset( $_POST['ECI3D'] ) ) {
-					$param_list['ECI3D'] = wp_unslash( $_POST['ECI3D'] );
+					$param_list['ECI3D'] = sanitize_text_field( wp_unslash( $_POST['ECI3D'] ) );
 				}
 				if ( isset( $_POST['CAVV3D'] ) ) {
-					$param_list['CAVV3D'] = wp_unslash( $_POST['CAVV3D'] );
+					$param_list['CAVV3D'] = sanitize_text_field( wp_unslash( $_POST['CAVV3D'] ) );
 				}
 				if ( isset( $_POST['SecureResultCode'] ) ) {
-					$param_list['SecureResultCode'] = wp_unslash( $_POST['SecureResultCode'] );
+					$param_list['SecureResultCode'] = sanitize_text_field( wp_unslash( $_POST['SecureResultCode'] ) );
 				}
 			} else {
 				if ( ! empty( $token ) ) {
@@ -610,7 +610,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					</head>
 					<body onload="javascript:document.forms['redirectForm'].submit();">
 					<form action="<?php echo esc_url( $send_url ); ?>" method="post" id="redirectForm">
-					<input type="hidden" name="MerchantId" value="<?php echo $this->merchant_id; ?>" />
+					<input type="hidden" name="MerchantId" value="<?php esc_attr_e( $this->merchant_id ); ?>" />
 					<input type="hidden" name="EncryptValue" value="<?php echo $encrypt_value; ?>" />
 					</form>
 					</body>
