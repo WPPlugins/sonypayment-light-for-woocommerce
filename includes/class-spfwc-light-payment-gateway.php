@@ -173,6 +173,22 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					'default'     => '',
 					'description' => __( '3D Secure Authentication for Settlement. To use it, you need to apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
 				),
+				'key_aes'         => array(
+					'title'       => __( 'Encryption Key', 'sonypayment-light-for-woocommerce' ),
+					'type'        => 'text',
+					'description' => __( 'Enter \'Encryption Key\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ) . __( 'If you want to use 3D Secure Authentication, please apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'default'     => '',
+					'desc_tip'    => true,
+					'placeholder' => '',
+				),
+				'key_iv'          => array(
+					'title'       => __( 'Initialization Vector', 'sonypayment-light-for-woocommerce' ),
+					'type'        => 'text',
+					'description' => __( 'Enter \'Initialization Vector\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ) . __( 'If you want to use 3D Secure Authentication, please apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'default'     => '',
+					'desc_tip'    => true,
+					'placeholder' => '',
+				),
 				'token_code'     => array(
 					'title'       => __( 'Token settlement auth code', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
@@ -491,7 +507,8 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 	/**
 	 * Process the payment.
 	 *
-	 * @param int $order_id
+	 * @param  int     $order_id
+	 * @param  boolean $retry
 	 * @return array
 	 */
 	public function process_payment( $order_id, $retry = true ) {

@@ -36,10 +36,30 @@ class SPFWC_SLN_Connection {
 	const KEY_AES       = '7Nvpiw5gdB5Z73Pe';
 	const KEY_IV        = '4SMIwMoxm7VVhTEC';
 
+	/**
+	 * Test mode.
+	 *
+	 * @var boolean
+	 */
 	private $testmode;
+
+	/**
+	 * Connection url.
+	 *
+	 * @var string
+	 */
 	private $connection_url;
+
+	/**
+	 * Connection timeout value.
+	 *
+	 * @var int
+	 */
 	private $connection_timeout;
 
+	/**
+	 * Construct.
+	 */
 	public function __construct() {
 		$settings                 = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$this->testmode           = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? true : false;
@@ -110,7 +130,7 @@ class SPFWC_SLN_Connection {
 	/**
 	 * Connection.
 	 *
-	 * @param  $params
+	 * @param  array $params Transmission parameters.
 	 * @return array
 	 */
 	public function connection( $params ) {
@@ -133,8 +153,8 @@ class SPFWC_SLN_Connection {
 	/**
 	 * Request connection.
 	 *
-	 * @param array Request parameters.
-	 * @return array Response parameters.
+	 * @param  array $param_list Request parameters.
+	 * @return array
 	 */
 	function send_request( &$param_list = array() ) {
 
@@ -170,20 +190,16 @@ class SPFWC_SLN_Connection {
 
 			// Socket connection.
 			$fp = @stream_socket_client( 'tlsv1.2://' . $url['host'] . ':443', $errno, $errstr, $this->connection_timeout, STREAM_CLIENT_CONNECT, $context );
-			if ( $fp === false ) {
+			if ( false === $fp ) {
 				SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: ' . __( 'TLS 1.2 connection failed.', 'sonypayment-light-for-woocommerce' ) );
-				// $fp = @stream_socket_client( 'ssl://'.$url['host'].':443', $errno, $errstr, $this->connection_timeout, STREAM_CLIENT_CONNECT, $context );
-				// if( $fp === false ) {
-				// SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: '.__( 'SSL connection failed.', 'sonypayment-light-for-woocommerce' ) );
-					return $rValue;
-				// }
+				return $rValue;
 			}
 
-			if ( $fp !== false ) {
+			if ( false !== $fp ) {
 
 				// Timeout setting after connection.
 				$result = socket_set_timeout( $fp, $this->connection_timeout );
-				if ( $result === true ) {
+				if ( true === $result ) {
 
 					// Send request.
 					fwrite( $fp, $http_post );
@@ -199,8 +215,8 @@ class SPFWC_SLN_Connection {
 
 					// Disconnect socket communication.
 					$result = fclose( $fp );
-					if ( $result === true ) {
-						if ( $hm['timed_out'] !== true ) {
+					if ( true === $result ) {
+						if ( true !== $hm['timed_out'] ) {
 							// Get response data.
 							$rValue = $response_data;
 						} else {
@@ -223,35 +239,44 @@ class SPFWC_SLN_Connection {
 	/**
 	 * Encrypt value.
 	 *
-	 * @param array
-	 * @return string Encrypt value.
+	 * @param  array $data Encrypt value.
+	 * @return string
 	 */
 	public static function get_encrypt_value( $data ) {
+		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
+		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
+		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
 		$data_query    = http_build_query( $data );
-		$encrypt_value = openssl_encrypt( $data_query, self::CIPHER_METHOD, self::KEY_AES, false, self::KEY_IV );
+		$encrypt_value = openssl_encrypt( $data_query, self::CIPHER_METHOD, $key_aes, false, $key_iv );
 		return $encrypt_value;
 	}
 
 	/**
 	 * Decrypt value.
 	 *
-	 * @param string Encrypt value.
+	 * @param  string $data Encrypt value.
 	 * @return array
 	 */
 	public static function get_decrypt_value( $data ) {
-		$decrypt_value = openssl_decrypt( $data, self::CIPHER_METHOD, self::KEY_AES, false, self::KEY_IV );
+		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
+		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
+		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
+		$decrypt_value = openssl_decrypt( $data, self::CIPHER_METHOD, $key_aes, false, $key_iv );
 		return $decrypt_value;
 	}
 
 	/**
 	 * Encrypt value. ( For 3d Secure )
 	 *
-	 * @param array
-	 * @return string Encrypt value.
+	 * @param  array $data Encrypt value.
+	 * @return string
 	 */
 	public static function get_encrypt_value_3dsecure( $data ) {
+		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
+		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
+		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
 		$data_query    = http_build_query( $data );
-		$encrypt_value = openssl_encrypt( $data_query, self::CIPHER_METHOD, self::KEY_AES, OPENSSL_RAW_DATA, self::KEY_IV );
+		$encrypt_value = openssl_encrypt( $data_query, self::CIPHER_METHOD, $key_aes, OPENSSL_RAW_DATA, $key_iv );
 		$encrypt_value = base64_encode( $encrypt_value );
 		return $encrypt_value;
 	}
@@ -259,12 +284,15 @@ class SPFWC_SLN_Connection {
 	/**
 	 * Decrypt value. ( For 3d Secure )
 	 *
-	 * @param string Encrypt value.
+	 * @param  string $data Encrypt value.
 	 * @return array
 	 */
 	public static function get_decrypt_value_3dsecure( $data ) {
+		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
+		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
+		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
 		$data          = base64_decode( $data );
-		$decrypt_value = openssl_decrypt( $data, self::CIPHER_METHOD, self::KEY_AES, OPENSSL_RAW_DATA, self::KEY_IV );
+		$decrypt_value = openssl_decrypt( $data, self::CIPHER_METHOD, $key_aes, OPENSSL_RAW_DATA, $key_iv );
 		return $decrypt_value;
 	}
 }

@@ -70,7 +70,7 @@ class SPFWC_MyAccount {
 		}
 		$deletable = apply_filters( 'spfwc_deletable_cardmember', $deletable, $customer_id );
 
-		include SPFWC_LIGHT_PLUGIN_DIR . '/includes/spfwc-form-cardmember.php';
+		include SPFWC_LIGHT_PLUGIN_DIR . '/includes/spfwc-light-form-cardmember.php';
 	}
 
 	/**

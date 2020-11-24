@@ -2,10 +2,10 @@
 Contributors: collne, sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
 Donate link: https://www.collne.com/
-Requires at least: 4.7
-Tested up to: 5.5
+Requires at least: 5.3
+Tested up to: 5.6
 Requires PHP: 7.0 - 7.3
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,12 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.0.3 - 2020-11-24 =
+* Update - WordPress tested up to 5.6
+* Update - WC tested up to 4.7
+* Fix - Added the AES key input field.
+* Fix - Fixed the bug that an error message appears on the My Account page.
 
 = 1.0.2 - 2020-10-09 =
 * Fix - Fixed the sanitization.
