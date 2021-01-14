@@ -4,8 +4,8 @@ Tags: credit card, payment, woocommerce, sonypayment
 Donate link: https://www.collne.com/
 Requires at least: 5.3
 Tested up to: 5.6
-Requires PHP: 7.0 - 7.3
-Stable tag: 1.0.3
+Requires PHP: 7.0 - 7.4
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,11 +82,15 @@ If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
 
+= 1.0.4 - 2021-01-14 =
+* Update - WC tested up to 4.9
+* Fix - Fixed the bug that you can only select a lump-sum payment although you enable a installment and bonus payments.
+
 = 1.0.3 - 2020-11-24 =
 * Update - WordPress tested up to 5.6
 * Update - WC tested up to 4.7
 * Fix - Added the AES key input field.
-* Fix - Fixed the bug that an error message appears on the My Account page.
+* Fix - Fixed the bug that caused an error message to appear on the My Account page.
 
 = 1.0.2 - 2020-10-09 =
 * Fix - Fixed the sanitization.

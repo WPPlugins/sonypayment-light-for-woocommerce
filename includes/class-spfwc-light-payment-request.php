@@ -46,7 +46,7 @@ class SPFWC_Payment_Request {
 			return;
 		}
 
-		wp_register_script( 'sonypayment_request_script', plugins_url( 'assets/js/spfwc-request.js', SPFWC_LIGHT_PLUGIN_FILE ), array(), SPFWC_LIGHT_VERSION, true );
+		wp_register_script( 'sonypayment_request_script', plugins_url( 'assets/js/spfwc-light-request.js', SPFWC_LIGHT_PLUGIN_FILE ), array(), SPFWC_LIGHT_VERSION, true );
 		$sonypayment_request_params                = array();
 		$sonypayment_request_params['ajax_url']    = WC_AJAX::get_endpoint( '%%endpoint%%' );
 		$sonypayment_request_params['customer_id'] = get_current_user_id();

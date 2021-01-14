@@ -68,7 +68,7 @@ jQuery( function($) {
 		getPayType: function() {
 			var paytype = '01';
 			if ( ! $( '#sonypayment-light-card-paytype-default' ).prop( 'disabled' ) ) {
-				paytype = $( '#sonypaymen-lightt-card-paytype-default option:selected' ).val();
+				paytype = $( '#sonypayment-light-card-paytype-default option:selected' ).val();
 			} else if ( ! $( '#sonypayment-light-card-paytype-4535' ).prop( 'disabled' ) ) {
 				paytype = $( '#sonypayment-light-card-paytype-4535 option:selected' ).val();
 			} else if ( ! $( '#sonypayment-light-card-paytype-37' ).prop( 'disabled' ) ) {
