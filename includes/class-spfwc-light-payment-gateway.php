@@ -368,10 +368,15 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			$is_card_member = false;
 		}
 		if ( $this->always_save ) {
+			if ( $is_card_member ) {
+				$save = '';
+			} else {
+				$save = 'add';
+			}
 			printf(
 				'<input id="%1$s-save-payment-method" name="%1$s_save_payment_method" type="hidden" value="%2$s" />',
 				esc_attr( $this->id ),
-				''
+				esc_attr( $save )
 			);
 		} else {
 			if ( $is_card_member ) {

@@ -3,9 +3,9 @@ Contributors: collne, sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
 Donate link: https://www.collne.com/
 Requires at least: 5.3
-Tested up to: 5.6
+Tested up to: 5.7
 Requires PHP: 7.0 - 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,11 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.0.5 - 2021-06-17 =
+* Update - WordPress tested up to 5.7
+* Update - WC tested up to 5.4
+* Fix - Fixed the bug that card information is not registered when "Always registering as a card member" is selected.
 
 = 1.0.4 - 2021-01-14 =
 * Update - WC tested up to 4.9
