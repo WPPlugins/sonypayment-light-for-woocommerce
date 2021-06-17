@@ -313,7 +313,7 @@ class SPFWC_MyAccount {
 			return;
 		}
 
-		wp_register_script( 'sonypayment_script', plugins_url( 'assets/js/spfwc-myaccount.js', SPFWC_LIGHT_PLUGIN_FILE ), array(), SPFWC_LIGHT_VERSION, true );
+		wp_register_script( 'sonypayment_script', plugins_url( 'assets/js/spfwc-light-myaccount.js', SPFWC_LIGHT_PLUGIN_FILE ), array(), SPFWC_LIGHT_VERSION, true );
 		$customer_id                             = get_current_user_id();
 		$member                                  = new SPFWC_Card_Member( $customer_id );
 		$sonypayment_params                      = array();
