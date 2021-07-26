@@ -287,6 +287,9 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 					$first_name_kana = get_post_meta( $order_id, '_billing_first_name_kana', true );
 				}
 				$billing_name_kana = mb_convert_kana( $last_name_kana, 'KVC' ) . mb_convert_kana( $first_name_kana, 'KVC' );
+				if ( empty( $billing_name_kana ) ) {
+					$billing_name_kana = $billing_name;
+				}
 				$item_name         = '';
 				$order_items       = $order->get_items();
 				foreach ( $order->get_items() as $item_id => $item ) {
