@@ -10,10 +10,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_Payment_Logger class.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_Payment_Logger {
 
 	/**
-	 * Constructor
+	 * Constructor.
 	 */
 	public function __construct() {
 		add_action( 'woocommerce_delete_order_item', array( $this, 'clear_log' ) );
@@ -24,8 +29,9 @@ class SPFWC_Payment_Logger {
 	 * Add log data.
 	 *
 	 * @param array  $response Log message.
-	 * @param int    $order_id
-	 * @param string $trans_code
+	 * @param int    $order_id Order ID.
+	 * @param string $trans_code Transaction code.
+	 * @param string $timestamp Timestamp.
 	 */
 	public static function add_log( $response, $order_id, $trans_code, $timestamp = '' ) {
 		global $wpdb;
@@ -60,8 +66,9 @@ class SPFWC_Payment_Logger {
 	/**
 	 * Get log data.
 	 *
-	 * @param int    $order_id
-	 * @param string $trans_code
+	 * @param  int    $order_id Order ID.
+	 * @param  string $trans_code Transaction code.
+	 * @return array
 	 */
 	public static function get_log( $order_id, $trans_code ) {
 		global $wpdb;
@@ -78,8 +85,10 @@ class SPFWC_Payment_Logger {
 	/**
 	 * Get the latest log data.
 	 *
-	 * @param int    $order_id
-	 * @param string $trans_code
+	 * @param  int    $order_id Order ID.
+	 * @param  string $trans_code Transaction code.
+	 * @param  bool   $all All|Normal data only.
+	 * @return array
 	 */
 	public static function get_latest_log( $order_id, $trans_code, $all = false ) {
 		global $wpdb;
@@ -122,8 +131,9 @@ class SPFWC_Payment_Logger {
 	/**
 	 * The first response data.
 	 *
-	 * @param int    $order_id
-	 * @param string $trans_code
+	 * @param  int    $order_id Order ID.
+	 * @param  string $trans_code Transaction code.
+	 * @return array
 	 */
 	public function get_first_log( $order_id, $trans_code ) {
 		global $wpdb;
@@ -140,8 +150,9 @@ class SPFWC_Payment_Logger {
 	/**
 	 * The first operation.
 	 *
-	 * @param int    $order_id
-	 * @param string $trans_code
+	 * @param  int    $order_id Order ID.
+	 * @param  string $trans_code Transaction code.
+	 * @return string
 	 */
 	public static function get_first_operation( $order_id, $trans_code ) {
 		global $wpdb;
@@ -164,7 +175,7 @@ class SPFWC_Payment_Logger {
 	/**
 	 * Clear log data.
 	 *
-	 * @param int $order_id
+	 * @param int $order_id Order ID.
 	 */
 	public function clear_log( $order_id ) {
 		global $wpdb;
@@ -175,8 +186,8 @@ class SPFWC_Payment_Logger {
 	/**
 	 * Add post log data.
 	 *
-	 * @param array  $log
-	 * @param string $trans_code
+	 * @param array  $log Log data.
+	 * @param string $trans_code Transaction code.
 	 * @since 1.1.0
 	 */
 	public static function add_post_log( $log, $trans_code ) {
@@ -196,7 +207,8 @@ class SPFWC_Payment_Logger {
 	/**
 	 * Get post log data.
 	 *
-	 * @param string $trans_code
+	 * @param  string $trans_code Transaction code.
+	 * @return array
 	 * @since 1.1.0
 	 */
 	public static function get_post_log( $trans_code ) {
@@ -214,7 +226,7 @@ class SPFWC_Payment_Logger {
 	/**
 	 * Clear post log data.
 	 *
-	 * @param string $trans_code
+	 * @param string $trans_code Transaction code.
 	 * @since 1.1.0
 	 */
 	public static function clear_post_log( $trans_code ) {

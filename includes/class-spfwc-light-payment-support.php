@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * WC_Payment_Support class.
+ *
+ * @since 1.0.0
+ */
 class WC_Payment_Support {
 
 	/**
@@ -27,6 +32,9 @@ class WC_Payment_Support {
 
 	/**
 	 * Card member deletion processing in test mode.
+	 *
+	 * @param array $param_list Parameters.
+	 * @param array $response Parameters.
 	 */
 	public function delete_card_member( $param_list, $response ) {
 		if ( 'K71' === $response['ResponseCd'] && isset( $response['MerchantFree3'] ) ) {
@@ -42,8 +50,8 @@ class WC_Payment_Support {
 	 */
 	public function add_user_profile() {
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
-		if ( ( isset( $settings['enabled'] ) && $settings['enabled'] !== 'no' ) &&
-			( isset( $settings['cardmember'] ) && $settings['cardmember'] === 'yes' ) ) {
+		if ( ( isset( $settings['enabled'] ) && 'no' !== $settings['enabled'] ) &&
+			( isset( $settings['cardmember'] ) && 'yes' === $settings['cardmember'] ) ) {
 			add_action( 'show_user_profile', array( $this, 'add_card_member_fields' ), 11 );
 			add_action( 'edit_user_profile', array( $this, 'add_card_member_fields' ), 11 );
 			add_action( 'personal_options_update', array( $this, 'save_card_member_fields' ), 11 );
@@ -57,7 +65,7 @@ class WC_Payment_Support {
 	 */
 	public function add_kana_fields() {
 		$settings = get_option( 'woocommerce_sonypayment-light_cvs_settings', array() );
-		if ( isset( $settings['enabled'] ) && $settings['enabled'] !== 'no' ) {
+		if ( isset( $settings['enabled'] ) && 'no' !== $settings['enabled'] ) {
 			if ( ! get_option( 'wc4jp-yomigana' ) ) {
 				add_filter( 'woocommerce_default_address_fields', array( $this, 'default_address_fields' ), 11 );
 				add_action( 'woocommerce_formatted_address_replacements', array( $this, 'address_replacements' ), 21, 2 );
@@ -76,7 +84,7 @@ class WC_Payment_Support {
 	/**
 	 * Show card member on edit user pages.
 	 *
-	 * @param WP_User $user
+	 * @param WP_User $user User object.
 	 */
 	public function add_card_member_fields( $user ) {
 
@@ -93,20 +101,20 @@ class WC_Payment_Support {
 				$cardlast4 = substr( $response_member['CardNo'], -4 );
 			}
 			?>
-		<h2><?php echo esc_html__( 'SonyPayment Card Member', 'sonypayment-light-for-woocommerce' ); ?></h2>
+		<h2><?php esc_html_e( 'SonyPayment Card Member', 'sonypayment-light-for-woocommerce' ); ?></h2>
 		<table class="form-table" id="fieldset-sonypayment-card-member'">
 			<?php if ( ! empty( $cardlast4 ) ) : ?>
 			<tr>
-				<th scope="row"><?php echo esc_html__( 'Last 4 digits of the saved card number', 'sonypayment-light-for-woocommerce' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Last 4 digits of the saved card number', 'sonypayment-light-for-woocommerce' ); ?></th>
 				<td><span id="sonypayment-card-member-cardlast4"><?php echo esc_html( $cardlast4 ); ?></span></td>
 			</tr>
 		<?php endif; ?>
 			<tr>
-				<th scope="row"><?php echo esc_html__( 'Delete the saved card member', 'sonypayment-light-for-woocommerce' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Delete the saved card member', 'sonypayment-light-for-woocommerce' ); ?></th>
 				<td>
-					<label for="sonypayment-card-member-delete"><input name="sonypayment_card_member_delete" type="checkbox" id="sonypayment-card-member-delete" value="false"><?php echo esc_html__( 'Delete a card member information registered in SonyPayment.', 'sonypayment-light-for-woocommerce' ); ?></label>
+					<label for="sonypayment-card-member-delete"><input name="sonypayment_card_member_delete" type="checkbox" id="sonypayment-card-member-delete" value="false"><?php esc_html_e( 'Delete a card member information registered in SonyPayment.', 'sonypayment-light-for-woocommerce' ); ?></label>
 					<br/>
-					<span class="description"><?php echo esc_html__( 'Don\'t delete in case of the sales isn\'t recorded or the subscription products is ongoing.', 'sonypayment-light-for-woocommerce' ); ?></span>
+					<span class="description"><?php esc_html_e( 'Don\'t delete in case of the sales isn\'t recorded or the subscription products is ongoing.', 'sonypayment-light-for-woocommerce' ); ?></span>
 				</td>
 			</tr>
 		</table>
@@ -117,7 +125,7 @@ class WC_Payment_Support {
 	/**
 	 * Delete card member on edit user pages.
 	 *
-	 * @param int $user_id User ID of the user being saved
+	 * @param int $user_id User ID of the user being saved.
 	 */
 	public function save_card_member_fields( $user_id ) {
 
@@ -141,7 +149,8 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields.
 	 *
-	 * @param array $fields
+	 * @param  array $fields Address fields.
+	 * @return array
 	 */
 	public function default_address_fields( $fields ) {
 
@@ -168,8 +177,9 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields.
 	 *
-	 * @param array $fields
-	 * @param array $args Arguments.
+	 * @param  array $fields Address fields.
+	 * @param  array $args Arguments.
+	 * @return array
 	 */
 	public function address_replacements( $fields, $args ) {
 		$fields['{first_name_kana}'] = ( isset( $args['first_name_kana'] ) ) ? $args['first_name_kana'] : '';
@@ -180,7 +190,8 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields.
 	 *
-	 * @param array $fields
+	 * @param  array $fields Address fields.
+	 * @return array
 	 */
 	public function address_formats( $fields ) {
 		$fields['JP'] = "{postcode}\n{state} {city} {address_1}\n{address_2}\n{company}\n{last_name} {first_name}\n{last_name_kana} {first_name_kana}\n{country}";
@@ -190,9 +201,10 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields to myaccount address.
 	 *
-	 * @param array  $address
-	 * @param string $customer_id
-	 * @param string $address_type
+	 * @param  array  $address Address fields.
+	 * @param  int    $customer_id The WP user ID.
+	 * @param  string $address_type billing|shipping.
+	 * @return array
 	 */
 	public function formatted_address( $address, $customer_id, $address_type ) {
 		$address['first_name_kana'] = get_user_meta( $customer_id, $address_type . '_first_name_kana', true );
@@ -203,8 +215,9 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields to billing.
 	 *
-	 * @param array $address
-	 * @param array $order
+	 * @param  array    $address Address fields.
+	 * @param  WC_Order $order Order object.
+	 * @return array
 	 */
 	public function billing_address( $address, $order ) {
 		$order_id                   = $order->get_id();
@@ -216,8 +229,9 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields to shipping.
 	 *
-	 * @param array $address
-	 * @param array $order
+	 * @param  array    $address Address fields.
+	 * @param  WC_Order $order Order object.
+	 * @return array
 	 */
 	public function shipping_address( $address, $order ) {
 		$order_id                   = $order->get_id();
@@ -229,9 +243,10 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields to order data.
 	 *
-	 * @param array  $address
-	 * @param string $address_type
-	 * @param array  $order
+	 * @param  array    $address Address fields.
+	 * @param  string   $address_type billing|shipping.
+	 * @param  WC_Order $order Order object.
+	 * @return array
 	 */
 	public function get_order_address( $address, $address_type, $order ) {
 		$order_id = $order->get_id();
@@ -248,7 +263,8 @@ class WC_Payment_Support {
 	/**
 	 * Add kana fields to customer data.
 	 *
-	 * @param array $fields
+	 * @param  array $fields Address fields.
+	 * @return array
 	 */
 	public function customer_meta_fields( $fields ) {
 		$customer_meta_fields                     = array();
@@ -286,7 +302,8 @@ class WC_Payment_Support {
 	/**
 	 * Add billing kana fields.
 	 *
-	 * @param array $fields
+	 * @param  array $fields Address fields.
+	 * @return array
 	 */
 	public function admin_billing_fields( $fields ) {
 		$billing_fields = array();
@@ -309,7 +326,8 @@ class WC_Payment_Support {
 	/**
 	 * Add shipping kana fields.
 	 *
-	 * @param array $fields
+	 * @param  array $fields Address fields.
+	 * @return array
 	 */
 	public function admin_shipping_fields( $fields ) {
 		$shipping_fields = array();

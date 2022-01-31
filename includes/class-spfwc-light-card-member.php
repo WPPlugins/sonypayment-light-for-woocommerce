@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_Card_Member class.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_Card_Member {
 
 	/**
@@ -36,7 +41,7 @@ class SPFWC_Card_Member {
 	/**
 	 * Constructor.
 	 *
-	 * @param int $customer_id The WP user ID
+	 * @param int $customer_id The WP user ID.
 	 */
 	public function __construct( $customer_id = 0 ) {
 		if ( 0 < $customer_id ) {
@@ -76,7 +81,7 @@ class SPFWC_Card_Member {
 	/**
 	 * Set Member ID used by SonyPayment.
 	 *
-	 * @param string
+	 * @param string $member_id Member ID.
 	 */
 	public function set_member_id( $member_id ) {
 		$this->member_id = $member_id;
@@ -86,7 +91,7 @@ class SPFWC_Card_Member {
 	/**
 	 * Set Member password used by SonyPayment.
 	 *
-	 * @param string
+	 * @param string $member_pass Member password.
 	 */
 	public function set_member_pass( $member_pass ) {
 		$this->member_pass = $member_pass;
@@ -96,7 +101,7 @@ class SPFWC_Card_Member {
 	/**
 	 * Set User ID used by WordPress.
 	 *
-	 * @param int $customer_id
+	 * @param int $customer_id The WP user ID.
 	 */
 	public function set_customer_id( $customer_id ) {
 		$this->customer_id = absint( $customer_id );
@@ -116,7 +121,7 @@ class SPFWC_Card_Member {
 	/**
 	 * Setting required parameters.
 	 *
-	 * @return array $param_list
+	 * @return array
 	 */
 	protected function set_palam_list() {
 		$settings                      = get_option( 'woocommerce_sonypayment-light_settings' );
@@ -133,7 +138,7 @@ class SPFWC_Card_Member {
 	/**
 	 * Search of members for SonyPayment.
 	 *
-	 * @param array $param_list
+	 * @param  array $param_list Parameters.
 	 * @return array
 	 */
 	public function search_card_member( $param_list = array() ) {
@@ -163,7 +168,7 @@ class SPFWC_Card_Member {
 	/**
 	 * Creation of members for SonyPayment.
 	 *
-	 * @param array $param_list
+	 * @param  array $param_list Parameters.
 	 * @return array
 	 */
 	public function create_card_member( $param_list = array() ) {
@@ -198,7 +203,7 @@ class SPFWC_Card_Member {
 	/**
 	 * Update of members for SonyPayment.
 	 *
-	 * @param array $param_list
+	 * @param  array $param_list Parameters.
 	 * @return array
 	 */
 	public function update_card_member( $param_list = array() ) {
@@ -227,7 +232,7 @@ class SPFWC_Card_Member {
 	/**
 	 * Delete of members for SonyPayment.
 	 *
-	 * @param array $param_list
+	 * @param  array $param_list Parameters.
 	 * @return array
 	 */
 	public function delete_card_member( $param_list = array() ) {
@@ -259,21 +264,23 @@ class SPFWC_Card_Member {
 	/**
 	 * Make Member ID.
 	 *
-	 * @param string
+	 * @param  int $customer_id The WP user ID.
+	 * @param  int $digits Generated digits.
+	 * @return string
 	 */
-	public function make_member_id( $customer_id, $digit = 7 ) {
-		$num = str_repeat( '9', $digit );
-		$id  = sprintf( '%0' . $digit . 'd', mt_rand( 1, (int) $num ) );
+	public function make_member_id( $customer_id, $digits = 7 ) {
+		$num = str_repeat( '9', $digits );
+		$id  = sprintf( '%0' . $digits . 'd', wp_rand( 1, (int) $num ) );
 		return 'wc' . $customer_id . 'i' . $id;
 	}
 
 	/**
 	 * Make Member password.
 	 *
-	 * @param string
+	 * @return string
 	 */
 	public function make_member_pass() {
-		$pass = sprintf( '%012d', mt_rand() );
+		$pass = sprintf( '%012d', wp_rand() );
 		return $pass;
 	}
 }

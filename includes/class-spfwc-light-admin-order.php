@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_Admin_Order class.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_Admin_Order {
 
 	/**
@@ -24,6 +29,9 @@ class SPFWC_Admin_Order {
 
 	/**
 	 * Render columm: spfwc_status.
+	 *
+	 * @param  array $columns Existing columns.
+	 * @return array
 	 */
 	public function define_columns( $columns ) {
 		$columns['spfwc_status'] = __( 'Receipt Status', 'sonypayment-light-for-woocommerce' );
@@ -58,13 +66,13 @@ class SPFWC_Admin_Order {
 		}
 
 		$response = json_decode( $latest_log['response'], true );
-		if ( 'cvs' == $latest_log['payment_type'] ) {
+		if ( 'cvs' === $latest_log['payment_type'] ) {
 			$expired = $this->check_paylimit( $order_id, $trans_code );
 			if ( $expired ) {
 				$operation_name = __( 'Expired', 'sonypayment-light-for-woocommerce' );
 				$class          = 'cvs-expired';
 			} else {
-				if ( isset( $latest_log['operate_id'] ) && '2Del' == $latest_log['operate_id'] ) {
+				if ( isset( $latest_log['operate_id'] ) && '2Del' === $latest_log['operate_id'] ) {
 					$operation_name = __( 'Canceled', 'sonypayment-light-for-woocommerce' );
 					$class          = 'cvs-del';
 				} else {
@@ -138,6 +146,11 @@ class SPFWC_Admin_Order {
 
 	/**
 	 * Settlement actions latest.
+	 *
+	 * @param  int    $order_id Order ID.
+	 * @param  string $trans_code Transaction code.
+	 * @param  string $payment_method Payment method.
+	 * @return string
 	 */
 	private function settlement_latest_info( $order_id, $trans_code, $payment_method ) {
 
@@ -146,12 +159,12 @@ class SPFWC_Admin_Order {
 		if ( $latest_log ) {
 			$response         = json_decode( $latest_log['response'], true );
 			$latest_operation = '';
-			if ( 'sonypayment-light_cvs' == $payment_method ) {
+			if ( 'sonypayment-light_cvs' === $payment_method ) {
 				$expired = $this->check_paylimit( $order_id, $trans_code );
 				if ( $expired ) {
 					$latest_operation = '<span class="spfwc-settlement-admin cvs-expired">' . esc_html__( 'Expired', 'sonypayment-light-for-woocommerce' ) . '</span>';
 				} else {
-					if ( isset( $latest_log['operate_id'] ) && '2Del' == $latest_log['operate_id'] ) {
+					if ( isset( $latest_log['operate_id'] ) && '2Del' === $latest_log['operate_id'] ) {
 						$latest_operation = '<span class="spfwc-settlement-admin cvs-del">' . esc_html__( 'Canceled', 'sonypayment-light-for-woocommerce' ) . '</span>';
 					} else {
 						if ( isset( $response['NyukinDate'] ) ) {
@@ -163,17 +176,17 @@ class SPFWC_Admin_Order {
 				}
 			}
 			$latest .= '<table>';
-			if ( $latest_operation != '' ) {
+			if ( '' !== $latest_operation ) {
 				$latest .= '<tr><td colspan="2">' . $latest_operation . '</td></tr>';
 			}
 			$latest .= '<tr><th>' . esc_html__( 'Transaction date', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( $latest_log['timestamp'] ) . '</td></tr>
 				<tr><th>' . esc_html__( 'Transaction code', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( $latest_log['trans_code'] ) . '</td></tr>';
-			if ( 'sonypayment-light' == $payment_method && isset( $response['SecureResultCode'] ) ) {
+			if ( 'sonypayment-light' === $payment_method && isset( $response['SecureResultCode'] ) ) {
 				$latest .= '<tr><th>' . esc_html__( '3D Secure result code', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( $response['SecureResultCode'] ) . '</td></tr>';
 			}
-			if ( 'sonypayment-light' == $payment_method && isset( $response['PayType'] ) && '01' !== $response['PayType'] ) {
+			if ( 'sonypayment-light' === $payment_method && isset( $response['PayType'] ) && '01' !== $response['PayType'] ) {
 				$latest .= '<tr><th>' . esc_html__( 'The number of installments', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( spfwc_get_paytype( $response['PayType'] ) ) . '</td></tr>';
-			} elseif ( 'sonypayment-light_cvs' == $payment_method && ! isset( $response['NyukinDate'] ) && isset( $response['PayLimit'] ) ) {
+			} elseif ( 'sonypayment-light_cvs' === $payment_method && ! isset( $response['NyukinDate'] ) && isset( $response['PayLimit'] ) ) {
 				$latest .= '<tr><th>' . esc_html__( 'Payment deadline', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( spfwc_get_formatted_date( substr( $response['PayLimit'], 0, 8 ), false ) ) . '</td></tr>';
 			}
 			$latest .= '</table>';
@@ -183,6 +196,10 @@ class SPFWC_Admin_Order {
 
 	/**
 	 * Check already deposited.
+	 *
+	 * @param  int    $order_id Order ID.
+	 * @param  string $trans_code Transaction code.
+	 * @return bool
 	 */
 	private function check_paid( $order_id, $trans_code ) {
 
@@ -191,7 +208,7 @@ class SPFWC_Admin_Order {
 		if ( $log_data ) {
 			foreach ( (array) $log_data as $data ) {
 				$response = json_decode( $data['response'], true );
-				if ( isset( $response['OperateId'] ) && 'paid' == $response['OperateId'] ) {
+				if ( isset( $response['OperateId'] ) && 'paid' === $response['OperateId'] ) {
 					$paid = true;
 					break;
 				}
@@ -202,6 +219,10 @@ class SPFWC_Admin_Order {
 
 	/**
 	 * Validity check of payment deadline.
+	 *
+	 * @param  int    $order_id Order ID.
+	 * @param  string $trans_code Transaction code.
+	 * @return bool
 	 */
 	private function check_paylimit( $order_id, $trans_code ) {
 

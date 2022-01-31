@@ -1,8 +1,7 @@
 <?php
 /**
- * WC_Gateway_SonyPayment_CVS class.
+ * WC_Gateway_SonyPayment_light_CVS class.
  *
- * @extends WC_Payment_Gateway
  * @package Sony Payment Services light for WooCommerce
  * @since 1.0.0
  */
@@ -11,6 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * WC_Gateway_SonyPayment_light_CVS class.
+ *
+ * @extends WC_Payment_Gateway
+ * @since 1.0.0
+ */
 class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
@@ -70,7 +75,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 			parent::admin_options();
 		} else {
 			?>
-			<div class="inline error"><p><strong><?php echo esc_html__( 'Gateway disabled', 'sonypayment-light-for-woocommerce' ); ?></strong>: <?php echo esc_html__( 'SonyPayment does not support your store currency.', 'sonypayment-light-for-woocommerce' ); ?></p></div>
+			<div class="inline error"><p><strong><?php esc_html_e( 'Gateway disabled', 'sonypayment-light-for-woocommerce' ); ?></strong>: <?php esc_html_e( 'SonyPayment does not support your store currency.', 'sonypayment-light-for-woocommerce' ); ?></p></div>
 			<?php
 		}
 	}
@@ -269,7 +274,9 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 	/**
 	 * Process the payment.
 	 *
-	 * @param int $order_id
+	 * @param  int  $order_id Order ID.
+	 * @param  bool $retry Retry.
+	 * @throws SPFWC_Exception If payment is invalid.
 	 * @return array
 	 */
 	public function process_payment( $order_id, $retry = true ) {
@@ -290,8 +297,8 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				if ( empty( $billing_name_kana ) ) {
 					$billing_name_kana = $billing_name;
 				}
-				$item_name         = '';
-				$order_items       = $order->get_items();
+				$item_name   = '';
+				$order_items = $order->get_items();
 				foreach ( $order->get_items() as $item_id => $item ) {
 					$item_name = mb_convert_kana( $item->get_name(), 'ASKV' );
 					break;
@@ -404,6 +411,10 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Store extra meta data for an order.
+	 *
+	 * @param array    $response_data SLN response data.
+	 * @param WC_Order $order Order object.
+	 * @param array    $params Connection parameters.
 	 */
 	public function process_response( $response_data, $order, $params ) {
 
@@ -441,6 +452,11 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
 	 * Payment detail in emails.
+	 *
+	 * @param WC_Order $order Order object.
+	 * @param bool     $sent_to_admin Sent to admin.
+	 * @param bool     $plain_text Email format: plain text or HTML.
+	 * @param string   $email Email address.
 	 */
 	public function email_payment_detail( $order, $sent_to_admin, $plain_text, $email ) {
 
@@ -454,37 +470,38 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 		$paylimit_formatted = ( $paylimit ) ? spfwc_get_formatted_date( $paylimit ) : $paylimit;
 
 		if ( $plain_text ) {
-			echo esc_html__( 'Payment method', 'sonypayment-light-for-woocommerce' ) . "\n\n";
-			echo esc_html( $paylimit_formatted ) . "\n\n";
-			echo esc_html__( 'If the payment has not been completed yet, please proceed the payment process from the following URL.', 'sonypayment-light-for-woocommerce' ) . "\n\n";
-			echo esc_html__( 'Payment URL', 'sonypayment-light-for-woocommerce' ) . ':' . "\n\n";
-			echo esc_html__( 'The due date of the payment', 'sonypayment-light-for-woocommerce' ) . ':' . "\n\n";
-			echo esc_html( $url ) . "\n\n";
+			$payment_detail  = "\n" . esc_html__( 'Payment method', 'sonypayment-light-for-woocommerce' ) . "\n\n";
+			$payment_detail .= esc_html__( 'If the payment has not been completed yet, please proceed the payment process from the following URL.', 'sonypayment-light-for-woocommerce' ) . "\n";
+			$payment_detail .= esc_html__( 'Payment URL', 'sonypayment-light-for-woocommerce' ) . ':' . esc_url( $url ) . "\n";
+			$payment_detail .= esc_html__( 'The due date of the payment', 'sonypayment-light-for-woocommerce' ) . ':' . esc_html( $paylimit_formatted ) . "\n";
 		} else {
-			$text_align = ( is_rtl() ) ? 'right' : 'left';
-			$email      = '<table id="spfwc-email-payment-detail" cellspacing="0" cellpadding="0" style="width: 100%; vertical-align: top; margin-bottom: 40px; padding:0;" border="0">
+			$text_align     = ( is_rtl() ) ? 'right' : 'left';
+			$payment_detail = '<table id="spfwc-email-payment-detail" cellspacing="0" cellpadding="0" style="width: 100%; vertical-align: top; margin-bottom: 40px; padding:0;" border="0">
 				<tr>
-				<td style="text-align:<?php echo $text_align; ?>; font-family: \'Helvetica Neue\', Helvetica, Roboto, Arial, sans-serif; border:0; padding:0;" valign="top" width="50%">
+				<td style="text-align:' . $text_align . '; font-family: \'Helvetica Neue\', Helvetica, Roboto, Arial, sans-serif; border:0; padding:0;" valign="top" width="50%">
 					<h2>' . esc_html__( 'Payment method', 'sonypayment-light-for-woocommerce' ) . '</h2>
-					<div style="padding:12px 12px 0;color:#636363;border:1px solid #e5e5e5">
+					<div style="padding:12px;color:#636363;border:1px solid #e5e5e5">
 						<div>
-							<span class="text">' . __( 'If the payment has not been completed yet, please proceed the payment process from the following URL.', 'sonypayment-light-for-woocommerce' ) . '</span>
+							<span>' . __( 'If the payment has not been completed yet, please proceed the payment process from the following URL.', 'sonypayment-light-for-woocommerce' ) . '</span>
 						</div>
 						<div>
-							<strong>' . esc_html__( 'Payment URL', 'sonypayment-light-for-woocommerce' ) . ':</strong> <span class="text">' . esc_html( $url ) . '</span>
+							<strong>' . esc_html__( 'Payment URL', 'sonypayment-light-for-woocommerce' ) . ':</strong> <span>' . esc_html( $url ) . '</span>
 						</div>
 						<div>
-							<strong>' . esc_html__( 'The due date of the payment', 'sonypayment-light-for-woocommerce' ) . ':</strong> <span class="text">' . esc_html( $paylimit_formatted ) . '</span>
+							<strong>' . esc_html__( 'The due date of the payment', 'sonypayment-light-for-woocommerce' ) . ':</strong> <span>' . esc_html( $paylimit_formatted ) . '</span>
 						</div>
 					</div>
 				</td></tr>
 			</table>';
-			echo $email;
 		}
+		echo apply_filters( 'spfwc_email_payment_detail_cvs', $payment_detail, $order, $plain_text );
 	}
 
 	/**
 	 * Get settlement fee.
+	 *
+	 * @param  string $amount Amount.
+	 * @return string $amount Fee amount.
 	 */
 	public function get_settlement_fee( $amount ) {
 		$fee                 = 0;

@@ -10,8 +10,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_Install class.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_Install {
 
+	/**
+	 * DB updates and callbacks that need to be run per version.
+	 *
+	 * @var array
+	 */
 	private static $db_updates = array();
 
 	/**

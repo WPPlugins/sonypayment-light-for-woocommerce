@@ -9,30 +9,30 @@
 /**
  * Transaction code.
  *
- * @param int $digit
+ * @param  int $digits Generated digits.
  * @return string
  */
-function spfwc_get_transaction_code( $digit = 12 ) {
-	$num              = str_repeat( '9', $digit );
-	$transaction_code = apply_filters( 'spfwc_transaction_code', sprintf( '%0' . $digit . 'd', mt_rand( 1, (int) $num ) ), $num );
+function spfwc_get_transaction_code( $digits = 12 ) {
+	$num              = str_repeat( '9', $digits );
+	$transaction_code = apply_filters( 'spfwc_transaction_code', sprintf( '%0' . $digits . 'd', wp_rand( 1, (int) $num ) ), $num );
 	return $transaction_code;
 }
 
 /**
  * Inittial transaction code.
  *
- * @param int $digit
+ * @param  int $digits Generated digits.
  * @return string
  */
-function spfwc_init_transaction_code( $digit = 12 ) {
-	$transaction_code = apply_filters( 'spfwc_init_transaction_code', str_repeat( '9', $digit ) );
+function spfwc_init_transaction_code( $digits = 12 ) {
+	$transaction_code = apply_filters( 'spfwc_init_transaction_code', str_repeat( '9', $digits ) );
 	return $transaction_code;
 }
 
 /**
  * Transaction date.
  *
- * @return 'yyyymmdd'
+ * @return string 'yyyymmdd'
  */
 function spfwc_get_transaction_date() {
 	$transaction_date = date_i18n( 'Ymd', current_time( 'timestamp' ) );
@@ -41,19 +41,23 @@ function spfwc_get_transaction_date() {
 
 /**
  * Date format.
+ *
+ * @param  string $date Date.
+ * @param  bool   $localize Translate|Original.
+ * @return string
  */
 function spfwc_get_formatted_date( $date, $localize = true ) {
-	if ( strlen( $date ) == 14 ) {
+	if ( 14 === strlen( $date ) ) {
 		$formatted_date = substr( $date, 0, 4 ) . '-' . substr( $date, 4, 2 ) . '-' . substr( $date, 6, 2 ) . ' ' . substr( $date, 8, 2 ) . ':' . substr( $date, 10, 2 ) . ':' . substr( $date, 12, 2 );
 		if ( $localize ) {
 			$formatted_date = date_i18n( __( 'M j, Y @ G:i:s', 'sonypayment-light-for-woocommerce' ), strtotime( $formatted_date ) );
 		}
-	} elseif ( strlen( $date ) == 12 ) {
+	} elseif ( 12 === strlen( $date ) ) {
 		$formatted_date = substr( $date, 0, 4 ) . '-' . substr( $date, 4, 2 ) . '-' . substr( $date, 6, 2 ) . ' ' . substr( $date, 8, 2 ) . ':' . substr( $date, 10, 2 );
 		if ( $localize ) {
 			$formatted_date = date_i18n( __( 'M j, Y @ G:i', 'sonypayment-light-for-woocommerce' ), strtotime( $formatted_date ) );
 		}
-	} elseif ( strlen( $date ) == 8 ) {
+	} elseif ( 8 === strlen( $date ) ) {
 		$formatted_date = substr( $date, 0, 4 ) . '-' . substr( $date, 4, 2 ) . '-' . substr( $date, 6, 2 );
 		if ( $localize ) {
 			$formatted_date = date_i18n( __( 'M j, Y', 'sonypayment-light-for-woocommerce' ), strtotime( $formatted_date ) );
@@ -67,8 +71,8 @@ function spfwc_get_formatted_date( $date, $localize = true ) {
 /**
  * Get order property with compatibility for WC lt 3.0.
  *
- * @param WC_Order $order Order object.
- * @param string   $key   Order property.
+ * @param  WC_Order $order Order object.
+ * @param  string   $key   Order property.
  * @return mixed Value of order property.
  */
 function spfwc_get_order_prop( $order, $key ) {
@@ -93,7 +97,7 @@ if ( ! function_exists( 'is_edit_cardmember_page' ) ) {
 /**
  * Operation name.
  *
- * @param $OperateId
+ * @param  string $OperateId Operation ID.
  * @return string
  */
 function spfwc_get_operation_name( $OperateId ) {
@@ -172,7 +176,7 @@ function spfwc_get_operation_name( $OperateId ) {
 /**
  * Storage agency name.
  *
- * @param  $CvsCd
+ * @param  string $CvsCd Convenience store code.
  * @return string
  */
 function spfwc_get_cvs_name( $CvsCd ) {
@@ -243,7 +247,7 @@ function spfwc_get_cvs_name( $CvsCd ) {
 /**
  * The number of installments.
  *
- * @param  $PayType
+ * @param  string $PayType Number of payments.
  * @return string
  */
 function spfwc_get_paytype( $PayType ) {
@@ -277,7 +281,7 @@ function spfwc_get_paytype( $PayType ) {
 /**
  * Card members have active orders.
  *
- * @param  $customer_id
+ * @param  int $customer_id The WP user ID.
  * @return bool
  */
 function spfwc_get_customer_active_card_orders( $customer_id ) {

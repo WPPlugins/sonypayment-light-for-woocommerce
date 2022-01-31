@@ -2,10 +2,10 @@
 Contributors: collne, sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
 Donate link: https://www.collne.com/
-Requires at least: 5.5
-Tested up to: 5.8
+Requires at least: 6.1
+Tested up to: 5.9
 Requires PHP: 7.0 - 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,11 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.0.8 - 2022-01-31 =
+* Update - WordPress tested up to 5.9
+* Update - WC tested up to 6.1
+* Fix - The layout of the payment information in Online Payment Collection Agency Service text message is broken.
 
 = 1.0.7 - 2021-07-26 =
 * Update - WordPress tested up to 5.8

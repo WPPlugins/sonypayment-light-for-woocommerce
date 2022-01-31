@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_Payment_Response_Handler class.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_Payment_Response_Handler {
 
 	/**
@@ -21,6 +26,8 @@ class SPFWC_Payment_Response_Handler {
 
 	/**
 	 * Response handler.
+	 *
+	 * @throws SPFWC_Exception Failed to return from 3D secure authentication..
 	 */
 	public function response_handler() {
 
@@ -29,7 +36,7 @@ class SPFWC_Payment_Response_Handler {
 		}
 
 		try {
-			// Payment response
+			// Payment response.
 			if ( $this->is_valid_payment_notification() ) {
 				$settings = get_option( 'woocommerce_sonypayment-light_cvs_settings', array() );
 				if ( $settings['merchant_id'] === wp_unslash( $_REQUEST['MerchantId'] ) ) {
@@ -57,7 +64,7 @@ class SPFWC_Payment_Response_Handler {
 			} elseif ( isset( $_REQUEST['EncryptValue'] ) ) {
 				$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 
-				// 3D Secure Authentication response
+				// 3D Secure Authentication response.
 				if ( 'yes' === $settings['three_d_secure'] ) {
 					$encrypt_value = SPFWC_SLN_Connection::get_decrypt_value_3dsecure( wp_unslash( $_REQUEST['EncryptValue'] ) );
 					if ( ! $encrypt_value ) {
@@ -127,10 +134,10 @@ class SPFWC_Payment_Response_Handler {
 						if ( isset( $response_data['SecureResultCode'] ) ) {
 							echo '<input type="hidden" name="SecureResultCode" value="' . $response_data['SecureResultCode'] . '" />' . "\n";
 						}
+						// 3D Secure Authentication complete.
 						?>
-						<?php // 3D Secure Authentication complete. ?>
 						<input type="hidden" name="done3d" value="1" />
-						<div class="wait_message" style="text-align: center; margin-top: 100px;"><?php esc_html_e( __( 'Please wait a moment.', 'sonypayment-light-for-woocommerce' ) ); ?></div>
+						<div class="wait_message" style="text-align: center; margin-top: 100px;"><?php esc_html_e( 'Please wait a moment.', 'sonypayment-light-for-woocommerce' ); ?></div>
 						</form>
 						</body>
 						</html>
@@ -142,7 +149,6 @@ class SPFWC_Payment_Response_Handler {
 					exit;
 				}
 			}
-
 		} catch ( Exception $e ) {
 			wc_add_notice( $e->getLocalizedMessage(), 'error' );
 			SPFWC_Logger::add_log( 'Error: ' . $e->getMessage() );
@@ -179,6 +185,7 @@ class SPFWC_Payment_Response_Handler {
 	/**
 	 * Checks if required items are set.
 	 *
+	 * @param  array $response_data 3D Secure response.
 	 * @return bool
 	 */
 	public function is_valid_3dsecure_response( $response_data = null ) {

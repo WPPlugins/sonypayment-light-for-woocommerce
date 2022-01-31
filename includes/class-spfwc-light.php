@@ -10,15 +10,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Woo_SonyPayment_light class.
+ *
+ * @since 1.0.0
+ */
 class Woo_SonyPayment_light {
 
 	/**
 	 * Instance of this class.
+	 *
+	 * @var object
 	 */
 	protected static $instance = null;
 
 	/**
 	 * WP_Error object.
+	 *
+	 * @var WP_Error
 	 */
 	public $error;
 
@@ -137,9 +146,9 @@ class Woo_SonyPayment_light {
 
 		switch ( $screen_id ) {
 			case 'woocommerce_page_wc-settings':
-				if ( ! empty( $current_section ) && 'sonypayment-light' == $current_section ) {
+				if ( ! empty( $current_section ) && 'sonypayment-light' === $current_section ) {
 					wp_enqueue_script( 'sonypayment_admin_scripts', plugins_url( 'assets/js/spfwc-light-admin.js', SPFWC_LIGHT_PLUGIN_FILE ), array(), SPFWC_LIGHT_VERSION, true );
-				} elseif ( ! empty( $current_section ) && 'sonypayment-light_cvs' == $current_section ) {
+				} elseif ( ! empty( $current_section ) && 'sonypayment-light_cvs' === $current_section ) {
 					wp_register_script( 'sonypayment_admin_cvs_scripts', plugins_url( 'assets/js/spfwc-light-admin-cvs.js', SPFWC_LIGHT_PLUGIN_FILE ), array(), SPFWC_LIGHT_VERSION, true );
 					$sonypayment_admin_cvs_params          = array();
 					$sonypayment_admin_cvs_params['label'] = array(
@@ -163,13 +172,16 @@ class Woo_SonyPayment_light {
 	/**
 	 * Enqueue admin styles.
 	 */
-	function admin_styles() {
+	public function admin_styles() {
 
 		wp_enqueue_style( 'sonypayment_admin_styles', plugins_url( 'assets/css/spfwc-light-admin.css', SPFWC_LIGHT_PLUGIN_FILE ), array(), SPFWC_LIGHT_VERSION );
 	}
 
 	/**
 	 * Add the gateways to WooCommerce.
+	 *
+	 * @param  array $methods Gateway methods.
+	 * @return array
 	 */
 	public function add_gateways( $methods ) {
 		$methods[] = 'WC_Gateway_SonyPayment_light';
@@ -179,6 +191,9 @@ class Woo_SonyPayment_light {
 
 	/**
 	 * Adds plugin action links.
+	 *
+	 * @param  mixed $links Plugin action links.
+	 * @return array
 	 */
 	public function plugin_action_links( $links ) {
 		$plugin_links = array(
@@ -189,6 +204,9 @@ class Woo_SonyPayment_light {
 
 	/**
 	 * Modifies the order of the gateways displayed in admin.
+	 *
+	 * @param  array $sections Sections.
+	 * @return array
 	 */
 	public function get_sections_checkout( $sections ) {
 		unset( $sections['sonypayment-light'] );

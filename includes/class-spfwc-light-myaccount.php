@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_MyAccount class.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_MyAccount {
 
 	/**
@@ -27,6 +32,9 @@ class SPFWC_MyAccount {
 
 	/**
 	 * Add "Edit card member page" to My Account.
+	 *
+	 * @param  array $query_vars Query vars.
+	 * @return array
 	 */
 	public function get_query_vars( $query_vars ) {
 		$query_vars['edit-cardmember'] = 'edit-cardmember';
@@ -35,6 +43,9 @@ class SPFWC_MyAccount {
 
 	/**
 	 * Menu name of "Edit card member page".
+	 *
+	 * @param  array $items Navigation items.
+	 * @return array
 	 */
 	public function account_menu_items( $items ) {
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
@@ -75,6 +86,9 @@ class SPFWC_MyAccount {
 
 	/**
 	 * Title of "Edit card member page".
+	 *
+	 * @param  string $title The page title.
+	 * @return string
 	 */
 	public function get_endpoint_title( $title ) {
 		$customer_id = get_current_user_id();
@@ -89,6 +103,8 @@ class SPFWC_MyAccount {
 
 	/**
 	 * Update card information.
+	 *
+	 * @throws SPFWC_Exception On error.
 	 */
 	public function save_cardmember() {
 		global $wp;
@@ -149,7 +165,7 @@ class SPFWC_MyAccount {
 							$localized_message = '';
 							$responsecd        = explode( '|', $response_token['ResponseCd'] . '|' . $response_token['TokenResponseCd'] );
 							foreach ( (array) $responsecd as $cd ) {
-								if ( 'OK' != $cd ) {
+								if ( 'OK' !== $cd ) {
 									$error_message = SPFWC_Payment_Message::error_message( $cd );
 									if ( ! empty( $error_message ) ) {
 										$localized_message .= $error_message . '<br />';
@@ -223,6 +239,8 @@ class SPFWC_MyAccount {
 
 	/**
 	 * Update card member.
+	 *
+	 * @throws SPFWC_Exception On error.
 	 */
 	public function delete_cardmember() {
 		global $wp;

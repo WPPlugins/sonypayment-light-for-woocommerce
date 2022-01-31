@@ -2,7 +2,6 @@
 /**
  * WC_Gateway_SonyPayment class.
  *
- * @extends WC_Payment_Gateway
  * @package Sony Payment Services light for WooCommerce
  * @since 1.0.0
  */
@@ -11,6 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * WC_Gateway_SonyPayment class.
+ *
+ * @extends WC_Payment_Gateway
+ * @since 1.0.0
+ */
 class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 	/**
@@ -73,7 +78,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			parent::admin_options();
 		} else {
 			?>
-			<div class="inline error"><p><strong><?php echo esc_html__( 'Gateway disabled', 'sonypayment-light-for-woocommerce' ); ?></strong>: <?php echo esc_html__( 'SonyPayment does not support your store currency.', 'sonypayment-light-for-woocommerce' ); ?></p></div>
+			<div class="inline error"><p><strong><?php esc_html_e( 'Gateway disabled', 'sonypayment-light-for-woocommerce' ); ?></strong>: <?php esc_html_e( 'SonyPayment does not support your store currency.', 'sonypayment-light-for-woocommerce' ); ?></p></div>
 			<?php
 		}
 	}
@@ -113,7 +118,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 	public function init_form_fields() {
 
 		$this->form_fields = apply_filters(
-			'spfwc-light_gateway_settings',
+			'spfwc_light_gateway_settings',
 			array(
 				'enabled'        => array(
 					'title'   => __( 'Enable/Disable', 'sonypayment-light-for-woocommerce' ),
@@ -320,30 +325,34 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			$member      = new SPFWC_Card_Member( $customer_id );
 			if ( $member->is_card_member() ) :
 				$response_member = $member->search_card_member();
-				$cardlast4       = ( 'OK' == $response_member['ResponseCd'] && isset( $response_member['CardNo'] ) ) ? substr( $response_member['CardNo'], -4 ) : '****';
+				$cardlast4       = ( 'OK' === $response_member['ResponseCd'] && isset( $response_member['CardNo'] ) ) ? substr( $response_member['CardNo'], -4 ) : '****';
 				?>
 			<p class="form-row form-row-wide">
-				<input id="<?php esc_attr_e( $this->id ); ?>-card-member-option-saved" name="<?php esc_attr_e( $this->id ); ?>_card_member_option" type="radio" class="input-radio" value="saved" />
-				<label for="<?php esc_attr_e( $this->id ); ?>-card-member-option-saved" style="display:inline;"><?php echo esc_html__( 'Using the saved credit card.', 'sonypayment-light-for-woocommerce' ); ?></label>
+				<input id="<?php echo esc_attr( $this->id ); ?>-card-member-option-saved" name="<?php echo esc_attr( $this->id ); ?>_card_member_option" type="radio" class="input-radio" value="saved" />
+				<label for="<?php echo esc_attr( $this->id ); ?>-card-member-option-saved" style="display:inline;"><?php esc_html_e( 'Using the saved credit card.', 'sonypayment-light-for-woocommerce' ); ?></label>
 			</p>
 			<p class="form-row form-row-wide">
-				<label for="<?php esc_attr_e( $this->id ); ?>-card-member-cardlast4" style="display:inline;"><?php echo esc_html__( 'Last 4 digits of the saved card number: ', 'sonypayment-light-for-woocommerce' ); ?></label>
-				<span id="<?php esc_attr_e( $this->id ); ?>-card-member-cardlast4"><?php echo $cardlast4; ?></span>
+				<label for="<?php echo esc_attr( $this->id ); ?>-card-member-cardlast4" style="display:inline;"><?php esc_html_e( 'Last 4 digits of the saved card number: ', 'sonypayment-light-for-woocommerce' ); ?></label>
+				<span id="<?php echo esc_attr( $this->id ); ?>-card-member-cardlast4"><?php echo esc_html( $cardlast4 ); ?></span>
 			</p>
-				<?php if ( $this->always_save ) : ?>
+				<?php
+				if ( $this->always_save ) :
+					?>
 			<p class="form-row form-row-wide">
-				<input id="<?php esc_attr_e( $this->id ); ?>-card-member-option-change" name="<?php esc_attr_e( $this->id ); ?>_card_member_option" type="radio" class="input-radio" value="change" />
-				<label for="<?php esc_attr_e( $this->id ); ?>-card-member-option-change" style="display:inline;"><?php echo esc_html__( 'Change the saved credit card and pay.', 'sonypayment-light-for-woocommerce' ); ?></label>
+				<input id="<?php echo esc_attr( $this->id ); ?>-card-member-option-change" name="<?php echo esc_attr( $this->id ); ?>_card_member_option" type="radio" class="input-radio" value="change" />
+				<label for="<?php echo esc_attr( $this->id ); ?>-card-member-option-change" style="display:inline;"><?php esc_html_e( 'Change the saved credit card and pay.', 'sonypayment-light-for-woocommerce' ); ?></label>
 			</p>
-				<?php else : ?>
+					<?php
+				else :
+					?>
 			<p class="form-row form-row-wide">
-				<input id="<?php esc_attr_e( $this->id ); ?>-card-member-option-unsaved" name="<?php esc_attr_e( $this->id ); ?>_card_member_option" type="radio" class="input-radio" value="unsaved" />
-				<label for="<?php esc_attr_e( $this->id ); ?>-card-member-option-unsaved" style="display:inline;"><?php echo esc_html__( 'Using a new credit card.', 'sonypayment-light-for-woocommerce' ); ?></label>
+				<input id="<?php echo esc_attr( $this->id ); ?>-card-member-option-unsaved" name="<?php echo esc_attr( $this->id ); ?>_card_member_option" type="radio" class="input-radio" value="unsaved" />
+				<label for="<?php echo esc_attr( $this->id ); ?>-card-member-option-unsaved" style="display:inline;"><?php esc_html_e( 'Using a new credit card.', 'sonypayment-light-for-woocommerce' ); ?></label>
 			</p>
-				<?php endif; ?>
-			<?php endif; ?>
-		<?php endif; ?>
-		<?php
+					<?php
+				endif;
+			endif;
+		endif;
 		foreach ( $fields as $field ) {
 			echo $field;
 		}
@@ -400,6 +409,8 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 	/**
 	 * Selection of installments field.
+	 *
+	 * @param string $paytype Number of payments.
 	 */
 	public function paytype_select_field( $paytype = '' ) {
 
@@ -512,8 +523,9 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 	/**
 	 * Process the payment.
 	 *
-	 * @param  int     $order_id
-	 * @param  boolean $retry
+	 * @param  int  $order_id Order ID.
+	 * @param  bool $retry Retry.
+	 * @throws SPFWC_Exception If payment is invalid.
 	 * @return array
 	 */
 	public function process_payment( $order_id, $retry = true ) {
@@ -572,7 +584,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 						$localized_message = '';
 						$responsecd        = explode( '|', $response_token['ResponseCd'] . '|' . $response_token['TokenResponseCd'] );
 						foreach ( (array) $responsecd as $cd ) {
-							if ( 'OK' != $cd ) {
+							if ( 'OK' !== $cd ) {
 								$error_message = SPFWC_Payment_Message::error_message( $cd );
 								if ( ! empty( $error_message ) ) {
 									$localized_message .= $error_message . '<br />';
@@ -632,15 +644,15 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					</head>
 					<body onload="javascript:document.forms['redirectForm'].submit();">
 					<form action="<?php echo esc_url( $send_url ); ?>" method="post" id="redirectForm">
-					<input type="hidden" name="MerchantId" value="<?php esc_attr_e( $this->merchant_id ); ?>" />
-					<input type="hidden" name="EncryptValue" value="<?php echo $encrypt_value; ?>" />
+					<input type="hidden" name="MerchantId" value="<?php echo esc_attr( $this->merchant_id ); ?>" />
+					<input type="hidden" name="EncryptValue" value="<?php echo esc_attr( $encrypt_value ); ?>" />
 					</form>
 					</body>
 					</html>
 					<?php
-					$redirectForm = ob_get_contents();
+					$redirect_form = ob_get_contents();
 					ob_end_clean();
-					echo $redirectForm;
+					echo $redirect_form;
 					exit;
 				}
 			}
@@ -774,6 +786,9 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 	/**
 	 * Store extra meta data for an order.
+	 *
+	 * @param array    $response_data SLN response data.
+	 * @param WC_Order $order Order object.
 	 */
 	public function process_response( $response_data, $order ) {
 

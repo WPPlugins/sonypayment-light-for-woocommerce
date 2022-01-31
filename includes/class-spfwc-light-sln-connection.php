@@ -2,8 +2,6 @@
 /**
  * SPFWC_SLN_Connection class.
  *
- * Connection with SLN.
- *
  * @package Sony Payment Services light for WooCommerce
  * @since 1.0.0
  */
@@ -12,6 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_SLN_Connection class.
+ * Connection with SLN.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_SLN_Connection {
 
 	const SEND_URL          = 'https://www.e-scott.jp/online/aut/OAUT002.do';
@@ -67,62 +71,122 @@ class SPFWC_SLN_Connection {
 		$this->connection_timeout = 60;
 	}
 
+	/**
+	 * Connection URL.
+	 *
+	 * @return string
+	 */
 	public function send_url() {
 		$url = ( $this->testmode ) ? self::TEST_SEND_URL : self::SEND_URL;
 		return $url;
 	}
 
+	/**
+	 * Connection membership URL.
+	 *
+	 * @return string
+	 */
 	public function send_url_member() {
 		$url = ( $this->testmode ) ? self::TEST_SEND_URL_MEMBER : self::SEND_URL_MEMBER;
 		return $url;
 	}
 
+	/**
+	 * Connection API URL.
+	 *
+	 * @return string
+	 */
 	public static function api_token_url() {
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$url      = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? self::TEST_API_TOKEN_URL : self::API_TOKEN_URL;
 		return $url;
 	}
 
+	/**
+	 * Connection Token URL.
+	 *
+	 * @return string
+	 */
 	public function send_url_token() {
 		$url = ( $this->testmode ) ? self::TEST_SEND_URL_TOKEN : self::SEND_URL_TOKEN;
 		return $url;
 	}
 
+	/**
+	 * Connection 3D Secure URL.
+	 *
+	 * @return string
+	 */
 	public static function send_url_3dsecure() {
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$url      = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? self::TEST_SEND_URL_3DSECURE : self::SEND_URL_3DSECURE;
 		return $url;
 	}
 
+	/**
+	 * Connection Linktype URL.
+	 *
+	 * @return string
+	 */
 	public static function send_url_link() {
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$url      = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? self::TEST_SEND_URL_LINK : self::SEND_URL_LINK;
 		return $url;
 	}
 
+	/**
+	 * Connection CVS URL.
+	 *
+	 * @return string
+	 */
 	public function send_url_cvs() {
 		$url = ( $this->testmode ) ? self::TEST_SEND_URL_CVS : self::SEND_URL_CVS;
 		return $url;
 	}
 
+	/**
+	 * CVS redirect URL.
+	 *
+	 * @return string
+	 */
 	public static function redirect_url_cvs() {
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$url      = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? self::TEST_REDIRECT_URL_CVS : self::REDIRECT_URL_CVS;
 		return $url;
 	}
 
+	/**
+	 * Set connection URL.
+	 *
+	 * @param string $connection_url URL.
+	 */
 	public function set_connection_url( $connection_url ) {
 		$this->connection_url = $connection_url;
 	}
 
+	/**
+	 * Get connection URL.
+	 *
+	 * @return string
+	 */
 	public function get_connection_url() {
 		return $this->connection_url;
 	}
 
+	/**
+	 * Set connection time limit.
+	 *
+	 * @param int $connection_timeout Time limit (sec).
+	 */
 	public function set_connection_timeout( $connection_timeout = 0 ) {
 		$this->connection_timeout = $connection_timeout;
 	}
 
+	/**
+	 * Get connection time limit.
+	 *
+	 * @return string
+	 */
 	public function get_connection_timeout() {
 		return $this->connection_timeout;
 	}
@@ -137,9 +201,9 @@ class SPFWC_SLN_Connection {
 
 		$this->set_connection_url( $params['send_url'] );
 		// $this->set_connection_timeout( 60 );
-		$rValue = $this->send_request( $params['param_list'] );
-		if ( ! empty( $rValue ) ) {
-			$response = explode( "\r\n\r\n", $rValue );
+		$return_value = $this->send_request( $params['param_list'] );
+		if ( ! empty( $return_value ) ) {
+			$response = explode( "\r\n\r\n", $return_value );
 			parse_str( $response[1], $response_data );
 			if ( ! array_key_exists( 'ResponseCd', $response_data ) ) {
 				$response_data['ResponseCd'] = 'NG';
@@ -156,11 +220,11 @@ class SPFWC_SLN_Connection {
 	 * @param  array $param_list Request parameters.
 	 * @return array
 	 */
-	function send_request( &$param_list = array() ) {
+	public function send_request( &$param_list = array() ) {
 
-		$rValue = array();
+		$return_value = array();
 
-		// Parameter check
+		// Parameter check.
 		if ( empty( $param_list ) === false ) {
 
 			$url = parse_url( $this->connection_url );
@@ -192,7 +256,7 @@ class SPFWC_SLN_Connection {
 			$fp = @stream_socket_client( 'tlsv1.2://' . $url['host'] . ':443', $errno, $errstr, $this->connection_timeout, STREAM_CLIENT_CONNECT, $context );
 			if ( false === $fp ) {
 				SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: ' . __( 'TLS 1.2 connection failed.', 'sonypayment-light-for-woocommerce' ) );
-				return $rValue;
+				return $return_value;
 			}
 
 			if ( false !== $fp ) {
@@ -218,7 +282,7 @@ class SPFWC_SLN_Connection {
 					if ( true === $result ) {
 						if ( true !== $hm['timed_out'] ) {
 							// Get response data.
-							$rValue = $response_data;
+							$return_value = $response_data;
 						} else {
 							SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: ' . __( 'Timeout occurred during communication.', 'sonypayment-light-for-woocommerce' ) );
 						}
@@ -233,7 +297,7 @@ class SPFWC_SLN_Connection {
 			SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: ' . __( 'Invalid request parameter specification.', 'sonypayment-light-for-woocommerce' ) );
 		}
 
-		return $rValue;
+		return $return_value;
 	}
 
 	/**
@@ -266,7 +330,7 @@ class SPFWC_SLN_Connection {
 	}
 
 	/**
-	 * Encrypt value. ( For 3d Secure )
+	 * Encrypt value. ( For 3D Secure )
 	 *
 	 * @param  array $data Encrypt value.
 	 * @return string
@@ -282,7 +346,7 @@ class SPFWC_SLN_Connection {
 	}
 
 	/**
-	 * Decrypt value. ( For 3d Secure )
+	 * Decrypt value. ( For 3D Secure )
 	 *
 	 * @param  string $data Encrypt value.
 	 * @return array

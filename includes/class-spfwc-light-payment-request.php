@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_Payment_Request class.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_Payment_Request {
 
 	/**
@@ -61,8 +66,6 @@ class SPFWC_Payment_Request {
 
 	/**
 	 * Get card member info.
-	 *
-	 * @return array $data
 	 */
 	public function ajax_get_card_member() {
 		check_ajax_referer( 'spfwc-get_card_member', 'security' );

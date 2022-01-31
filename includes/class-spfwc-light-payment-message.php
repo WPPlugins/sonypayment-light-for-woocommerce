@@ -10,12 +10,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_Payment_Message class.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_Payment_Message {
 
 	/**
 	 * Response code message.
 	 *
-	 * @param  $ResponseCd
+	 * @param  string $ResponseCd Response code.
 	 * @return string
 	 */
 	public static function response_message( $ResponseCd ) {
@@ -618,7 +623,7 @@ class SPFWC_Payment_Message {
 	/**
 	 * Error code message.
 	 *
-	 * @param  $ResponseCd
+	 * @param  string $ResponseCd Response code.
 	 * @return string
 	 */
 	public static function error_message( $ResponseCd ) {

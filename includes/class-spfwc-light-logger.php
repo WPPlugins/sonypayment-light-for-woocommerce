@@ -10,8 +10,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * SPFWC_Logger class.
+ *
+ * @since 1.0.0
+ */
 class SPFWC_Logger {
 
+	/**
+	 * Logger instance.
+	 *
+	 * @var array
+	 */
 	public static $logger;
 
 	/**
@@ -19,7 +29,7 @@ class SPFWC_Logger {
 	 *
 	 * @param string $message Log message.
 	 * @param string $level   Optional. Default 'info'.
-	 *     emergency|alert|critical|error|warning|notice|info|debug
+	 *     emergency|alert|critical|error|warning|notice|info|debug.
 	 */
 	public static function add_log( $message, $level = 'info' ) {
 
