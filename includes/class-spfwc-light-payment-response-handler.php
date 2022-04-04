@@ -51,7 +51,14 @@ class SPFWC_Payment_Response_Handler {
 					} else {
 						$message = __( 'Payment is completed.', 'sonypayment-light-for-woocommerce' );
 					}
-					$order->update_status( 'processing', $message );
+					// $order->update_status( 'processing', $message );
+					wp_update_post(
+						array(
+							'ID'          => $order_id,
+							'post_status' => 'wc-processing',
+						)
+					);
+					$order->add_order_note( $message );
 
 					$trans_code                 = $response_data['MerchantFree1'];
 					$response_data['OperateId'] = 'paid';

@@ -324,7 +324,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 						$item_fee      = new WC_Order_Item_Fee();
 						$item_fee->set_amount( $fee );
 						$item_fee->set_total( $fee );
-						$item_fee->set_name( sprintf( __( '%s fee', 'woocommerce' ), wc_clean( $formatted_fee ) ) );
+						$item_fee->set_name( __( 'Settlement fee', 'sonypayment-light-for-woocommerce' ) );
 						$order->add_item( $item_fee );
 						$order->calculate_totals( false );
 						$order->save();
@@ -436,7 +436,8 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 			update_post_meta( $order_id, '_spfwc_cvs_paylimit', $params['param_list']['PayLimit'] );
 			SPFWC_Payment_Logger::add_log( $response_data, $order_id, $trans_code );
 
-			$order->payment_complete( $trans_code );
+			// $order->payment_complete( $trans_code );
+			$order->set_transaction_id( $trans_code );
 			$order->update_status( 'on-hold', __( 'Awaiting payment of online', 'sonypayment-light-for-woocommerce' ) );
 
 			// $message = __( 'Payment procedure is completed.', 'sonypayment-light-for-woocommerce' );
