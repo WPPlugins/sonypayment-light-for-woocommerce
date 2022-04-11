@@ -464,6 +464,9 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 		if ( $this->id !== $order->get_payment_method() ) {
 			return;
 		}
+		if ( ! in_array( $order->get_status(), array( 'pending', 'on-hold' ) ) ) {
+			return;
+		}
 
 		$order_id           = $order->get_id();
 		$url                = get_post_meta( $order_id, '_spfwc_cvs_url', true );

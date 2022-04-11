@@ -5,7 +5,7 @@ Donate link: https://www.collne.com/
 Requires at least: 6.3
 Tested up to: 5.9
 Requires PHP: 7.0 - 7.4
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.0.10 - 2022-04-11 =
+* Update - Disabled the display of the deposit procedure in the processing and completion e-mails when depositing funds through the Online Payment Collection Agency.
+* Fix - Deprecation warning for "capture_session_meta".
 
 = 1.0.9 - 2022-04-04 =
 * Update - WC tested up to 6.3

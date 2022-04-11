@@ -5,7 +5,7 @@
  * Description: When using Sony Payment Services, the payment of credit card, convenience store, bank ATM, online banking will be available.
  * Author: Collne Inc.
  * Author URI: https://www.collne.com/
- * Version: 1.0.9
+ * Version: 1.0.10
  * WC requires at least: 3.0
  * WC tested up to: 6.3
  * License: GNU General Public License v2.0
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SPFWC_LIGHT_VERSION', '1.0.9.2204041' );
+define( 'SPFWC_LIGHT_VERSION', '1.0.10.2204111' );
 define( 'SPFWC_LIGHT_PLUGIN_FILE', __FILE__ );
 define( 'SPFWC_LIGHT_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
 define( 'SPFWC_LIGHT_PLUGIN_URL', untrailingslashit( plugin_dir_url( __FILE__ ) ) );

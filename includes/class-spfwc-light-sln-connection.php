@@ -248,7 +248,11 @@ class SPFWC_SLN_Connection {
 			$hm      = array();
 			$context = stream_context_create(
 				array(
-					'ssl' => array( 'capture_session_meta' => true ),
+					'ssl' => array(
+						'capture_peer_cert'       => true,
+						'capture_peer_cert_chain' => true,
+						'disable_compression'     => true,
+					),
 				)
 			);
 
