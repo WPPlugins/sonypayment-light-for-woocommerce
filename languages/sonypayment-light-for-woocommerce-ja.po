@@ -2,23 +2,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sony Payment Services light for WooCommerce\n"
 "POT-Creation-Date: 2020-04-13 10:00:00+00:00\n"
-"PO-Revision-Date: 2020-11-14 15:02+0900\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"PO-Revision-Date: 2022-08-20 16:26+0900\n"
 "Last-Translator: \n"
-"Content-Transfer-Encoding: 8bit\n"
-"MIME-Version: 1.0\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "Language-Team: \n"
-"X-Generator: Poedit 2.4.2\n"
 "Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.1.1\n"
 
 #: woo-sonypayment-light.php
-msgid ""
-"When using Sony Payment Services, the payment of credit card, convenience store, bank ATM, online banking will "
-"be available."
-msgstr ""
-"ソニーペイメントサービスを利用すると、クレジットカード、コンビニエンスストア、銀行ATM、オンラインバンキングでのお"
-"支払いが可能となります。"
+msgid "When using Sony Payment Services, the payment of credit card, convenience store, bank ATM, online banking will be available."
+msgstr "ソニーペイメントサービスを利用すると、クレジットカード、コンビニエンスストア、銀行ATM、オンラインバンキングでのお支払いが可能となります。"
 
 #: includes/class-spfwc-light.php
 msgid "Settings"
@@ -30,11 +26,8 @@ msgstr "ソニーペイメント"
 msgid "SonyPayment Online Payment Collection Agency Service"
 msgstr "ソニーペイメント オンライン収納代行サービス"
 
-msgid ""
-"The %1$s version could not be activated because the %2$s version has been activated. The light version and the "
-"pro version cannot be activated at the same time."
-msgstr ""
-"%2$s版が有効化されているため、%1$s版を有効化できませんでした。light版とpro版は同時に有効化することができません。"
+msgid "The %1$s version could not be activated because the %2$s version has been activated. The light version and the pro version cannot be activated at the same time."
+msgstr "%2$s版が有効化されているため、%1$s版を有効化できませんでした。light版とpro版は同時に有効化することができません。"
 
 #: includes/class-spfwc-light-admin-order.php
 msgid "Payment Status"
@@ -160,7 +153,8 @@ msgstr "3D認証結果"
 msgid "%s is completed."
 msgstr "%sが完了しました。"
 
-#: includes/class-spfwc-light-card-member.php includes/class-spfwc-light-exception.php
+#: includes/class-spfwc-light-card-member.php
+#: includes/class-spfwc-light-exception.php
 #: includes/class-spfwc-light-install.php includes/class-spfwc-light-logger.php
 #: includes/class-spfwc-light-myaccount.php
 msgid "Update credit card"
@@ -257,12 +251,8 @@ msgstr "接続方式"
 msgid "Connect with External link type"
 msgstr "外部リンク型で接続する"
 
-msgid ""
-"In case of external link type, a processing of payment runs after transitioning to the payment screen of "
-"SonyPayment. In case of usual, it completes in store's site only."
-msgstr ""
-"外部リンク型では、ソニーペイメントの決済画面に遷移して支払いを行います。通常はショップのサイト内で支払いが完結し"
-"ます。"
+msgid "In case of external link type, a processing of payment runs after transitioning to the payment screen of SonyPayment. In case of usual, it completes in store's site only."
+msgstr "外部リンク型では、ソニーペイメントの決済画面に遷移して支払いを行います。通常はショップのサイト内で支払いが完結します。"
 
 msgid "Merchant ID"
 msgstr "マーチャントID"
@@ -279,11 +269,8 @@ msgstr "契約時にソニーペイメントサービスから発行されるマ
 msgid "Tenant ID"
 msgstr "店舗コード"
 
-msgid ""
-"Enter 'Tenant ID' issued from Sony Payment Services. If the number of contracting shop is only one, enter '0001'."
-msgstr ""
-"契約時にソニーペイメントサービスから発行される店舗コードを入力してください。契約するショップがひとつだけの場合"
-"は、0001 と入力してください。"
+msgid "Enter 'Tenant ID' issued from Sony Payment Services. If the number of contracting shop is only one, enter '0001'."
+msgstr "契約時にソニーペイメントサービスから発行される店舗コードを入力してください。契約するショップがひとつだけの場合は、0001 と入力してください。"
 
 msgid "Settlement auth key"
 msgstr "決済認証キー"
@@ -294,8 +281,7 @@ msgstr "契約時にソニーペイメントサービスから発行される決
 msgid "Token settlement auth code"
 msgstr "トークン決済認証コード"
 
-msgid ""
-"Enter 'Token settlement auth code' (single-byte alphanumeric characters only) issued from Sony Payment Services."
+msgid "Enter 'Token settlement auth code' (single-byte alphanumeric characters only) issued from Sony Payment Services."
 msgstr "契約時にソニーペイメントサービスから発行されるトークン決済認証コード（半角英数字）を入力してください。"
 
 msgid "3D Secure"
@@ -328,12 +314,8 @@ msgstr "セキュリティコード（認証アシスト）"
 msgid "Use authentication of Security code (authentication assist)"
 msgstr "セキュリティコードの認証を利用する"
 
-msgid ""
-"Use 'Security code' of authentication assist matching. If you don't use it, please set 'Do not use Matching "
-"Verify' on the e-SCOTT admin page."
-msgstr ""
-"認証アシストマッチングの「セキュリティコード」を利用します。利用しない場合、e-SCOTT の管理画面でも「マッチング検"
-"証しない」に設定してください。"
+msgid "Use 'Security code' of authentication assist matching. If you don't use it, please set 'Do not use Matching Verify' on the e-SCOTT admin page."
+msgstr "認証アシストマッチングの「セキュリティコード」を利用します。利用しない場合、e-SCOTT の管理画面でも「マッチング検証しない」に設定してください。"
 
 msgid "Card Members"
 msgstr "カード会員"
@@ -341,12 +323,8 @@ msgstr "カード会員"
 msgid "Enable payment via saved card"
 msgstr "登録済みカードでの支払いを有効化"
 
-msgid ""
-"When this is enabled, members can pay with saved card. Card number will be registered in SonyPayment, not in "
-"your store."
-msgstr ""
-"有効にすると、ユーザーは購入の際に登録済みのカードで支払うことができます。カード情報はあなたのショップではなく、"
-"ソニーペイメントに登録されます。"
+msgid "When this is enabled, members can pay with saved card. Card number will be registered in SonyPayment, not in your store."
+msgstr "有効にすると、ユーザーは購入の際に登録済みのカードで支払うことができます。カード情報はあなたのショップではなく、ソニーペイメントに登録されます。"
 
 msgid "Always registering as a card member"
 msgstr "常にカード会員に登録"
@@ -357,12 +335,8 @@ msgstr "有効にすると、会員はカード番号を登録しないことを
 msgid "Operation mode"
 msgstr "処理区分"
 
-msgid ""
-"In case of 'Credit' setting, it need to change to 'Sales recorded' manually in later. In case of 'Credit sales "
-"recorded' setting, sales will be recorded at the time of purchase."
-msgstr ""
-"「与信」に設定する場合は、後から手動で「売上計上」する必要があります。「与信売上計上」に設定する場合は、購入時に"
-"売上が計上されます。"
+msgid "In case of 'Credit' setting, it need to change to 'Sales recorded' manually in later. In case of 'Credit sales recorded' setting, sales will be recorded at the time of purchase."
+msgstr "「与信」に設定する場合は、後から手動で「売上計上」する必要があります。「与信売上計上」に設定する場合は、購入時に売上が計上されます。"
 
 msgid "The number of installments"
 msgstr "支払回数"
@@ -376,9 +350,7 @@ msgstr "分割払いを有効にする"
 msgid "Enable installment payments and bonus payments"
 msgstr "分割払いとボーナス払いを有効にする"
 
-msgid ""
-"Allow customer to choose the number of installment payments. In case of External link type,lump-sum payment only "
-"available."
+msgid "Allow customer to choose the number of installment payments. In case of External link type,lump-sum payment only available."
 msgstr "購入時にユーザーが支払回数を選択できるようにします。外部リンク型で利用する場合は、一括払いのみとなります。"
 
 msgid "Save the log"
@@ -414,8 +386,7 @@ msgstr "登録済みのカードを変更して支払う"
 msgid "Change the saved card information and pay."
 msgstr "登録済みのカード情報を変更して支払います。"
 
-msgid ""
-"Save the card information to your account data. You won't need to input the card number from next purchases."
+msgid "Save the card information to your account data. You won't need to input the card number from next purchases."
 msgstr "お支払い情報を登録します。次回のご利用からカード番号の入力の必要がなくなります。"
 
 msgid "Lump-sum payment"
@@ -457,16 +428,12 @@ msgstr "お支払いが完了しました。"
 msgid "Please wait a moment."
 msgstr "そのまましばらくお待ちください。"
 
-msgid "Failed to return from 3D secure authentication."
+msgid "Failed to return from 3D Secure authentication."
 msgstr "3Dセキュア認証からの復帰に失敗しました。"
 
 #: includes/class-spfwc-light-payment-gateway-cvs.php
-msgid ""
-"When you contract with Sony Payment Services, the payment of convenience store, bank ATM, online banking will be "
-"available. Note that sole proprietorship can not be accepted."
-msgstr ""
-"ソニーペイメントサービスとのご契約で、コンビニエンスストア、銀行ATM、オンラインバンキングでのお支払いが可能となり"
-"ます。ただし、個人事業主様のお申込みはお受けできません。"
+msgid "When you contract with Sony Payment Services, the payment of convenience store, bank ATM, online banking will be available. Note that sole proprietorship can not be accepted."
+msgstr "ソニーペイメントサービスとのご契約で、コンビニエンスストア、銀行ATM、オンラインバンキングでのお支払いが可能となります。ただし、個人事業主様のお申込みはお受けできません。"
 
 msgid "Enable SonyPayment Online Payment Collection Agency Service"
 msgstr "ソニーペイメント オンライン収納代行サービスを有効化"
@@ -480,9 +447,7 @@ msgstr "コンビニ・電子マネー・Pay-easy で支払う"
 msgid "Due date for payment"
 msgstr "支払期限日数"
 
-msgid ""
-"Enter 'Due date for payment'. The date on which the number of days specified from the purchase has passed is the "
-"payment deadline."
+msgid "Enter 'Due date for payment'. The date on which the number of days specified from the purchase has passed is the payment deadline."
 msgstr "支払期限日数を入力してください。ご購入から指定の日数後が、お支払い期限日となります。"
 
 msgid "Please enter billing last name (kana)."
@@ -524,12 +489,8 @@ msgstr "決済手数料（税込）"
 msgid "It will be added to the total amount as a settlement fee."
 msgstr "決済手数料として合計金額に加算します。"
 
-msgid ""
-"Please set the settlement fee by the amount including tax. In case of the the online payment collection agency, "
-"the settlement fee is added to the total amount which is included shipping and consumption tax."
-msgstr ""
-"決済手数料は税込金額で設定してください。決済手数料は送料・消費税を含む合計金額に対して、オンライン収納代行の決済"
-"金額に加算されます。"
+msgid "Please set the settlement fee by the amount including tax. In case of the the online payment collection agency, the settlement fee is added to the total amount which is included shipping and consumption tax."
+msgstr "決済手数料は税込金額で設定してください。決済手数料は送料・消費税を含む合計金額に対して、オンライン収納代行の決済金額に加算されます。"
 
 msgid "Set the settlement fee"
 msgstr "決済手数料を設定する"
@@ -544,7 +505,8 @@ msgid "* A settlement fee of <strong>%s</strong> will be added at the time of se
 msgstr "※決済時に決済手数料 <strong>%s</strong> が加算されます。"
 
 # K01
-#: includes/class-spfwc-light-payment-logger.php includes/class-spfwc-light-payment-message.php
+#: includes/class-spfwc-light-payment-logger.php
+#: includes/class-spfwc-light-payment-message.php
 msgid "Online trading message scrutiny error"
 msgstr "オンライン取引電文精査エラー"
 
@@ -1112,9 +1074,7 @@ msgid "The card number is invalid. Please check and input again."
 msgstr "入力したカード番号が無効です。再度確認のうえ入力してください。"
 
 # R16
-msgid ""
-"Transaction unsuccessful. The issuing company does not support this merchant. Please change to a different bank "
-"card."
+msgid "Transaction unsuccessful. The issuing company does not support this merchant. Please change to a different bank card."
 msgstr "取引不成立。発行会社はこの加盟店に対応していません。別の銀行カードに変更してください。"
 
 # R17
@@ -1198,7 +1158,7 @@ msgid "Transaction failed. Please contact the issuing company for details."
 msgstr "取引不成立。詳細は発行会社に問い合わせてください。"
 
 # U01
-msgid "The end user's 3D secure password is not set."
+msgid "The end user's 3D Secure password is not set."
 msgstr "エンドユーザーの3Dセキュアパスワードが未設定です。"
 
 # U02
@@ -1210,15 +1170,11 @@ msgid "The brand server or issuer server failed and could not be authenticated."
 msgstr "ブランドサーバー、または、イシュアサーバーに障害が発生し認証できませんでした。"
 
 # U04
-msgid ""
-"3D secure authentication couldn't be executed. Depending on the standards of card companies, it may be NG "
-"without displaying the 3D secure authentication screen."
-msgstr ""
-"3Dセキュア認証ができませんでした。各カード会社の基準により3Dセキュア認証画面を表示せずにNGとなる場合がございま"
-"す。"
+msgid "3D Secure authentication couldn't be executed. Depending on the standards of card companies, it may be NG without displaying the 3D Secure authentication screen."
+msgstr "3Dセキュア認証ができませんでした。各カード会社の基準により3Dセキュア認証画面を表示せずにNGとなる場合がございます。"
 
 # U05
-msgid "The authentication system checked for tampering and 3D secure authentication failed."
+msgid "The authentication system checked for tampering and 3D Secure authentication failed."
 msgstr "認証システムで改ざんをチェックし3Dセキュア認証ができませんでした。"
 
 # U06
@@ -1238,7 +1194,7 @@ msgid "This brand doesn't conpliant with 3D Secure."
 msgstr "3Dセキュア未対応ブランドです。"
 
 # U10
-msgid "The 3D secure authentication couldn't be executed because the branded server stopped or failed connection."
+msgid "The 3D Secure authentication couldn't be executed because the branded server stopped or failed connection."
 msgstr "ブランドのサーバーが停止、または接続不可により3Dセキュア認証ができませんでした。"
 
 # U11
@@ -1335,10 +1291,11 @@ msgstr "お客様氏名が適切に入力されていません。"
 msgid "Customer kana name is not entered properly."
 msgstr "お客様氏名カナが適切に入力されていません。"
 
-msgid "3D secure authentication failed."
+msgid "3D Secure authentication failed."
 msgstr "3D セキュア認証ができませんでした。"
 
-#: includes/class-spfwc-light-payment-request.php includes/class-spfwc-light-payment-response-handler.php
+#: includes/class-spfwc-light-payment-request.php
+#: includes/class-spfwc-light-payment-response-handler.php
 msgid "Payment completed in %s."
 msgstr "%sで入金がありました。"
 
@@ -1534,3 +1491,93 @@ msgstr "セイコーマート"
 
 msgid "JCB Premo"
 msgstr "JCBプレモ"
+
+msgid "* Cautions on Use of Credit Cards"
+msgstr "■利用上の注意"
+
+msgid "In order to prevent unauthorized use of your credit card through theft of information such as your credit card number, we use \"EMV 3D Secure,\" an identity authentication service recommended by international brands."
+msgstr "クレジットカード番号などの情報の盗用による不正利用を防ぎ、安全にクレジットカードをご利用いただくため、国際ブランドの推奨する本人認証サービス「EMV3Dセキュア」を用いています。"
+
+msgid "In order to use EMV 3D Secure, it is necessary to send information about you to the card issuer."
+msgstr "EMV3Dセキュアを利用するためには、カード発行会社に、お客様に関する情報などを送信する必要がございます。"
+
+msgid "Please read \"* Provision of Personal Information to Third Parties\" below and enter your card information only if you agree to the terms of the agreement."
+msgstr "以下の「■個人情報の第三者提供」をご確認いただき、同意の上カード情報をご入力ください。"
+
+msgid "* Provision of Personal Information to Third Parties"
+msgstr "■個人情報の第三者提供"
+
+msgid "The following personal information, etc. collected from customers will be provided to the issuer of the card being used by the customer for the purpose of detecting and preventing fraudulent use by the card issuer."
+msgstr "お客様から収集した以下の個人情報等は、カード発行会社が行う不正利用検知・防止のために、お客様が利用されているカードの発行会社へ提供させていただきます。"
+
+msgid "\"Membership information held by the business\", \"IP address\", \"device information\", \"Information on the Internet usage environment\", and \"Billing address\"."
+msgstr "「事業者が保有する会員情報」、「IPアドレス」、「デバイス情報」、「インターネット利用環境に関する情報」、「請求書送付先住所」"
+
+msgid "If the issuer of the card you are using is located in a foreign country, these information may be transferred to the country to which such issuer belongs."
+msgstr "お客様が利用されているカードの発行会社が外国にある場合、これらの情報は当該発行会社が所属する国に移転される場合があります。"
+
+msgid "If you are a minor, you are required to obtain the consent of a person with parental authority or a guardian before using the Service."
+msgstr "お客様が未成年の場合、親権者または後見人の承諾を得た上で、本サービスを利用するものとします。"
+
+msgid "* Agreement to provide personal information to a third party"
+msgstr "■個人情報の第三者提供についての同意"
+
+msgid "If you agree to the above \"* Provision of Personal Information to Third Parties\", please check the \"I agree to the handling of personal information\" checkbox and press \"Place order\"."
+msgstr "上記「■個人情報の第三者提供」について同意いただける場合は、「個人情報の取り扱いに同意する」にチェックを入れて「注文する」を押してください。"
+
+msgid "* Safety Control Measures"
+msgstr "■安全管理措置について"
+
+msgid "We may provide all or part of the information obtained from our customers to subcontractors in the United States."
+msgstr "お客様から取得した情報の全部または一部をアメリカ合衆国の業務委託先に提供する場合があります。"
+
+msgid "We will confirm that the subcontractor takes necessary and appropriate measures for the safe management of the information before storing it."
+msgstr "かかる業務委託先において情報の安全管理のために必要かつ適切な措置が行われていることを確認の上、保存を行います。"
+
+msgid "For an overview of the legal system regarding the protection of personal information in the relevant country, please check here."
+msgstr "なお、当該国の個人情報保護に関する法制度の概要はこちらからご確認ください。"
+
+msgid "I agree to the handling of personal information"
+msgstr "個人情報の取り扱いに同意する"
+
+msgid "Please check the \"I agree to the handling of personal information\" checkbox."
+msgstr "「個人情報の取り扱いに同意する」にチェックを入れてください。"
+
+msgid "[About 3D Secure]"
+msgstr "【3Dセキュアについて】"
+
+msgid "If you do not use 3D Secure (do not check the \"Use\" box), the merchant is responsible for payment due to fraudulent use of the credit card."
+msgstr "3Dセキュアをご利用されない場合（「利用する」にチェックを入れない場合）は、クレジットカードの不正利用等による支払いは加盟店様の責任となります。"
+
+msgid "Even if we have already paid the merchant an amount equivalent to the sales proceeds, the merchant must return the amount to us upon request for a chargeback (return of sales proceeds) from the credit card company."
+msgstr "当社から加盟店様に売上代金相当額をお支払い済みであっても、カード会社からのチャージバック（売上代金の返還）請求により当社に返金いただくことになります。"
+
+msgid "Please note that chargebacks may occur even if you select \"Use\". Please understand this in advance."
+msgstr "「利用する」を選択された場合であっても、チャージバックは発生する場合があります。あらかじめご了承ください。"
+
+msgid "If you have applied for the EMV 3D Secure service, please be sure to select \"Use\"."
+msgstr "EMV3Dセキュアサービスをお申込みいただいた場合は、必ず「利用する」を選択してください。"
+
+msgid "[Note on chargebacks]"
+msgstr "【チャージバックに関する留意事項】"
+
+msgid "* Even if sales approval has been obtained (when the authorization result is OK), chargebacks will still be incurred."
+msgstr "・売上承認を得ている場合（オーソリ結果がOKの場合）であっても、チャージバックは発生します。"
+
+msgid "* If chargebacks occur, there is no compensation or reimbursement by us or the credit card companies. The merchant is responsible for all charges."
+msgstr "・チャージバックが発生した場合、当社やカード会社による補償、補填はありません。全て加盟店様の負担となります。"
+
+msgid "* Chargebacks will be incurred regardless of whether the merchant's intentional or negligent conduct is involved."
+msgstr "・チャージバックは、加盟店様の故意・過失の有無を問わず発生します。"
+
+msgid "Please be sure to confirm the following before starting to use the service."
+msgstr "ご利用開始前に、下記を必ずご確認ください。"
+
+msgid "About chargebacks"
+msgstr "チャージバックについて"
+
+msgid "Handling of personal information"
+msgstr "個人情報の取扱"
+
+msgid "Agreed"
+msgstr "同意済"

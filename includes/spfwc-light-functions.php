@@ -323,3 +323,28 @@ function spfwc_get_customer_active_card_orders( $customer_id ) {
 
 	return $active;
 }
+
+/**
+ * Consent to Obtain Personal Information Messsage.
+ *
+ * @return string
+ */
+function spfwc_consent_message() {
+	$message = __( '* Cautions on Use of Credit Cards', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'In order to prevent unauthorized use of your credit card through theft of information such as your credit card number, we use "EMV 3D Secure," an identity authentication service recommended by international brands.', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'In order to use EMV 3D Secure, it is necessary to send information about you to the card issuer.', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'Please read "* Provision of Personal Information to Third Parties" below and enter your card information only if you agree to the terms of the agreement.', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( '* Provision of Personal Information to Third Parties', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'The following personal information, etc. collected from customers will be provided to the issuer of the card being used by the customer for the purpose of detecting and preventing fraudulent use by the card issuer.', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( '"Membership information held by the business", "IP address", "device information", "Information on the Internet usage environment", and "Billing address".', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'If the issuer of the card you are using is located in a foreign country, these information may be transferred to the country to which such issuer belongs.', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'If you are a minor, you are required to obtain the consent of a person with parental authority or a guardian before using the Service.', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( '* Agreement to provide personal information to a third party', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'If you agree to the above "* Provision of Personal Information to Third Parties", please check the "I agree to the handling of personal information" checkbox and press "Place order".', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( '* Safety Control Measures', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'We may provide all or part of the information obtained from our customers to subcontractors in the United States.', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'We will confirm that the subcontractor takes necessary and appropriate measures for the safe management of the information before storing it.', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( 'For an overview of the legal system regarding the protection of personal information in the relevant country, please check here.', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		'https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku';
+	return $message;
+}

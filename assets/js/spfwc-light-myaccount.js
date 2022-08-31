@@ -9,6 +9,10 @@ jQuery( function($) {
 			}
 
 			$( document ).on( 'click', '#save-cardmember', function() {
+				if ( ( sonypayment_params.is_3d_secure ) && ! $( '#sonypayment_agree' ).prop( 'checked' ) ) {
+					spfwc_myaccount.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_agree + '</div>' );
+					return false;
+				}
 				$( '#edit-cardmember-action' ).val( 'save_cardmember' );
 				spfwc_myaccount.getToken();
 				return false;

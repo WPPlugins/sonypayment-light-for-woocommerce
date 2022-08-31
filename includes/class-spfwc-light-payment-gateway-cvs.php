@@ -395,8 +395,8 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 			);
 
 		} catch ( SPFWC_Exception $e ) {
+			SPFWC_Logger::add_log( 'Payment CVS Error: ' . $e->getMessage() );
 			wc_add_notice( $e->getLocalizedMessage(), 'error' );
-			SPFWC_Logger::add_log( 'Error: ' . $e->getMessage() );
 
 			do_action( 'spfwc_process_payment_cvs_error', $e, $order );
 

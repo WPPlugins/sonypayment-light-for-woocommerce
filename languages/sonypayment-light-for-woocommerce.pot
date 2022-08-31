@@ -436,7 +436,7 @@ msgstr "お支払いが完了しました。"
 msgid "Please wait a moment."
 msgstr "そのまましばらくお待ちください。"
 
-msgid "Failed to return from 3D secure authentication."
+msgid "Failed to return from 3D Secure authentication."
 msgstr "3Dセキュア認証からの復帰に失敗しました。"
 
 #: includes/class-spfwc-light-payment-gateway-cvs.php
@@ -1170,7 +1170,7 @@ msgid "Transaction failed. Please contact the issuing company for details."
 msgstr "取引不成立。詳細は発行会社に問い合わせてください。"
 
 # U01
-msgid "The end user's 3D secure password is not set."
+msgid "The end user's 3D Secure password is not set."
 msgstr "エンドユーザーの3Dセキュアパスワードが未設定です。"
 
 # U02
@@ -1182,11 +1182,11 @@ msgid "The brand server or issuer server failed and could not be authenticated."
 msgstr "ブランドサーバー、または、イシュアサーバーに障害が発生し認証できませんでした。"
 
 # U04
-msgid "3D secure authentication couldn't be executed. Depending on the standards of card companies, it may be NG without displaying the 3D secure authentication screen."
+msgid "3D Secure authentication couldn't be executed. Depending on the standards of card companies, it may be NG without displaying the 3D Secure authentication screen."
 msgstr "3Dセキュア認証ができませんでした。各カード会社の基準により3Dセキュア認証画面を表示せずにNGとなる場合がございます。"
 
 # U05
-msgid "The authentication system checked for tampering and 3D secure authentication failed."
+msgid "The authentication system checked for tampering and 3D Secure authentication failed."
 msgstr "認証システムで改ざんをチェックし3Dセキュア認証ができませんでした。"
 
 # U06
@@ -1206,7 +1206,7 @@ msgid "This brand doesn't conpliant with 3D Secure."
 msgstr "3Dセキュア未対応ブランドです。"
 
 # U10
-msgid "The 3D secure authentication couldn't be executed because the branded server stopped or failed connection."
+msgid "The 3D Secure authentication couldn't be executed because the branded server stopped or failed connection."
 msgstr "ブランドのサーバーが停止、または接続不可により3Dセキュア認証ができませんでした。"
 
 # U11
@@ -1303,7 +1303,7 @@ msgstr "お客様氏名が適切に入力されていません。"
 msgid "Customer kana name is not entered properly."
 msgstr "お客様氏名カナが適切に入力されていません。"
 
-msgid "3D secure authentication failed."
+msgid "3D Secure authentication failed."
 msgstr "3D セキュア認証ができませんでした。"
 
 #: includes/class-spfwc-light-payment-request.php
@@ -1509,4 +1509,94 @@ msgstr "セイコーマート"
 
 msgid "JCB Premo"
 msgstr "JCBプレモ"
+
+msgid "* Cautions on Use of Credit Cards"
+msgstr "■利用上の注意"
+
+msgid "In order to prevent unauthorized use of your credit card through theft of information such as your credit card number, we use \"EMV 3D Secure,\" an identity authentication service recommended by international brands."
+msgstr "クレジットカード番号などの情報の盗用による不正利用を防ぎ、安全にクレジットカードをご利用いただくため、国際ブランドの推奨する本人認証サービス「EMV3Dセキュア」を用いています。"
+
+msgid "In order to use EMV 3D Secure, it is necessary to send information about you to the card issuer."
+msgstr "EMV3Dセキュアを利用するためには、カード発行会社に、お客様に関する情報などを送信する必要がございます。"
+
+msgid "Please read \"* Provision of Personal Information to Third Parties\" below and enter your card information only if you agree to the terms of the agreement."
+msgstr "以下の「■個人情報の第三者提供」をご確認いただき、同意の上カード情報をご入力ください。"
+
+msgid "* Provision of Personal Information to Third Parties"
+msgstr "■個人情報の第三者提供"
+
+msgid "The following personal information, etc. collected from customers will be provided to the issuer of the card being used by the customer for the purpose of detecting and preventing fraudulent use by the card issuer."
+msgstr "お客様から収集した以下の個人情報等は、カード発行会社が行う不正利用検知・防止のために、お客様が利用されているカードの発行会社へ提供させていただきます。"
+
+msgid "\"Membership information held by the business\", \"IP address\", \"device information\", \"Information on the Internet usage environment\", and \"Billing address\"."
+msgstr "「事業者が保有する会員情報」、「IPアドレス」、「デバイス情報」、「インターネット利用環境に関する情報」、「請求書送付先住所」"
+
+msgid "If the issuer of the card you are using is located in a foreign country, these information may be transferred to the country to which such issuer belongs."
+msgstr "お客様が利用されているカードの発行会社が外国にある場合、これらの情報は当該発行会社が所属する国に移転される場合があります。"
+
+msgid "If you are a minor, you are required to obtain the consent of a person with parental authority or a guardian before using the Service."
+msgstr "お客様が未成年の場合、親権者または後見人の承諾を得た上で、本サービスを利用するものとします。"
+
+msgid "* Agreement to provide personal information to a third party"
+msgstr "■個人情報の第三者提供についての同意"
+
+msgid "If you agree to the above \"* Provision of Personal Information to Third Parties\", please check the \"I agree to the handling of personal information\" checkbox and press \"Place order\"."
+msgstr "上記「■個人情報の第三者提供」について同意いただける場合は、「個人情報の取り扱いに同意する」にチェックを入れて「注文する」を押してください。"
+
+msgid "* Safety Control Measures"
+msgstr "■安全管理措置について"
+
+msgid "We may provide all or part of the information obtained from our customers to subcontractors in the United States."
+msgstr "お客様から取得した情報の全部または一部をアメリカ合衆国の業務委託先に提供する場合があります。"
+
+msgid "We will confirm that the subcontractor takes necessary and appropriate measures for the safe management of the information before storing it."
+msgstr "かかる業務委託先において情報の安全管理のために必要かつ適切な措置が行われていることを確認の上、保存を行います。"
+
+msgid "For an overview of the legal system regarding the protection of personal information in the relevant country, please check here."
+msgstr "なお、当該国の個人情報保護に関する法制度の概要はこちらからご確認ください。"
+
+msgid "I agree to the handling of personal information"
+msgstr "個人情報の取り扱いに同意する"
+
+msgid "Please check the \"I agree to the handling of personal information\" checkbox."
+msgstr "「個人情報の取り扱いに同意する」にチェックを入れてください。"
+
+msgid "[About 3D Secure]"
+msgstr "【3Dセキュアについて】"
+
+msgid "If you do not use 3D Secure (do not check the \"Use\" box), the merchant is responsible for payment due to fraudulent use of the credit card."
+msgstr "3Dセキュアをご利用されない場合（「利用する」にチェックを入れない場合）は、クレジットカードの不正利用等による支払いは加盟店様の責任となります。"
+
+msgid "Even if we have already paid the merchant an amount equivalent to the sales proceeds, the merchant must return the amount to us upon request for a chargeback (return of sales proceeds) from the credit card company."
+msgstr "当社から加盟店様に売上代金相当額をお支払い済みであっても、カード会社からのチャージバック（売上代金の返還）請求により当社に返金いただくことになります。"
+
+msgid "Please note that chargebacks may occur even if you select \"Use\". Please understand this in advance."
+msgstr "「利用する」を選択された場合であっても、チャージバックは発生する場合があります。あらかじめご了承ください。"
+
+msgid "If you have applied for the EMV 3D Secure service, please be sure to select \"Use\"."
+msgstr "EMV3Dセキュアサービスをお申込みいただいた場合は、必ず「利用する」を選択してください。"
+
+msgid "[Note on chargebacks]"
+msgstr "【チャージバックに関する留意事項】"
+
+msgid "* Even if sales approval has been obtained (when the authorization result is OK), chargebacks will still be incurred."
+msgstr "・売上承認を得ている場合（オーソリ結果がOKの場合）であっても、チャージバックは発生します。"
+
+msgid "* If chargebacks occur, there is no compensation or reimbursement by us or the credit card companies. The merchant is responsible for all charges."
+msgstr "・チャージバックが発生した場合、当社やカード会社による補償、補填はありません。全て加盟店様の負担となります。"
+
+msgid "* Chargebacks will be incurred regardless of whether the merchant's intentional or negligent conduct is involved."
+msgstr "・チャージバックは、加盟店様の故意・過失の有無を問わず発生します。"
+
+msgid "Please be sure to confirm the following before starting to use the service."
+msgstr "ご利用開始前に、下記を必ずご確認ください。"
+
+msgid "About chargebacks"
+msgstr "チャージバックについて"
+
+msgid "Handling of personal information"
+msgstr "個人情報の取扱"
+
+msgid "Agreed"
+msgstr "同意済"
 

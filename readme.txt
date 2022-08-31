@@ -2,10 +2,10 @@
 Contributors: collne, sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
 Donate link: https://www.collne.com/
-Requires at least: 6.3
-Tested up to: 5.9
+Requires at least: 6.8
+Tested up to: 6.0
 Requires PHP: 7.0 - 7.4
-Stable tag: 1.0.10
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,11 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.1.0 - 2022-08-31 =
+* Update - WC tested up to 6.8
+* Update - 3D Secure 2.0 has been handled.
+* Fix - Fixed the bug that caused a transition to the BadRequest screen in case of a payment error.
 
 = 1.0.10 - 2022-04-11 =
 * Update - Disabled the display of the deposit procedure in the processing and completion e-mails when depositing funds through the Online Payment Collection Agency.

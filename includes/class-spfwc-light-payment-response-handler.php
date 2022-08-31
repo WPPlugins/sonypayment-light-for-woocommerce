@@ -27,7 +27,7 @@ class SPFWC_Payment_Response_Handler {
 	/**
 	 * Response handler.
 	 *
-	 * @throws SPFWC_Exception Failed to return from 3D secure authentication..
+	 * @throws SPFWC_Exception Failed to return from 3D Secure authentication.
 	 */
 	public function response_handler() {
 
@@ -83,82 +83,160 @@ class SPFWC_Payment_Response_Handler {
 						throw new SPFWC_Exception( 'EncryptValue is invalid.' );
 					}
 
-					// Redirect to error page when authentication fails on (1) (8) (9).
-					if ( 1 == $response_data['SecureResultCode'] || 8 == $response_data['SecureResultCode'] || 9 == $response_data['SecureResultCode'] ) {
-						$responsecd = explode( '|', $response_data['ResponseCd'] );
-						foreach ( (array) $responsecd as $cd ) {
-							$response_data[ $cd ] = SPFWC_Payment_Message::response_message( $cd );
-						}
-						$localized_message = __( '3D Secure authentication failed.', 'sonypayment-light-for-woocommerce' );
-						throw new SPFWC_Exception( print_r( $response_data, true ), $localized_message );
-					}
+					// From checkout page.
+					if ( '3Secure' === $response_data['OperateId'] ) {
 
-					// $post3d = WC()->session->get( 'post3d' );
-					$post3d = SPFWC_Payment_Logger::get_post_log( $response_data['MerchantFree1'] );
-					if ( $post3d ) :
-						// WC()->session->__unset( 'post3d' );
-						SPFWC_Payment_Logger::clear_post_log( $response_data['MerchantFree1'] );
-						?>
-						<!DOCTYPE html>
-						<html lang="ja">
-						<head>
-						<title></title>
-						</head>
-						<body onload="javascript:document.forms['redirectForm'].submit();">
-						<form action="<?php echo esc_url( wc_get_checkout_url() ); ?>" method="post" id="redirectForm">
-						<?php
-						// Revert POST values.
-						foreach ( (array) $post3d as $key => $value ) {
-							if ( is_array( $value ) ) {
-								foreach ( (array) $value as $k => $v ) {
-									echo '<input type="hidden" name="' . $key . '[' . $k . ']" value="' . $v . '" />' . "\n";
-								}
-							} else {
-								echo '<input type="hidden" name="' . $key . '" value="' . $value . '" />' . "\n";
+						// Redirect to error page when authentication fails on (1) (8) (9).
+						if ( 1 === (int) $response_data['SecureResultCode'] || 8 === (int) $response_data['SecureResultCode'] || 9 === (int) $response_data['SecureResultCode'] ) {
+							$responsecd = explode( '|', $response_data['ResponseCd'] );
+							foreach ( (array) $responsecd as $cd ) {
+								$response_data[ $cd ] = SPFWC_Payment_Message::response_message( $cd );
 							}
+							SPFWC_Logger::add_log( '[3Secure] Error: ' . print_r( $response_data, true ) );
+							$localized_message = __( '3D Secure authentication failed.', 'sonypayment-light-for-woocommerce' );
+							wc_add_notice( $localized_message, 'error' );
+							wp_safe_redirect( wc_get_checkout_url() );
 						}
 
-						// Send 3D Secure Authentication results.
-						if ( isset( $response_data['EncodeXId3D'] ) ) {
-							echo '<input type="hidden" name="EncodeXId3D" value="' . $response_data['EncodeXId3D'] . '" />' . "\n";
-							echo '<input type="hidden" name="TransactionId3D" value="' . base64_decode( $response_data['EncodeXId3D'] ) . '" />' . "\n";
+						$post3d = SPFWC_Payment_Logger::get_post_log( $response_data['MerchantFree1'] );
+						if ( $post3d ) :
+							SPFWC_Payment_Logger::clear_post_log( $response_data['MerchantFree1'] );
+							?>
+							<!DOCTYPE html>
+							<html lang="ja">
+							<head>
+							<title></title>
+							</head>
+							<body onload="javascript:document.forms['redirectForm'].submit();">
+							<form action="<?php echo esc_url( wc_get_checkout_url() ); ?>" method="post" id="redirectForm">
+							<?php
+							// Revert POST values.
+							foreach ( (array) $post3d as $key => $value ) {
+								if ( is_array( $value ) ) {
+									foreach ( (array) $value as $k => $v ) {
+										echo '<input type="hidden" name="' . $key . '[' . $k . ']" value="' . $v . '" />' . "\n";
+									}
+								} else {
+									echo '<input type="hidden" name="' . $key . '" value="' . $value . '" />' . "\n";
+								}
+							}
+
+							// Send 3D Secure Authentication results.
+							if ( isset( $response_data['EncodeXId3D'] ) ) {
+								echo '<input type="hidden" name="EncodeXId3D" value="' . $response_data['EncodeXId3D'] . '" />' . "\n";
+							}
+							if ( isset( $response_data['MessageVersionNo3D'] ) ) {
+								echo '<input type="hidden" name="MessageVersionNo3D" value="' . $response_data['MessageVersionNo3D'] . '" />' . "\n";
+							}
+							if ( isset( $response_data['TransactionStatus3D'] ) ) {
+								echo '<input type="hidden" name="TransactionStatus3D" value="' . $response_data['TransactionStatus3D'] . '" />' . "\n";
+							}
+							if ( isset( $response_data['CAVVAlgorithm3D'] ) ) {
+								echo '<input type="hidden" name="CAVVAlgorithm3D" value="' . $response_data['CAVVAlgorithm3D'] . '" />' . "\n";
+							}
+							if ( isset( $response_data['ECI3D'] ) ) {
+								echo '<input type="hidden" name="ECI3D" value="' . $response_data['ECI3D'] . '" />' . "\n";
+							}
+							if ( isset( $response_data['CAVV3D'] ) ) {
+								echo '<input type="hidden" name="CAVV3D" value="' . $response_data['CAVV3D'] . '" />' . "\n";
+							}
+							if ( isset( $response_data['SecureResultCode'] ) ) {
+								echo '<input type="hidden" name="SecureResultCode" value="' . $response_data['SecureResultCode'] . '" />' . "\n";
+							}
+							if ( isset( $response_data['DSTransactionId'] ) ) {
+								echo '<input type="hidden" name="DSTransactionId" value="' . $response_data['DSTransactionId'] . '" />' . "\n";
+							}
+							if ( isset( $response_data['ThreeDSServerTransactionId'] ) ) {
+								echo '<input type="hidden" name="ThreeDSServerTransactionId" value="' . $response_data['ThreeDSServerTransactionId'] . '" />' . "\n";
+							}
+							// 3D Secure Authentication complete.
+							?>
+							<input type="hidden" name="done3d" value="1" />
+							<div class="wait_message" style="text-align: center; margin-top: 100px;"><?php esc_html_e( 'Please wait a moment.', 'sonypayment-light-for-woocommerce' ); ?></div>
+							</form>
+							</body>
+							</html>
+							<?php
+						else :
+							SPFWC_Logger::add_log( '[3Secure] Error: ' . print_r( $response_data, true ) );
+							$localized_message = __( 'Failed to return from 3D Secure authentication.', 'sonypayment-light-for-woocommerce' );
+							wc_add_notice( $localized_message, 'error' );
+							wp_safe_redirect( wc_get_checkout_url() );
+						endif;
+						exit;
+
+					// From myaccount page.
+					} elseif ( '4MemAdd' === $response_data['OperateId'] || '4MemChg' === $response_data['OperateId'] ) {
+
+						$redirect_url = wc_get_endpoint_url( 'edit-cardmember', '', wc_get_page_permalink( 'myaccount' ) );
+
+						// Redirect to error page when authentication fails on (1) (8) (9).
+						if ( 1 === (int) $response_data['SecureResultCode'] || 8 === (int) $response_data['SecureResultCode'] || 9 === (int) $response_data['SecureResultCode'] ) {
+							if ( '4MemAdd' === $response_data['OperateId'] && isset( $response_data['MerchantFree3'] ) ) {
+								delete_user_meta( $response_data['MerchantFree3'], '_spfwc_member_id' );
+								delete_user_meta( $response_data['MerchantFree3'], '_spfwc_member_pass' );
+							}
+							$responsecd = explode( '|', $response_data['ResponseCd'] );
+							foreach ( (array) $responsecd as $cd ) {
+								$response_data[ $cd ] = SPFWC_Payment_Message::response_message( $cd );
+							}
+							SPFWC_Logger::add_log( '[' . $response_data['OperateId'] . '] Error: ' . print_r( $response_data, true ) );
+							$localized_message = __( '3D Secure authentication failed.', 'sonypayment-light-for-woocommerce' );
+							SPFWC_Payment_Logger::add_notice_log( $localized_message, $response_data['MerchantFree1'] );
+							wp_safe_redirect( add_query_arg( 'transaction_code', $response_data['MerchantFree1'], $redirect_url ) );
 						}
-						if ( isset( $response_data['MessageVersionNo3D'] ) ) {
-							echo '<input type="hidden" name="MessageVersionNo3D" value="' . $response_data['MessageVersionNo3D'] . '" />' . "\n";
-						}
-						if ( isset( $response_data['TransactionStatus3D'] ) ) {
-							echo '<input type="hidden" name="TransactionStatus3D" value="' . $response_data['TransactionStatus3D'] . '" />' . "\n";
-						}
-						if ( isset( $response_data['CAVVAlgorithm3D'] ) ) {
-							echo '<input type="hidden" name="CAVVAlgorithm3D" value="' . $response_data['CAVVAlgorithm3D'] . '" />' . "\n";
-						}
-						if ( isset( $response_data['ECI3D'] ) ) {
-							echo '<input type="hidden" name="ECI3D" value="' . $response_data['ECI3D'] . '" />' . "\n";
-						}
-						if ( isset( $response_data['CAVV3D'] ) ) {
-							echo '<input type="hidden" name="CAVV3D" value="' . $response_data['CAVV3D'] . '" />' . "\n";
-						}
-						if ( isset( $response_data['SecureResultCode'] ) ) {
-							echo '<input type="hidden" name="SecureResultCode" value="' . $response_data['SecureResultCode'] . '" />' . "\n";
-						}
-						// 3D Secure Authentication complete.
-						?>
-						<input type="hidden" name="done3d" value="1" />
-						<div class="wait_message" style="text-align: center; margin-top: 100px;"><?php esc_html_e( 'Please wait a moment.', 'sonypayment-light-for-woocommerce' ); ?></div>
-						</form>
-						</body>
-						</html>
-						<?php
-					else :
-						$localized_message = __( 'Failed to return from 3D secure authentication.', 'sonypayment-light-for-woocommerce' );
-						throw new SPFWC_Exception( print_r( $response_data, true ), $localized_message );
-					endif;
-					exit;
+
+						$post3d = SPFWC_Payment_Logger::get_post_log( $response_data['MerchantFree1'] );
+						if ( $post3d ) :
+							SPFWC_Payment_Logger::clear_post_log( $response_data['MerchantFree1'] );
+							?>
+							<!DOCTYPE html>
+							<html lang="ja">
+							<head>
+							<title></title>
+							</head>
+							<body onload="javascript:document.forms['redirectForm'].submit();">
+							<form action="<?php echo esc_url( $redirect_url ); ?>" method="post" id="redirectForm">
+							<?php
+							// Revert POST values.
+							foreach ( (array) $post3d as $key => $value ) {
+								if ( is_array( $value ) ) {
+									foreach ( (array) $value as $k => $v ) {
+										echo '<input type="hidden" name="' . $key . '[' . $k . ']" value="' . $v . '" />' . "\n";
+									}
+								} else {
+									echo '<input type="hidden" name="' . $key . '" value="' . $value . '" />' . "\n";
+								}
+							}
+
+							// Send 3D Secure Authentication results.
+							if ( isset( $response_data['SecureResultCode'] ) ) {
+								echo '<input type="hidden" name="SecureResultCode" value="' . esc_attr( $response_data['SecureResultCode'] ) . '" />' . "\n";
+							}
+							if ( isset( $response_data['ResponseCd'] ) ) {
+								echo '<input type="hidden" name="ResponseCd" value="' . esc_attr( $response_data['ResponseCd'] ) . '" />' . "\n";
+							}
+							// 3D Secure Authentication complete.
+							?>
+							<input type="hidden" name="done3d_myaccount" value="1" />
+							<div class="wait_message" style="text-align: center; margin-top: 100px;"><?php esc_html_e( 'Please wait a moment.', 'sonypayment-light-for-woocommerce' ); ?></div>
+							</form>
+							</body>
+							</html>
+							<?php
+						else :
+							SPFWC_Logger::add_log( '[' . $response_data['OperateId'] . '] Error: ' . print_r( $response_data, true ) );
+							$localized_message = __( 'Failed to return from 3D Secure authentication.', 'sonypayment-light-for-woocommerce' );
+							SPFWC_Payment_Logger::add_notice_log( $localized_message, $response_data['MerchantFree1'] );
+							wp_safe_redirect( add_query_arg( 'transaction_code', $response_data['MerchantFree1'], $redirect_url ) );
+						endif;
+						exit;
+					}
 				}
 			}
 		} catch ( Exception $e ) {
+			SPFWC_Logger::add_log( 'Response Error: ' . $e->getMessage() );
 			wc_add_notice( $e->getLocalizedMessage(), 'error' );
-			SPFWC_Logger::add_log( 'Error: ' . $e->getMessage() );
 
 			wp_die(
 				$e->getMessage(),

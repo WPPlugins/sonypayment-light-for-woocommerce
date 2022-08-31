@@ -39,6 +39,15 @@ do_action( 'spfwc_before_edit_cardmember_form' );
 		<div class="clear"></div>
 	</fieldset>
 	<?php do_action( 'spfwc_edit_cardmember_form' ); ?>
+	<?php if ( $is_3d_secure ) : ?>
+	<fieldset id="sonypayment-consent-message">
+		<textarea class="sonypayment_agreement_message" rows="5" readonly><?php echo wp_kses_post( spfwc_consent_message() ); ?></textarea>
+		<p class="sonypayment-consent-area">
+			<input type="checkbox" id="sonypayment_agree" value="agree" /><label for="sonypayment_agree"><span><?php esc_html_e( 'I agree to the handling of personal information', 'sonypayment-light-for-woocommerce' ); ?></span></label>
+		</p>
+		<input type="hidden" id="transaction_code" name="transaction_code" id="transaction_code" value="<?php echo esc_attr( spfwc_get_transaction_code() ); ?>" />
+	</fieldset>
+	<?php endif; ?>
 	<p>
 		<?php wp_nonce_field( 'spfwc_edit_cardmember' ); ?>
 		<button type="submit" class="woocommerce-Button button" id="save-cardmember" value="save"><?php esc_html_e( 'Save changes', 'sonypayment-light-for-woocommerce' ); ?></button>

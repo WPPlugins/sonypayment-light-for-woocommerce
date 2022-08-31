@@ -275,7 +275,7 @@ class SPFWC_SLN_Connection {
 					// Get response.
 					$response_data = '';
 					while ( ! feof( $fp ) ) {
-						$response_data .= fgets( $fp, 4096 );
+						$response_data .= @fgets( $fp, 4096 );
 					}
 
 					// Get socket communication response.

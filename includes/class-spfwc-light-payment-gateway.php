@@ -176,7 +176,18 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					'type'        => 'checkbox',
 					'label'       => __( 'Use 3D Secure authentication', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
-					'description' => __( '3D Secure Authentication for Settlement. To use it, you need to apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( '3D Secure Authentication for Settlement. To use it, you need to apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ) . '<br /><br />' .
+						'<strong>' . __( '[About 3D Secure]', 'sonypayment-light-for-woocommerce' ) . '</strong><br />' .
+						__( 'If you do not use 3D Secure (do not check the "Use" box), the merchant is responsible for payment due to fraudulent use of the credit card.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
+						__( 'Even if we have already paid the merchant an amount equivalent to the sales proceeds, the merchant must return the amount to us upon request for a chargeback (return of sales proceeds) from the credit card company.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
+						__( 'Please note that chargebacks may occur even if you select "Use". Please understand this in advance.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
+						__( 'If you have applied for the EMV 3D Secure service, please be sure to select "Use".', 'sonypayment-light-for-woocommerce' ) . '<br /><br />' .
+						'<strong>' . __( '[Note on chargebacks]', 'sonypayment-light-for-woocommerce' ) . '</strong><br />' .
+						__( '* Even if sales approval has been obtained (when the authorization result is OK), chargebacks will still be incurred.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
+						__( '* If chargebacks occur, there is no compensation or reimbursement by us or the credit card companies. The merchant is responsible for all charges.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
+						__( "* Chargebacks will be incurred regardless of whether the merchant's intentional or negligent conduct is involved.", 'sonypayment-light-for-woocommerce' ) . '<br />' .
+						__( 'Please be sure to confirm the following before starting to use the service.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
+						'<a href="https://www.sonypaymentservices.jp/consider/creditcard/chargeback.html" target="_blank">' . __( 'About chargebacks', 'sonypayment-light-for-woocommerce' ) . '</a>',
 				),
 				'key_aes'         => array(
 					'title'       => __( 'Encryption Key', 'sonypayment-light-for-woocommerce' ),
@@ -280,6 +291,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			}
 		}
 		echo '<input type="hidden" name="sonypayment_token_code" id="sonypayment-token-code" value="" />';
+		$this->obtain_consent();
 		echo '</div>';
 		ob_end_flush();
 	}
@@ -408,6 +420,21 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 	}
 
 	/**
+	 * Displays the save to account checkbox.
+	 */
+	public function obtain_consent() {
+
+		if ( $this->three_d_secure ) {
+			echo '<div id="sonypayment-consent-message">
+				<textarea class="sonypayment_agreement_message" rows="5" readonly>' . wp_kses_post( spfwc_consent_message() ) . '</textarea>
+				<p class="sonypayment-consent-area">
+					<input type="checkbox" id="sonypayment_agree" value="agree" /><label for="sonypayment_agree">' . esc_html__( 'I agree to the handling of personal information', 'sonypayment-light-for-woocommerce' ) . '</label>
+				</p>
+			</div>';
+		}
+	}
+
+	/**
 	 * Selection of installments field.
 	 *
 	 * @param string $paytype Number of payments.
@@ -506,6 +533,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			'error_card_expmm'         => __( 'The card\'s expiration month is invalid.', 'sonypayment-light-for-woocommerce' ),
 			'error_card_expyy'         => __( 'The card\'s expiration year is invalid.', 'sonypayment-light-for-woocommerce' ),
 			'error_card_seccd'         => __( 'The card\'s security code is invalid.', 'sonypayment-light-for-woocommerce' ),
+			'error_agree'              => __( 'Please check the "I agree to the handling of personal information" checkbox.', 'sonypayment-light-for-woocommerce' ),
 		);
 		wp_localize_script( 'sonypayment_script', 'sonypayment_params', apply_filters( 'sonypayment_params', $sonypayment_params ) );
 		wp_enqueue_script( 'sonypayment_script' );
@@ -551,9 +579,6 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				if ( isset( $_POST['EncodeXId3D'] ) ) {
 					$param_list['EncodeXId3D'] = sanitize_text_field( wp_unslash( $_POST['EncodeXId3D'] ) );
 				}
-				if ( isset( $_POST['TransactionId3D'] ) ) {
-					$param_list['TransactionId3D'] = sanitize_text_field( wp_unslash( $_POST['TransactionId3D'] ) );
-				}
 				if ( isset( $_POST['MessageVersionNo3D'] ) ) {
 					$param_list['MessageVersionNo3D'] = sanitize_text_field( wp_unslash( $_POST['MessageVersionNo3D'] ) );
 				}
@@ -571,6 +596,12 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				}
 				if ( isset( $_POST['SecureResultCode'] ) ) {
 					$param_list['SecureResultCode'] = sanitize_text_field( wp_unslash( $_POST['SecureResultCode'] ) );
+				}
+				if ( isset( $_POST['DSTransactionId'] ) ) {
+					$param_list['DSTransactionId'] = wp_unslash( $_POST['DSTransactionId'] );
+				}
+				if ( isset( $_POST['ThreeDSServerTransactionId'] ) ) {
+					$param_list['ThreeDSServerTransactionId'] = wp_unslash( $_POST['ThreeDSServerTransactionId'] );
 				}
 			} else {
 				if ( ! empty( $token ) ) {
@@ -752,6 +783,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				}
 				if ( isset( $_POST['SecureResultCode'] ) ) {
 					$response_data['SecureResultCode'] = wp_unslash( $_POST['SecureResultCode'] );
+					$response_data['Agreement']        = '1';
 				}
 				do_action( 'spfwc_process_payment', $response_data, $order );
 				$this->process_response( $response_data, $order );
@@ -770,8 +802,8 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			);
 
 		} catch ( SPFWC_Exception $e ) {
+			SPFWC_Logger::add_log( 'Payment Error: ' . $e->getMessage() );
 			wc_add_notice( $e->getLocalizedMessage(), 'error' );
-			SPFWC_Logger::add_log( 'Error: ' . $e->getMessage() );
 
 			do_action( 'spfwc_process_payment_error', $e, $order );
 

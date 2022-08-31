@@ -543,7 +543,7 @@ class SPFWC_Payment_Message {
 				$message = __( 'Transaction failed. Please contact the issuing company for details.', 'sonypayment-light-for-woocommerce' );
 				break;
 			case 'U01':
-				$message = __( 'The end user\'s 3D secure password is not set.', 'sonypayment-light-for-woocommerce' );
+				$message = __( 'The end user\'s 3D Secure password is not set.', 'sonypayment-light-for-woocommerce' );
 				break;
 			case 'U02':
 				$message = __( 'This card company doesn\'t conpliant with 3D Secure.', 'sonypayment-light-for-woocommerce' );
@@ -552,10 +552,10 @@ class SPFWC_Payment_Message {
 				$message = __( 'The brand server or issuer server failed and could not be authenticated.', 'sonypayment-light-for-woocommerce' );
 				break;
 			case 'U04':
-				$message = __( '3D secure authentication couldn\'t be executed. Depending on the standards of card companies, it may be NG without displaying the 3D secure authentication screen.', 'sonypayment-light-for-woocommerce' );
+				$message = __( '3D Secure authentication couldn\'t be executed. Depending on the standards of card companies, it may be NG without displaying the 3D Secure authentication screen.', 'sonypayment-light-for-woocommerce' );
 				break;
 			case 'U05':
-				$message = __( 'The authentication system checked for tampering and 3D secure authentication failed.', 'sonypayment-light-for-woocommerce' );
+				$message = __( 'The authentication system checked for tampering and 3D Secure authentication failed.', 'sonypayment-light-for-woocommerce' );
 				break;
 			case 'U06':
 				$message = __( 'A timeout (over 40 minutes) occurred by end-user operation.', 'sonypayment-light-for-woocommerce' );
@@ -570,7 +570,7 @@ class SPFWC_Payment_Message {
 				$message = __( 'This brand doesn\'t conpliant with 3D Secure.', 'sonypayment-light-for-woocommerce' );
 				break;
 			case 'U10':
-				$message = __( 'The 3D secure authentication couldn\'t be executed because the branded server stopped or failed connection.', 'sonypayment-light-for-woocommerce' );
+				$message = __( 'The 3D Secure authentication couldn\'t be executed because the branded server stopped or failed connection.', 'sonypayment-light-for-woocommerce' );
 				break;
 			case 'U11':
 				$message = __( 'Authentication system scrutiny error', 'sonypayment-light-for-woocommerce' );
@@ -764,7 +764,7 @@ class SPFWC_Payment_Message {
 			case 'W05':
 			case 'W06':
 			case 'W99':
-				$message = __( 'Sorry, please contact the administrator from the inquiry form.', 'sonypayment-light-for-woocommerce' );
+				$message = __( 'Sorry, please contact the administrator via the inquiry form.', 'sonypayment-light-for-woocommerce' );
 				break;
 			case 'K20':
 			case 'K82':
@@ -854,7 +854,7 @@ class SPFWC_Payment_Message {
 			case 'U95':
 			case 'U96':
 			case 'U99':
-				$message = __( '3D secure authentication failed.', 'sonypayment-light-for-woocommerce' );
+				$message = __( '3D Secure authentication failed.', 'sonypayment-light-for-woocommerce' );
 				break;
 			default:
 				// $message = __( 'Sorry, please contact the administrator via the inquiry form.', 'sonypayment-light-for-woocommerce' );

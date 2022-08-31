@@ -51,7 +51,7 @@
 	color:  #888;
 }
 #spfwc-settlement-actions th {
-	padding-right: .5em;
+	/* padding-right: .5em; */
 	width: 40%;
 	text-align: right;
 }

@@ -10,6 +10,10 @@ jQuery( function($) {
 
 			$( document.body ).on( 'click', '#place_order', function() {
 				if ( spfwc_payment.isSonyPaymentChosen() ) {
+					if ( sonypayment_params.is_3d_secure && ! $( '#sonypayment_agree' ).prop( 'checked' ) ) {
+						spfwc_payment.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_agree + '</div>' );
+						return false;
+					}
 					if ( sonypayment_params.is_user_logged_in && sonypayment_params.cardmember && sonypayment_params.is_card_member ) {
 						var card_member = spfwc_payment.getCardMemberOption();
 						if ( card_member == 'saved' ) {

@@ -139,7 +139,7 @@ class SPFWC_Admin_Order {
 		$latest_info = $this->settlement_latest_info( $order_id, $trans_code, $payment_method );
 		?>
 		<div id="spfwc-settlement-latest">
-		<?php echo $latest_info; ?>
+		<?php echo wp_kses_post( $latest_info ); ?>
 		</div>
 		<?php
 	}
@@ -183,6 +183,9 @@ class SPFWC_Admin_Order {
 				<tr><th>' . esc_html__( 'Transaction code', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( $latest_log['trans_code'] ) . '</td></tr>';
 			if ( 'sonypayment-light' === $payment_method && isset( $response['SecureResultCode'] ) ) {
 				$latest .= '<tr><th>' . esc_html__( '3D Secure result code', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( $response['SecureResultCode'] ) . '</td></tr>';
+			}
+			if ( 'sonypayment-light' === $payment_method && isset( $response['Agreement'] ) ) {
+				$latest .= '<tr><th>' . esc_html__( 'Handling of personal information', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html__( 'Agreed', 'sonypayment-light-for-woocommerce' ) . '</td></tr>';
 			}
 			if ( 'sonypayment-light' === $payment_method && isset( $response['PayType'] ) && '01' !== $response['PayType'] ) {
 				$latest .= '<tr><th>' . esc_html__( 'The number of installments', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( spfwc_get_paytype( $response['PayType'] ) ) . '</td></tr>';

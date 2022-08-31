@@ -188,7 +188,7 @@ class SPFWC_Payment_Logger {
 	 *
 	 * @param array  $log Log data.
 	 * @param string $trans_code Transaction code.
-	 * @since 1.1.0
+	 * @since 1.0.0
 	 */
 	public static function add_post_log( $log, $trans_code ) {
 		global $wpdb;
@@ -209,7 +209,7 @@ class SPFWC_Payment_Logger {
 	 *
 	 * @param  string $trans_code Transaction code.
 	 * @return array
-	 * @since 1.1.0
+	 * @since 1.0.0
 	 */
 	public static function get_post_log( $trans_code ) {
 		global $wpdb;
@@ -227,12 +227,64 @@ class SPFWC_Payment_Logger {
 	 * Clear post log data.
 	 *
 	 * @param string $trans_code Transaction code.
-	 * @since 1.1.0
+	 * @since 1.0.0
 	 */
 	public static function clear_post_log( $trans_code ) {
 		global $wpdb;
 
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}spfwc_log WHERE `trans_code` = %s AND `log_type` = %s", $trans_code, 'post' ) );
+	}
+
+	/**
+	 * Add notice log data.
+	 *
+	 * @param array  $log Log data.
+	 * @param string $trans_code Transaction code.
+	 * @since 1.1.0
+	 */
+	public static function add_notice_log( $log, $trans_code ) {
+		global $wpdb;
+
+		$query = $wpdb->prepare(
+			"INSERT INTO {$wpdb->prefix}spfwc_log ( `timestamp`, `trans_code`, `operate_id`, `response`, `log_type` ) VALUES ( %s, %s, %s, %s, %s )",
+			current_time( 'mysql' ),
+			$trans_code,
+			'notice',
+			json_encode( $log ),
+			'notice'
+		);
+		$res   = $wpdb->query( $query );
+	}
+
+	/**
+	 * Get notice log data.
+	 *
+	 * @param  string $trans_code Transaction code.
+	 * @return array
+	 * @since 1.1.0
+	 */
+	public static function get_notice_log( $trans_code ) {
+		global $wpdb;
+
+		$query = $wpdb->prepare(
+			"SELECT `response` FROM {$wpdb->prefix}spfwc_log WHERE `trans_code` = %s AND `log_type` = %s",
+			$trans_code,
+			'notice'
+		);
+		$log   = $wpdb->get_var( $query );
+		return json_decode( $log, true );
+	}
+
+	/**
+	 * Clear notice log data.
+	 *
+	 * @param string $trans_code Transaction code.
+	 * @since 1.1.0
+	 */
+	public static function clear_notice_log( $trans_code ) {
+		global $wpdb;
+
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}spfwc_log WHERE `trans_code` = %s AND `log_type` = %s", $trans_code, 'notice' ) );
 	}
 }
 
