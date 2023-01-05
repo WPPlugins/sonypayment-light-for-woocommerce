@@ -2,10 +2,10 @@
 Contributors: collne, sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
 Donate link: https://www.collne.com/
-Requires at least: 6.8
-Tested up to: 6.0
-Requires PHP: 7.0 - 7.4
-Stable tag: 1.1.0
+Requires at least: 7.2
+Tested up to: 6.1
+Requires PHP: 7.0 - 8.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,11 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.1.1 - 2023-01-05 =
+* Update - WordPress tested up to 6.1
+* Update - WC tested up to 7.2
+* Fix - Fixed the bug that Kanji and Kana characters are not aligned in the first name and last name entry fields on the Payment page > Billing Information details.
 
 = 1.1.0 - 2022-08-31 =
 * Update - WC tested up to 6.8

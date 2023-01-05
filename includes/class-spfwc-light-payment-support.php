@@ -157,15 +157,15 @@ class WC_Payment_Support {
 		$address_fields = array();
 		foreach ( $fields as $key => $field ) {
 			if ( strpos( $key, 'company' ) !== false ) {
-				$address_fields['first_name_kana'] = array(
-					'label'    => __( 'First name (kana)', 'sonypayment-light-for-woocommerce' ),
+				$address_fields['last_name_kana']  = array(
+					'label'    => __( 'Last name (kana)', 'sonypayment-light-for-woocommerce' ),
 					'required' => false,
 					'class'    => array( 'form-row-first' ),
 				);
-				$address_fields['last_name_kana']  = array(
-					'label'    => __( 'Last name (kana)', 'sonypayment-light-for-woocommerce' ),
-					'class'    => array( 'form-row-last' ),
+				$address_fields['first_name_kana'] = array(
+					'label'    => __( 'First name (kana)', 'sonypayment-light-for-woocommerce' ),
 					'required' => false,
+					'class'    => array( 'form-row-last' ),
 					'clear'    => true,
 				);
 			}
