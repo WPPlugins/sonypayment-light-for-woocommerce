@@ -1600,3 +1600,23 @@ msgstr "個人情報の取扱"
 msgid "Agreed"
 msgstr "同意済"
 
+msgid "Order Status"
+msgstr "注文ステータス"
+
+msgid "Set to 'Processing'"
+msgstr "「処理中」にする"
+
+msgid "Set to 'Completed'"
+msgstr "「完了」にする"
+
+msgid "If the 'Operation mode' is set to 'Credit' or if a non-virtual item is purchased, the transaction status will be 'Processing' even if 'Completed' is selected."
+msgstr "「完了」を選択しても、「処理区分」が「与信」に設定されている場合や、バーチャル商品以外を購入した場合は「処理中」となります。"
+
+msgid "Set to 'Processing' after payment is received"
+msgstr "入金後「処理中」にする"
+
+msgid "Set to 'Completed' after payment is received"
+msgstr "入金後「完了」にする"
+
+msgid "If a non-virtual item is purchased, it will be 'Processing' even if 'Completed' is selected."
+msgstr "「完了」を選択しても、バーチャル商品以外を購入した場合は「処理中」となります。"

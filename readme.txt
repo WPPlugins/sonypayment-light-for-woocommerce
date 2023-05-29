@@ -2,10 +2,10 @@
 Contributors: collne, sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
 Donate link: https://www.collne.com/
-Requires at least: 7.2
-Tested up to: 6.1
+Requires at least: 7.7
+Tested up to: 6.2
 Requires PHP: 7.0 - 8.0
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,12 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.1.2 - 2023-05-29 =
+* Update - WordPress tested up to 6.2
+* Update - WC tested up to 7.7
+* Update - Added switch to set order status to "Completed" when purchasing virtual items only.
+* Update - Added input value check.
 
 = 1.1.1 - 2023-01-05 =
 * Update - WordPress tested up to 6.1

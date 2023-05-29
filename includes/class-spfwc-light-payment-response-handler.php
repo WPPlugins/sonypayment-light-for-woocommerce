@@ -51,7 +51,25 @@ class SPFWC_Payment_Response_Handler {
 					} else {
 						$message = __( 'Payment is completed.', 'sonypayment-light-for-woocommerce' );
 					}
-					$order->update_status( 'processing', $message );
+
+					if ( 'completed' === $settings['order_status'] ) {
+						$only_virtual = false;
+						$order_items  = $order->get_items();
+						if ( 0 < count( $order_items ) ) {
+							$only_virtual = true;
+							foreach ( $order->get_items() as $item ) {
+								$product = $item->get_product();
+								if ( ! $product->is_virtual() ) {
+									$only_virtual = false;
+									break;
+								}
+							}
+						}
+						$order_status = ( $only_virtual ) ? 'completed' : 'processing';
+						$order->update_status( $order_status, $message );
+					} else {
+						$order->update_status( 'processing', $message );
+					}
 					// wp_update_post(
 					// 	array(
 					// 		'ID'          => $order_id,

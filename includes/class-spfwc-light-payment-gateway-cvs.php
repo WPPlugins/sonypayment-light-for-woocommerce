@@ -46,6 +46,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 		$this->merchant_pass  = $this->get_option( 'merchant_pass' );
 		$this->paylimit       = $this->get_option( 'paylimit' );
 		$this->settlement_fee = 'yes' === $this->get_option( 'settlement_fee' );
+		$this->order_status   = $this->get_option( 'order_status', 'processing' );
 		$this->logging        = 'yes' === $this->get_option( 'logging', 'yes' );
 
 		$this->order_button_text = __( 'Continue to payment', 'sonypayment-light-for-woocommerce' );
@@ -208,6 +209,16 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 					'default'     => '',
 					'description' => __( 'Please set the settlement fee by the amount including tax. In case of the the online payment collection agency, the settlement fee is added to the total amount which is included shipping and consumption tax.', 'sonypayment-light-for-woocommerce' ),
 				),
+				'order_status'         => array(
+					'title'       => __( 'Order Status', 'sonypayment-light-for-woocommerce' ),
+					'type'        => 'select',
+					'options'     => array(
+						'processing' => __( 'Set to \'Processing\' after payment is received', 'sonypayment-light-for-woocommerce' ),
+						'completed'  => __( 'Set to \'Completed\' after payment is received', 'sonypayment-light-for-woocommerce' ),
+					),
+					'default'     => 'processing',
+					'description' => __( 'If a non-virtual item is purchased, it will be \'Processing\' even if \'Completed\' is selected.', 'sonypayment-light-for-woocommerce' ),
+				),
 				'logging'              => array(
 					'title'       => __( 'Save the log', 'sonypayment-light-for-woocommerce' ),
 					'label'       => __( 'Save the log of payment results', 'sonypayment-light-for-woocommerce' ),
@@ -355,10 +366,10 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 					do_action( 'spfwc_process_payment_cvs', $response_data, $order, $params );
 					$this->process_response( $response_data, $order, $params );
 
-					$FreeArea = trim( $response_data['FreeArea'] );
+					$freearea = trim( $response_data['FreeArea'] );
 					$url      = add_query_arg(
 						array(
-							'code' => $FreeArea,
+							'code' => $freearea,
 							'rkbn' => 1,
 						),
 						SPFWC_SLN_Connection::redirect_url_cvs()

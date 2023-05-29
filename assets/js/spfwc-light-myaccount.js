@@ -1,5 +1,7 @@
 jQuery( function($) {
 
+	const isNumberString = n => typeof n === 'string' && n !== '' && ! isNaN( n );
+
 	var spfwc_myaccount = {
 
 		init: function() {
@@ -48,17 +50,17 @@ jQuery( function($) {
 			spfwc_myaccount.block();
 
 			var error_message = '';
-			if ( '' == $( '#sonypayment-card-number' ).val() ) {
+			if ( ! isNumberString( $( '#sonypayment-card-number' ).val() ) ) {
 				error_message += '<li>' + sonypayment_params.message.error_card_number + '</li>';
 			}
-			if ( '' == $( '#sonypayment-card-expmm' ).val() ) {
+			if ( ! isNumberString( $( '#sonypayment-card-expmm' ).val() ) ) {
 				error_message += '<li>' + sonypayment_params.message.error_card_expmm + '</li>';
 			}
-			if ( '' == $( '#sonypayment-card-expyy' ).val() ) {
+			if ( ! isNumberString( $( '#sonypayment-card-expyy' ).val() ) ) {
 				error_message += '<li>' + sonypayment_params.message.error_card_expyy + '</li>';
 			}
 			if ( $( '#sonypayment-card-seccd' ).val() != undefined ) {
-				if ( '' == $( '#sonypayment-card-seccd' ).val() ) {
+				if ( ! isNumberString( $( '#sonypayment-card-seccd' ).val() ) ) {
 					error_message += '<li>' + sonypayment_params.message.error_card_seccd + '</li>';
 				}
 			}

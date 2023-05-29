@@ -52,11 +52,13 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 		$this->always_save    = 'yes' === $this->get_option( 'always_save', 'yes' );
 		$this->operate_id     = $this->get_option( 'operate_id', '1Gathering' );
 		$this->howtopay       = $this->get_option( 'howtopay', '1' );
+		$this->order_status   = $this->get_option( 'order_status', 'processing' );
 		$this->logging        = 'yes' === $this->get_option( 'logging', 'yes' );
 
 		// Hooks.
 		add_action( 'wp_enqueue_scripts', array( $this, 'payment_scripts' ) );
 		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
+		add_filter( 'woocommerce_payment_complete_order_status', array( $this, 'payment_complete_order_status' ), 10, 3 );
 	}
 
 	/**
@@ -189,7 +191,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 						__( 'Please be sure to confirm the following before starting to use the service.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
 						'<a href="https://www.sonypaymentservices.jp/consider/creditcard/chargeback.html" target="_blank">' . __( 'About chargebacks', 'sonypayment-light-for-woocommerce' ) . '</a>',
 				),
-				'key_aes'         => array(
+				'key_aes'        => array(
 					'title'       => __( 'Encryption Key', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
 					'description' => __( 'Enter \'Encryption Key\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ) . __( 'If you want to use 3D Secure Authentication, please apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
@@ -197,7 +199,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					'desc_tip'    => true,
 					'placeholder' => '',
 				),
-				'key_iv'          => array(
+				'key_iv'         => array(
 					'title'       => __( 'Initialization Vector', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
 					'description' => __( 'Enter \'Initialization Vector\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ) . __( 'If you want to use 3D Secure Authentication, please apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
@@ -254,6 +256,16 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					),
 					'default'     => '1',
 					'description' => __( 'Allow customer to choose the number of installment payments. In case of External link type,lump-sum payment only available.', 'sonypayment-light-for-woocommerce' ),
+				),
+				'order_status'   => array(
+					'title'       => __( 'Order Status', 'sonypayment-light-for-woocommerce' ),
+					'type'        => 'select',
+					'options'     => array(
+						'processing' => __( 'Set to \'Processing\'', 'sonypayment-light-for-woocommerce' ),
+						'completed'  => __( 'Set to \'Completed\'', 'sonypayment-light-for-woocommerce' ),
+					),
+					'default'     => 'processing',
+					'description' => __( 'If the \'Operation mode\' is set to \'Credit\' or if a non-virtual item is purchased, the transaction status will be \'Processing\' even if \'Completed\' is selected.', 'sonypayment-light-for-woocommerce' ),
 				),
 				'logging'        => array(
 					'title'       => __( 'Save the log', 'sonypayment-light-for-woocommerce' ),
@@ -842,5 +854,36 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 		}
 
 		do_action( 'spfwc_process_response', $response_data, $order );
+	}
+
+	/**
+	 * Set order status.
+	 *
+	 * @param string   $order_status Order status.
+	 * @param int      $order_id Order ID.
+	 * @param WC_Order $order Order object.
+	 * @return string
+	 */
+	public function payment_complete_order_status( $order_status, $order_id, $order ) {
+
+		$operate_id = apply_filters( 'spfwc_card_operate_id', $this->operate_id, $order );
+		if ( 'completed' === $this->order_status && '1Gathering' === $operate_id ) {
+			$only_virtual = false;
+			$order_items  = $order->get_items();
+			if ( 0 < count( $order_items ) ) {
+				$only_virtual = true;
+				foreach ( $order->get_items() as $item ) {
+					$product = $item->get_product();
+					if ( ! $product->is_virtual() ) {
+						$only_virtual = false;
+						break;
+					}
+				}
+			}
+			if ( $only_virtual ) {
+				$order_status = 'completed';
+			}
+		}
+		return $order_status;
 	}
 }
