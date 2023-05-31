@@ -522,12 +522,12 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 		$fee                 = 0;
 		$cvs_settlement_fees = get_option( 'spfwc_cvs_settlement_fees', array() );
 		foreach ( $cvs_settlement_fees as $fees ) {
-			if ( ! empty( $fees['fee'] ) ) {
-				if ( (float) $fees['amount_from'] <= (float) $amount ) {
-					$fee = $fees['fee'];
-					if ( empty( $fees['amount_to'] ) || (float) $amount <= (float) $fees['amount_to'] ) {
-						break;
-					}
+			if ( (float) $fees['amount_from'] <= (float) $amount ) {
+				$fee = (int) $fees['fee'];
+				if ( empty( $fees['amount_to'] ) || (float) $amount <= (float) $fees['amount_to'] ) {
+					break;
+				} else {
+					$fee = 0;
 				}
 			}
 		}
