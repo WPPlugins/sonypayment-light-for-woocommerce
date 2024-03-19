@@ -4,13 +4,13 @@ Tags: credit card, payment, woocommerce, sonypayment
 Requires at least: 5.6
 Tested up to: 6.2
 Requires PHP: 7.0 - 8.0
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
-**Caution - WooCommerce ver 7.7 or later is not supported.**
+**Caution - WooCommerce ver 7.8 or later is not supported.**
 
 Sony Payment Services light for WooCommerce plugin allows you to accept Credit Cards, Convenience Stores, Pay-easy, E-money Payments via e-SCOTT Smart system Powered by Sony Payment Services.
 This plugin acts as an addon to add a payment method on WooCommerce checkout page.
@@ -85,6 +85,9 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.1.5 - 2024-03-19 =
+* Update - Updated readme.
 
 = 1.1.4 - 2024-03-19 =
 * Fix - Fixed error messages.
