@@ -545,6 +545,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			'error_card_expmm'         => __( 'The card\'s expiration month is invalid.', 'sonypayment-light-for-woocommerce' ),
 			'error_card_expyy'         => __( 'The card\'s expiration year is invalid.', 'sonypayment-light-for-woocommerce' ),
 			'error_card_seccd'         => __( 'The card\'s security code is invalid.', 'sonypayment-light-for-woocommerce' ),
+			'error_card'               => __( 'Your credit card information is incorrect.', 'sonypayment-light-for-woocommerce' ),
 			'error_agree'              => __( 'Please check the "I agree to the handling of personal information" checkbox.', 'sonypayment-light-for-woocommerce' ),
 		);
 		wp_localize_script( 'sonypayment_script', 'sonypayment_params', apply_filters( 'sonypayment_params', $sonypayment_params ) );
@@ -624,20 +625,13 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					$params['send_url']      = $sln->send_url_token();
 					$response_token          = $sln->connection( $params );
 					if ( 'OK' !== $response_token['ResponseCd'] || 'OK' !== $response_token['TokenResponseCd'] ) {
-						$localized_message = '';
 						$responsecd        = explode( '|', $response_token['ResponseCd'] . '|' . $response_token['TokenResponseCd'] );
 						foreach ( (array) $responsecd as $cd ) {
 							if ( 'OK' !== $cd ) {
-								$error_message = SPFWC_Payment_Message::error_message( $cd );
-								if ( ! empty( $error_message ) ) {
-									$localized_message .= $error_message . '<br />';
-								}
 								$response_token[ $cd ] = SPFWC_Payment_Message::response_message( $cd );
 							}
 						}
-						if ( empty( $localized_message ) ) {
-							$localized_message .= __( 'Payment processing failed. Please retry.', 'sonypayment-light-for-woocommerce' );
-						}
+						$localized_message = __( 'Payment processing failed. Please retry.', 'sonypayment-light-for-woocommerce' );
 						throw new SPFWC_Exception( print_r( $response_token, true ), $localized_message );
 					}
 				}

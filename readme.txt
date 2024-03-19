@@ -1,16 +1,17 @@
 === Sony Payment Services light for WooCommerce ===
-Contributors: collne, sonypaymentservices
+Contributors: Welcart Inc., sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
-Donate link: https://www.collne.com/
-Requires at least: 7.7
+Requires at least: 5.6
 Tested up to: 6.2
 Requires PHP: 7.0 - 8.0
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-
 == Description ==
+
+**Caution - WooCommerce ver 7.7 or later is not supported.**
+
 Sony Payment Services light for WooCommerce plugin allows you to accept Credit Cards, Convenience Stores, Pay-easy, E-money Payments via e-SCOTT Smart system Powered by Sony Payment Services.
 This plugin acts as an addon to add a payment method on WooCommerce checkout page.
 On the checkout page, our plugin connects to e-SCOTT Smart system.
@@ -19,10 +20,12 @@ Sony Payment Services light for WooCommerce is currently only available for cust
 And available currency is only JPY.
 
 = The diffrence between "Sony Payment Services light for WooCommerce" and "Sony Payment Services Pro for WooCommerce" =
+
 1. Sony Payment Services light doesn't support a recurring payment.
 2. In Sony Payment Services light, you can't update the status and the amounts in the WooCommerce admin page. You must update them in each system.
 
 = About e-SCOTT Smart system =
+
 e-SCOTT Smart system is an online payment gateway Powered by Sony Payment Services that allows both individuals and businesses to accept payments over the Internet.
 The highest level of security of payments processed by e-SCOTT Smart system is verified by PCI DSS.
 System guarantees convenience and instant order execution. 
@@ -36,7 +39,6 @@ Please go to the signup page by clicking the link below to create a new account.
 
 Signup page: https://form.sonypaymentservices.jp/input_woocommerce_light.html
 
-
 = Credit Card Payment =
 
 Either token payment(non-passage) type or external link type can be chosen for credit card payment.
@@ -47,6 +49,9 @@ Online Payment Collection Agency Service is only available for legal entity.
 Your customers will choose the settlement type on the checkout page provided from Sony Payment Services.(Extrnal link type.) 
 Payment status automatically changed to "Paid" when the customers payments has been confirmed.
 
+= User Manual =
+
+https://www.collne.com/dl/woo/sony-payment-services-light-for-woocommerce.pdf
 
 == Installation ==
 
@@ -72,7 +77,6 @@ https://ja.wordpress.org/plugins/sonypayment-light-for-woocommerce/
 4.Go to Installed Plugins
 5.Activate the "Sony Payment Services light for WooCommerce"
 
-
 == Frequently Asked Questions ==
 
 = In case of convinience store payment, payment status doesn't change to "Paid" althogh the customers payments has been confirmed. =
@@ -81,6 +85,10 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 1.1.4 - 2024-03-19 =
+* Fix - Fixed error messages.
+* Update - Updated readme.
 
 = 1.1.3 - 2023-05-31 =
 * Fix - Fixed the bug that the payment fee for Online Payment Collection Agency is not calculated correctly.

@@ -49,23 +49,23 @@ jQuery( function($) {
 		getToken: function() {
 			spfwc_myaccount.block();
 
-			var error_message = '';
+			var check = true;
 			if ( ! isNumberString( $( '#sonypayment-card-number' ).val() ) ) {
-				error_message += '<li>' + sonypayment_params.message.error_card_number + '</li>';
+				check = false;
 			}
 			if ( ! isNumberString( $( '#sonypayment-card-expmm' ).val() ) ) {
-				error_message += '<li>' + sonypayment_params.message.error_card_expmm + '</li>';
+				check = false;
 			}
 			if ( ! isNumberString( $( '#sonypayment-card-expyy' ).val() ) ) {
-				error_message += '<li>' + sonypayment_params.message.error_card_expyy + '</li>';
+				check = false;
 			}
 			if ( $( '#sonypayment-card-seccd' ).val() != undefined ) {
 				if ( ! isNumberString( $( '#sonypayment-card-seccd' ).val() ) ) {
-					error_message += '<li>' + sonypayment_params.message.error_card_seccd + '</li>';
+					check = false;
 				}
 			}
-			if ( error_message.length > 0 ) {
-				spfwc_myaccount.submit_error( '<div class="woocommerce-error">' + error_message + '</div>' );
+			if ( ! check ) {
+				spfwc_myaccount.submit_error( '<div class="woocommerce-error"><li>' + sonypayment_params.message.error_card + '</li></div>' );
 				return false;
 			}
 

@@ -88,23 +88,23 @@ jQuery( function($) {
 		getToken: function() {
 			spfwc_payment.block();
 
-			var error_message = '';
+			var check = true;
 			if ( ! isNumberString( $( '#sonypayment-light-card-number' ).val() ) ) {
-				error_message += '<li>' + sonypayment_params.message.error_card_number + '</li>';
+				check = false;
 			}
 			if ( ! isNumberString( $( '#sonypayment-light-card-expmm' ).val() ) ) {
-				error_message += '<li>' + sonypayment_params.message.error_card_expmm + '</li>';
+				check = false;
 			}
 			if ( ! isNumberString( $( '#sonypayment-light-card-expyy' ).val() ) ) {
-				error_message += '<li>' + sonypayment_params.message.error_card_expyy + '</li>';
+				check = false;
 			}
 			if ( $( '#sonypayment-light-card-seccd' ).val() != undefined ) {
 				if ( ! isNumberString( $( '#sonypayment-light-card-seccd' ).val() ) ) {
-					error_message += '<li>' + sonypayment_params.message.error_card_seccd + '</li>';
+					check = false;
 				}
 			}
-			if ( error_message.length > 0 ) {
-				spfwc_payment.submit_error( '<div class="woocommerce-error">' + error_message + '</div>' );
+			if ( ! check ) {
+				spfwc_payment.submit_error( '<div class="woocommerce-error"><li>' + sonypayment_params.message.error_card + '</li></div>' );
 				return false;
 			}
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sony Payment Services light for WooCommerce\n"
 "POT-Creation-Date: 2020-04-13 10:00:00+00:00\n"
-"PO-Revision-Date: 2023-05-26 15:37+0900\n"
+"PO-Revision-Date: 2024-03-18 14:33+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.3.1\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: woo-sonypayment-light.php
 msgid "When using Sony Payment Services, the payment of credit card, convenience store, bank ATM, online banking will be available."
@@ -418,6 +418,9 @@ msgstr "カードの有効期限の年が不正です。"
 
 msgid "The card's security code is invalid."
 msgstr "カードのセキュリティコードが不正です。"
+
+msgid "Your credit card information is incorrect."
+msgstr "クレジットカード情報に誤りがあります。"
 
 msgid "Payment processing failed. Please retry."
 msgstr "支払い処理に失敗しました。再度お試しください。"

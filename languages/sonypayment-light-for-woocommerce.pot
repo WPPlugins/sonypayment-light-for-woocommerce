@@ -4,19 +4,17 @@ msgstr ""
 "POT-Creation-Date: 2020-04-13 10:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Last-Translator: Collne Inc. <info@collne.com>\n"
+"Last-Translator: \n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ja_JP\n"
 "MIME-Version: 1.0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: woo-sonypayment-light.php
-
 msgid "When using Sony Payment Services, the payment of credit card, convenience store, bank ATM, online banking will be available."
 msgstr "ソニーペイメントサービスを利用すると、クレジットカード、コンビニエンスストア、銀行ATM、オンラインバンキングでのお支払いが可能となります。"
 
 #: includes/class-spfwc-light.php
-
 msgid "Settings"
 msgstr "設定"
 
@@ -30,7 +28,6 @@ msgid "The %1$s version could not be activated because the %2$s version has been
 msgstr "%2$s版が有効化されているため、%1$s版を有効化できませんでした。light版とpro版は同時に有効化することができません。"
 
 #: includes/class-spfwc-light-admin-order.php
-
 msgid "Payment Status"
 msgstr "決済ステータス"
 
@@ -155,15 +152,10 @@ msgid "%s is completed."
 msgstr "%sが完了しました。"
 
 #: includes/class-spfwc-light-card-member.php
-
 #: includes/class-spfwc-light-exception.php
-
 #: includes/class-spfwc-light-install.php
-
 #: includes/class-spfwc-light-logger.php
-
 #: includes/class-spfwc-light-myaccount.php
-
 msgid "Update credit card"
 msgstr "クレジットカード更新"
 
@@ -207,7 +199,6 @@ msgid "Are you sure you want to delete card member?"
 msgstr "カード会員情報を削除してもよろしいですか？"
 
 #: includes/class-spfwc-light-payment-gateway.php
-
 msgid "Contract with Sony Payment Services, credit card payment will be available."
 msgstr "ソニーペイメントサービスとのご契約で、クレジットカードでのお支払いが可能となります。"
 
@@ -427,6 +418,9 @@ msgstr "カードの有効期限の年が不正です。"
 msgid "The card's security code is invalid."
 msgstr "カードのセキュリティコードが不正です。"
 
+msgid "Your credit card information is incorrect."
+msgstr "クレジットカード情報に誤りがあります。"
+
 msgid "Payment processing failed. Please retry."
 msgstr "支払い処理に失敗しました。再度お試しください。"
 
@@ -440,7 +434,6 @@ msgid "Failed to return from 3D Secure authentication."
 msgstr "3Dセキュア認証からの復帰に失敗しました。"
 
 #: includes/class-spfwc-light-payment-gateway-cvs.php
-
 msgid "When you contract with Sony Payment Services, the payment of convenience store, bank ATM, online banking will be available. Note that sole proprietorship can not be accepted."
 msgstr "ソニーペイメントサービスとのご契約で、コンビニエンスストア、銀行ATM、オンラインバンキングでのお支払いが可能となります。ただし、個人事業主様のお申込みはお受けできません。"
 
@@ -514,9 +507,7 @@ msgid "* A settlement fee of <strong>%s</strong> will be added at the time of se
 msgstr "※決済時に決済手数料 <strong>%s</strong> が加算されます。"
 
 #: includes/class-spfwc-light-payment-logger.php
-
 #: includes/class-spfwc-light-payment-message.php
-
 # K01
 msgid "Online trading message scrutiny error"
 msgstr "オンライン取引電文精査エラー"
@@ -1307,14 +1298,11 @@ msgid "3D Secure authentication failed."
 msgstr "3D セキュア認証ができませんでした。"
 
 #: includes/class-spfwc-light-payment-request.php
-
 #: includes/class-spfwc-light-payment-response-handler.php
-
 msgid "Payment completed in %s."
 msgstr "%sで入金がありました。"
 
 #: includes/class-spfwc-light-payment-support.php
-
 msgid "SonyPayment Card Member"
 msgstr "ソニーペイメントカード会員"
 
@@ -1340,7 +1328,6 @@ msgid "Last name kana"
 msgstr "セイ"
 
 #: includes/class-spfwc-light-sln-connection.php
-
 msgid "TLS 1.2 connection failed."
 msgstr "TLS1.2接続に失敗しました。"
 
@@ -1360,7 +1347,6 @@ msgid "Invalid request parameter specification."
 msgstr "リクエストパラメータの指定が正しくありません。"
 
 #: includes/spfwc-light-form-cardmember.php
-
 msgid "Save changes"
 msgstr "変更を保存"
 
@@ -1371,7 +1357,6 @@ msgid "Update processing failed. Please retry."
 msgstr "更新処理に失敗しました。再度お試しください。"
 
 #: includes/spfwc-light-functions.php
-
 msgid "M j, Y @ G:i:s"
 msgstr "Y年n月j日 @ G:i:s"
 
