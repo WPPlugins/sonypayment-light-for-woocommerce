@@ -64,6 +64,9 @@ jQuery( function($) {
 					check = false;
 				}
 			}
+			if ( ! isValidInput( $( '#sonypayment-card-name' ).val() ) ) {
+				check = false;
+			}
 			if ( ! check ) {
 				spfwc_myaccount.submit_error( '<div class="woocommerce-error"><li>' + sonypayment_params.message.error_card + '</li></div>' );
 				return false;
@@ -114,5 +117,16 @@ jQuery( function($) {
 
 function setToken( token, card ) {
 	document.getElementById( "sonypayment-token-code" ).value = token;
+	document.getElementById( "sonypayment-billing-name" ).value = document.getElementById( "sonypayment-card-name" ).value;
 	document.sonypayment_cardmember.submit();
+}
+
+function isValidInput( input ) {
+	for ( let i = 0; i < input.length; i++ ) {
+		let char = input.charAt(i);
+		if ( !( char >= 'A' && char <= 'Z' ) && !( char >= 'a' && char <= 'z' ) && char !== ' ' ) {
+			return false;
+		}
+	}
+	return true;
 }

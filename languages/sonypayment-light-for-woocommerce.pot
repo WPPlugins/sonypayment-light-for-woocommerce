@@ -171,6 +171,9 @@ msgstr "有効期限(月/年)"
 msgid "Card code"
 msgstr "セキュリティーコード"
 
+msgid "Card name"
+msgstr "カード名義"
+
 msgid "%s is a required field."
 msgstr "%sは必須項目です。"
 
@@ -1513,8 +1516,8 @@ msgstr "■個人情報の第三者提供"
 msgid "The following personal information, etc. collected from customers will be provided to the issuer of the card being used by the customer for the purpose of detecting and preventing fraudulent use by the card issuer."
 msgstr "お客様から収集した以下の個人情報等は、カード発行会社が行う不正利用検知・防止のために、お客様が利用されているカードの発行会社へ提供させていただきます。"
 
-msgid "\"Membership information held by the business\", \"IP address\", \"device information\", \"Information on the Internet usage environment\", and \"Billing address\"."
-msgstr "「事業者が保有する会員情報」、「IPアドレス」、「デバイス情報」、「インターネット利用環境に関する情報」、「請求書送付先住所」"
+msgid "\"Full name\", \"e-mail address\", \"Membership information held by the business\", \"IP address\", \"device information\", \"Information on the Internet usage environment\", and \"Billing address\"."
+msgstr "「氏名」、「email アドレス」、「事業者が保有する会員情報」、「IPアドレス」、「デバイス情報」、「インターネット利用環境に関する情報」、「請求書送付先住所」"
 
 msgid "If the issuer of the card you are using is located in a foreign country, these information may be transferred to the country to which such issuer belongs."
 msgstr "お客様が利用されているカードの発行会社が外国にある場合、これらの情報は当該発行会社が所属する国に移転される場合があります。"

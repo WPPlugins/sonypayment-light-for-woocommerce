@@ -180,6 +180,10 @@ class SPFWC_MyAccount {
 					}
 				}
 
+				if ( empty( $_POST['sonypayment_card_name'] ) ) {
+					wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Card name', 'sonypayment-light-for-woocommerce' ) ), 'error' );
+				}
+
 				if ( 0 === wc_notice_count( 'error' ) ) {
 					$param_list                    = array();
 					$param_list['MerchantId']      = $settings['merchant_id'];
@@ -215,6 +219,7 @@ class SPFWC_MyAccount {
 
 						$post_data = wp_unslash( $_POST );
 						SPFWC_Payment_Logger::add_post_log( $post_data, $param_list['MerchantFree1'] );
+						$customer = get_user_by( 'id', absint( $customer_id ) );
 
 						$member = new SPFWC_Card_Member( $customer_id );
 						if ( $member->is_card_member() ) {
@@ -234,9 +239,11 @@ class SPFWC_MyAccount {
 						}
 
 						// Redirect to 3D Secure Authentication page.
-						$param_list['ProcNo']      = spfwc_get_transaction_code( 7 );
-						$redirect_url              = str_replace( 'http://', 'https://', home_url( '/?wc-api=wc_sonypayment' ) );
-						$param_list['RedirectUrl'] = esc_url( $redirect_url );
+						$param_list['ProcNo']          = spfwc_get_transaction_code( 7 );
+						$redirect_url                  = str_replace( 'http://', 'https://', home_url( '/?wc-api=wc_sonypayment' ) );
+						$param_list['RedirectUrl']     = esc_url( $redirect_url );
+						$param_list['BillingFullName'] = ( isset( $post_data['sonypayment_billing_name'] ) ) ? trim( $post_data['sonypayment_billing_name'] ) : '';
+						$param_list['BillingEmail']    = $customer->user_email;
 
 						$encrypt_value = SPFWC_SLN_Connection::get_encrypt_value_3dsecure( $param_list );
 						$send_url      = SPFWC_SLN_Connection::send_url_3dsecure();
@@ -313,6 +320,10 @@ class SPFWC_MyAccount {
 			if ( empty( $_POST['sonypayment_card_seccd'] ) ) {
 				wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Card code', 'sonypayment-light-for-woocommerce' ) ), 'error' );
 			}
+		}
+
+		if ( empty( $_POST['sonypayment_card_name'] ) ) {
+			wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Card name', 'sonypayment-light-for-woocommerce' ) ), 'error' );
 		}
 
 		if ( 0 === wc_notice_count( 'error' ) ) {

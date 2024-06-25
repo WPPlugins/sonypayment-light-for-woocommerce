@@ -36,6 +36,10 @@ do_action( 'spfwc_before_edit_cardmember_form' );
 			<input id="sonypayment-card-seccd" name="sonypayment_card_seccd" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="4" style="width:80px" />
 		</p>
 		<?php endif; ?>
+		<p class="form-row form-row-wide">
+			<label for="sonypayment-card-name"><?php esc_html_e( 'Card name', 'sonypayment-light-for-woocommerce' ); ?> <span class="required">*</span></label>
+			<input id="sonypayment-card-name" name="sonypayment_card_name" class="input-text" inputmode="text" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="text" placeholder="TARO&nbsp;YAMADA" />
+		</p>
 		<div class="clear"></div>
 	</fieldset>
 	<?php do_action( 'spfwc_edit_cardmember_form' ); ?>
@@ -56,6 +60,7 @@ do_action( 'spfwc_before_edit_cardmember_form' );
 		<?php endif; ?>
 		<input type="hidden" id="edit-cardmember-action" name="action" value="" />
 		<input type="hidden" id="sonypayment-token-code" name="sonypayment_token_code" value="" />
+		<input type="hidden" id="sonypayment-billing-name" name="sonypayment_billing_name" value="" />
 	</p>
 	<?php do_action( 'spfwc_edit_cardmember_form_end' ); ?>
 </form>

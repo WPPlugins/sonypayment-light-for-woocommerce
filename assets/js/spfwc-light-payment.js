@@ -65,6 +65,7 @@ jQuery( function($) {
 
 		unblock: function() {
 			spfwc_payment.form.unblock();
+			$.unblockUI(); // If arriving via Payment Request Button.
 		},
 
 		reset: function() {
@@ -102,6 +103,9 @@ jQuery( function($) {
 				if ( ! isNumberString( $( '#sonypayment-light-card-seccd' ).val() ) ) {
 					check = false;
 				}
+			}
+			if ( ! isValidInput( $( '#sonypayment-light-card-name' ).val() ) ) {
+				check = false;
 			}
 			if ( ! check ) {
 				spfwc_payment.submit_error( '<div class="woocommerce-error"><li>' + sonypayment_params.message.error_card + '</li></div>' );
@@ -154,9 +158,20 @@ jQuery( function($) {
 
 function setToken( token, card ) {
 	document.getElementById( "sonypayment-token-code" ).value = token;
+	document.getElementById( "sonypayment-billing-name" ).value = document.getElementById( "sonypayment-light-card-name" ).value;
 	var place_order = document.createElement( "input" );
 	place_order.value = "";
 	place_order.name = "woocommerce_checkout_place_order";
 	document.checkout.appendChild( place_order );
 	document.checkout.submit();
+}
+
+function isValidInput( input ) {
+	for ( let i = 0; i < input.length; i++ ) {
+		let char = input.charAt(i);
+		if ( !( char >= 'A' && char <= 'Z' ) && !( char >= 'a' && char <= 'z' ) && char !== ' ' ) {
+			return false;
+		}
+	}
+	return true;
 }

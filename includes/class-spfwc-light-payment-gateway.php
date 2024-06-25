@@ -303,6 +303,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			}
 		}
 		echo '<input type="hidden" name="sonypayment_token_code" id="sonypayment-token-code" value="" />';
+		echo '<input type="hidden" name="sonypayment_billing_name" id="sonypayment-billing-name" value="" />';
 		$this->obtain_consent();
 		echo '</div>';
 		ob_end_flush();
@@ -331,6 +332,10 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				<input id="' . esc_attr( $this->id ) . '-card-seccd" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="4" style="width:80px" />
 			</p>';
 		}
+		$default_fields['card-name-field'] = '<p class="form-row form-row-wide">
+			<label for="' . esc_attr( $this->id ) . '-card-name">' . esc_html__( 'Card name', 'sonypayment-light-for-woocommerce' ) . ' <span class="required">*</span></label>
+			<input id="' . esc_attr( $this->id ) . '-card-name" class="input-text" inputmode="text" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="text" placeholder="TARO&nbsp;YAMADA" />
+		</p>';
 		$howtopay = apply_filters( 'spfwc_display_howtopay_select', $this->howtopay );
 		if ( '1' !== $howtopay ) {
 			$paytype_select_field                  = $this->paytype_select_field();
@@ -665,10 +670,12 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 							unset( $param_list['Token'] );
 						}
 					}
-					$param_list['OperateId']   = '3Secure';
-					$param_list['ProcNo']      = spfwc_get_transaction_code( 7 );
-					$redirect_url              = str_replace( 'http://', 'https://', home_url( '/?wc-api=wc_sonypayment' ) );
-					$param_list['RedirectUrl'] = esc_url( $redirect_url );
+					$param_list['OperateId']       = '3Secure';
+					$param_list['ProcNo']          = spfwc_get_transaction_code( 7 );
+					$redirect_url                  = str_replace( 'http://', 'https://', home_url( '/?wc-api=wc_sonypayment' ) );
+					$param_list['RedirectUrl']     = esc_url( $redirect_url );
+					$param_list['BillingFullName'] = ( isset( $post_data['sonypayment_billing_name'] ) ) ? trim( $post_data['sonypayment_billing_name'] ) : '';
+					$param_list['BillingEmail']    = ( isset( $post_data['billing_email'] ) ) ? trim( $post_data['billing_email'] ) : $order->get_billing_email();
 
 					$encrypt_value = SPFWC_SLN_Connection::get_encrypt_value_3dsecure( $param_list );
 					$send_url      = SPFWC_SLN_Connection::send_url_3dsecure();

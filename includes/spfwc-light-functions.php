@@ -336,7 +336,7 @@ function spfwc_consent_message() {
 		__( 'Please read "* Provision of Personal Information to Third Parties" below and enter your card information only if you agree to the terms of the agreement.', 'sonypayment-light-for-woocommerce' ) . "\n" .
 		__( '* Provision of Personal Information to Third Parties', 'sonypayment-light-for-woocommerce' ) . "\n" .
 		__( 'The following personal information, etc. collected from customers will be provided to the issuer of the card being used by the customer for the purpose of detecting and preventing fraudulent use by the card issuer.', 'sonypayment-light-for-woocommerce' ) . "\n" .
-		__( '"Membership information held by the business", "IP address", "device information", "Information on the Internet usage environment", and "Billing address".', 'sonypayment-light-for-woocommerce' ) . "\n" .
+		__( '"Full name", "e-mail address", "Membership information held by the business", "IP address", "device information", "Information on the Internet usage environment", and "Billing address".', 'sonypayment-light-for-woocommerce' ) . "\n" .
 		__( 'If the issuer of the card you are using is located in a foreign country, these information may be transferred to the country to which such issuer belongs.', 'sonypayment-light-for-woocommerce' ) . "\n" .
 		__( 'If you are a minor, you are required to obtain the consent of a person with parental authority or a guardian before using the Service.', 'sonypayment-light-for-woocommerce' ) . "\n" .
 		__( '* Agreement to provide personal information to a third party', 'sonypayment-light-for-woocommerce' ) . "\n" .
