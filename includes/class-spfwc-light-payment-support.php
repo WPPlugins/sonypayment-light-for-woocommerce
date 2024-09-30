@@ -220,9 +220,8 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function billing_address( $address, $order ) {
-		$order_id                   = $order->get_id();
-		$address['first_name_kana'] = get_post_meta( $order_id, '_billing_first_name_kana', true );
-		$address['last_name_kana']  = get_post_meta( $order_id, '_billing_last_name_kana', true );
+		$address['first_name_kana'] = $order->get_meta( '_billing_first_name_kana', true );
+		$address['last_name_kana']  = $order->get_meta( '_billing_last_name_kana', true );
 		return apply_filters( 'spfwc_order_formatted_billing_address', $address, $order );
 	}
 
@@ -234,9 +233,8 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function shipping_address( $address, $order ) {
-		$order_id                   = $order->get_id();
-		$address['first_name_kana'] = get_post_meta( $order_id, '_shipping_first_name_kana', true );
-		$address['last_name_kana']  = get_post_meta( $order_id, '_shipping_last_name_kana', true );
+		$address['first_name_kana'] = $order->get_meta( '_shipping_first_name_kana', true );
+		$address['last_name_kana']  = $order->get_meta( '_shipping_last_name_kana', true );
 		return apply_filters( 'spfwc_order_formatted_shipping_address', $address, $order );
 	}
 
@@ -249,13 +247,12 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function get_order_address( $address, $address_type, $order ) {
-		$order_id = $order->get_id();
 		if ( 'billing' === $address_type ) {
-			$address['first_name_kana'] = get_post_meta( $order_id, '_billing_first_name_kana', true );
-			$address['last_name_kana']  = get_post_meta( $order_id, '_billing_last_name_kana', true );
+			$address['first_name_kana'] = $order->get_meta( '_billing_first_name_kana', true );
+			$address['last_name_kana']  = $order->get_meta( '_billing_last_name_kana', true );
 		} else {
-			$address['first_name_kana'] = get_post_meta( $order_id, '_shipping_first_name_kana', true );
-			$address['last_name_kana']  = get_post_meta( $order_id, '_shipping_last_name_kana', true );
+			$address['first_name_kana'] = $order->get_meta( '_shipping_first_name_kana', true );
+			$address['last_name_kana']  = $order->get_meta( '_shipping_last_name_kana', true );
 		}
 		return apply_filters( 'spfwc_get_order_address', $address, $address_type, $order );
 	}

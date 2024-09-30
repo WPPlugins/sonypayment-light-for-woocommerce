@@ -6,6 +6,8 @@
  * @since 1.0.0
  */
 
+use Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -22,7 +24,9 @@ class SPFWC_Admin_Order {
 	 */
 	public function __construct() {
 		add_filter( 'manage_shop_order_posts_columns', array( $this, 'define_columns' ), 20 );
+		add_filter( 'manage_woocommerce_page_wc-orders_columns', array( $this, 'define_columns' ), 20 ); // HPOS
 		add_filter( 'manage_shop_order_posts_custom_column', array( $this, 'render_columns' ), 20, 2 );
+		add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( $this, 'render_columns' ), 20, 2 ); // HPOS
 
 		add_action( 'add_meta_boxes', array( $this, 'meta_box' ) );
 	}
@@ -41,22 +45,27 @@ class SPFWC_Admin_Order {
 	/**
 	 * Render columm: spfwc_status.
 	 *
-	 * @param string $column Column ID to render.
-	 * @param int    $post_id Post ID being shown.
+	 * @param string       $column Column ID to render.
+	 * @param int|WC_Order $post_or_order_object Post ID or WC_Order being shown.
 	 */
-	public function render_columns( $column, $post_id ) {
+	public function render_columns( $column, $post_or_order_object ) {
 
 		if ( 'spfwc_status' !== $column ) {
 			return;
 		}
 
-		$order_id = absint( $post_id );
-		$order    = wc_get_order( $order_id );
+		if ( $post_or_order_object instanceof WC_order ) {
+			$order    = $post_or_order_object;
+			$order_id = $order->get_id();
+		} else {
+			$order_id = absint( $post_or_order_object );
+			$order    = wc_get_order( $order_id );
+		}
 		if ( ! is_object( $order ) ) {
 			return;
 		}
 
-		$trans_code = get_post_meta( $order_id, '_spfwc_trans_code', true );
+		$trans_code = $order->get_meta( '_spfwc_trans_code', true );
 		if ( ! $trans_code ) {
 			return;
 		}
@@ -93,19 +102,8 @@ class SPFWC_Admin_Order {
 	 * Settlement actions metabox.
 	 */
 	public function meta_box() {
-		global $post, $post_type, $pagenow;
 
-		if ( ! is_object( $post ) ) {
-			return;
-		}
-		if ( ! current_user_can( 'edit_shop_orders' ) ) {
-			return;
-		}
-		if ( 'post.php' !== $pagenow && 'shop_order' !== $post_type ) {
-			return;
-		}
-
-		$order_id = absint( $post->ID );
+		$order_id = wc_get_order( absint( isset( $_GET['id'] ) ? $_GET['id'] : 0 ) );
 		$order    = wc_get_order( $order_id );
 		if ( ! $order ) {
 			return;
@@ -113,26 +111,27 @@ class SPFWC_Admin_Order {
 
 		$payment_method = $order->get_payment_method();
 		if ( 'sonypayment-light' === $payment_method || 'sonypayment-light_cvs' === $payment_method ) {
-			add_meta_box( 'spfwc-settlement-actions', __( 'SonyPayment', 'sonypayment-light-for-woocommerce' ), array( $this, 'settlement_actions_box' ), 'shop_order', 'side' );
+			$screen = class_exists( '\Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController' ) && wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled()
+				? wc_get_page_screen_id( 'shop-order' )
+				: 'shop_order';
+
+			add_meta_box( 'spfwc-settlement-actions', __( 'SonyPayment', 'sonypayment-light-for-woocommerce' ), array( $this, 'settlement_actions_box' ), $screen, 'side' );
 		}
 	}
 
 	/**
 	 * Settlement actions metabox content.
+	 *
+	 * @param int|WC_Order  $post_or_order_object  Post ID or WC_Order being shown.
 	 */
-	public function settlement_actions_box() {
-		global $post, $wpdb, $order;
-
-		if ( ! is_object( $post ) ) {
+	public function settlement_actions_box( $post_or_order_object ) {
+		$order = ( $post_or_order_object instanceof WP_Post ) ? wc_get_order( $post_or_order_object->ID ) : $post_or_order_object;
+		if ( empty( $order ) ) {
 			return;
 		}
-
-		$order_id = absint( $post->ID );
-		if ( ! is_object( $order ) ) {
-			$order = new WC_Order( $order_id );
-		}
+		$order_id = $order->get_id();
 		$payment_method = $order->get_payment_method();
-		$trans_code     = get_post_meta( $order_id, '_spfwc_trans_code', true );
+		$trans_code     = $order->get_meta( '_spfwc_trans_code', true );
 		if ( empty( $trans_code ) ) {
 			$trans_code = spfwc_init_transaction_code();
 		}
@@ -235,7 +234,8 @@ class SPFWC_Admin_Order {
 		}
 		$expired  = false;
 		$today    = date_i18n( 'YmdHi', current_time( 'timestamp' ) );
-		$paylimit = get_post_meta( $order_id, '_spfwc_cvs_paylimit', true );
+		$order    = wc_get_order( $order_id );
+		$paylimit = $order->get_meta( '_spfwc_cvs_paylimit', true );
 		if ( $today > $paylimit ) {
 			$expired = true;
 		}

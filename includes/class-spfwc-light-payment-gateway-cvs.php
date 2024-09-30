@@ -298,11 +298,11 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 			if ( $order->get_total() > 0 ) {
 				$billing_name = $order->get_billing_last_name() . $order->get_billing_first_name();
 				if ( get_option( 'wc4jp-yomigana' ) ) {
-					$last_name_kana  = get_post_meta( $order_id, '_billing_yomigana_last_name', true );
-					$first_name_kana = get_post_meta( $order_id, '_billing_yomigana_first_name', true );
+					$last_name_kana  = $order->get_meta( '_billing_yomigana_last_name', true );
+					$first_name_kana = $order->get_meta( '_billing_yomigana_first_name', true );
 				} else {
-					$last_name_kana  = get_post_meta( $order_id, '_billing_last_name_kana', true );
-					$first_name_kana = get_post_meta( $order_id, '_billing_first_name_kana', true );
+					$last_name_kana  = $order->get_meta( '_billing_last_name_kana', true );
+					$first_name_kana = $order->get_meta( '_billing_first_name_kana', true );
 				}
 				$billing_name_kana = mb_convert_kana( $last_name_kana, 'KVC' ) . mb_convert_kana( $first_name_kana, 'KVC' );
 				if ( empty( $billing_name_kana ) ) {
@@ -432,7 +432,8 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 		if ( 'OK' === $response_data['ResponseCd'] && ! empty( $response_data['MerchantFree1'] ) ) {
 			$order_id   = $order->get_id();
 			$trans_code = $response_data['MerchantFree1'];
-			update_post_meta( $order_id, '_spfwc_trans_code', $trans_code );
+			$order->update_meta_data( '_spfwc_trans_code', $trans_code );
+			$order->save();
 
 			$response_data['PayLimit'] = $params['param_list']['PayLimit'];
 			$response_data['Amount']   = $params['param_list']['Amount'];
@@ -443,8 +444,9 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				),
 				SPFWC_SLN_Connection::redirect_url_cvs()
 			);
-			update_post_meta( $order_id, '_spfwc_cvs_url', $url );
-			update_post_meta( $order_id, '_spfwc_cvs_paylimit', $params['param_list']['PayLimit'] );
+			$order->update_meta_data( '_spfwc_cvs_url', $url );
+			$order->update_meta_data( '_spfwc_cvs_paylimit', $params['param_list']['PayLimit'] );
+			$order->save();
 			SPFWC_Payment_Logger::add_log( $response_data, $order_id, $trans_code );
 
 			// $order->payment_complete( $trans_code );
@@ -480,8 +482,8 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 		}
 
 		$order_id           = $order->get_id();
-		$url                = get_post_meta( $order_id, '_spfwc_cvs_url', true );
-		$paylimit           = get_post_meta( $order_id, '_spfwc_cvs_paylimit', true );
+		$url                = $order->get_meta( '_spfwc_cvs_url', true );
+		$paylimit           = $order->get_meta( '_spfwc_cvs_paylimit', true );
 		$paylimit_formatted = ( $paylimit ) ? spfwc_get_formatted_date( $paylimit ) : $paylimit;
 
 		if ( $plain_text ) {

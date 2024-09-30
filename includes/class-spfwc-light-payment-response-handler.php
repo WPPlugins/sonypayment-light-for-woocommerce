@@ -22,6 +22,7 @@ class SPFWC_Payment_Response_Handler {
 	 */
 	public function __construct() {
 		add_action( 'woocommerce_api_wc_sonypayment', array( $this, 'response_handler' ) );
+		add_action( 'woocommerce_api_wc_sonypayment-light_transfer', array( $this, 'block_process_payment_transfer' ) );
 	}
 
 	/**
@@ -119,6 +120,23 @@ class SPFWC_Payment_Response_Handler {
 						$post3d = SPFWC_Payment_Logger::get_post_log( $response_data['MerchantFree1'] );
 						if ( $post3d ) :
 							SPFWC_Payment_Logger::clear_post_log( $response_data['MerchantFree1'] );
+							if ( isset( $post3d['is_block'] ) && $post3d['is_block'] ) {
+								$meta_value                                     = array();
+								$meta_value['woocommerce_checkout_place_order'] = $post3d['woocommerce_checkout_place_order'];
+								$meta_value['sonypayment_token_code']           = $post3d['sonypayment_token_code'];
+								$meta_value['sonypayment-light_card_paytype']   = $post3d['sonypayment-light_card_paytype'];
+								$meta_value                                     = array_merge( $meta_value, $response_data );
+								$key                                            = uniqid( mt_rand() );
+
+								$order = wc_get_order( $post3d['order_id'] );
+								$order->update_meta_data( 'wc_sonypayment-light_block_process_payment_retransfer_' . $key, $meta_value );
+								$order->save();
+								wp_safe_redirect( add_query_arg( array(
+									'order_id' => $post3d['order_id'],
+									'key'      => $key,
+								), wc_get_checkout_url() ) );
+								exit;
+							}
 							?>
 							<!DOCTYPE html>
 							<html lang="ja">
@@ -303,6 +321,36 @@ class SPFWC_Payment_Response_Handler {
 		}
 
 		return true;
+	}
+
+	/**
+	 * ブロックでの支払い処理.画面表示用.
+	 *
+	 * @return void
+	 */
+	public function block_process_payment_transfer() {
+
+		$key      = ( isset( $_GET['key'] ) ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : '';
+		$order_id = ( isset( $_GET['order_id'] ) ) ? (int) wc_clean( wp_unslash( $_GET['order_id'] ) ) : 0;
+		if ( empty( $key ) || empty( $order_id ) ) {
+			wc_add_notice( 'パラメータが不正です。', 'error' ); // todo not working
+			$checkout_page_id = get_option( 'woocommerce_checkout_page_id' );
+			wp_safe_redirect( get_page_link( $checkout_page_id ) );
+			die();
+		}
+
+		$order         = wc_get_order( $order_id );
+		$redirect_form = $order->get_meta( 'wc_sonypayment-light_block_process_payment_transfer_' . $key, true );
+		if ( empty( $redirect_form ) ) {
+			wc_add_notice( 'パラメータが不正です。', 'error' ); // todo not working
+			$checkout_page_id = get_option( 'woocommerce_checkout_page_id' );
+			wp_safe_redirect( get_page_link( $checkout_page_id ) );
+			die();
+		}
+		$order->delete_meta_data( 'wc_sonypayment-light_block_process_payment_transfer_' . $key );
+		$order->save();
+		echo $redirect_form;
+		exit;
 	}
 }
 

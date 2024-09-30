@@ -155,10 +155,14 @@ jQuery( function($) {
 
 	spfwc_payment.init();
 });
+let spfwc_light_payment_block_page = false;
 
 function setToken( token, card ) {
 	document.getElementById( "sonypayment-token-code" ).value = token;
 	document.getElementById( "sonypayment-billing-name" ).value = document.getElementById( "sonypayment-light-card-name" ).value;
+	if( spfwc_light_payment_block_page ) {
+		return;
+	}
 	var place_order = document.createElement( "input" );
 	place_order.value = "";
 	place_order.name = "woocommerce_checkout_place_order";

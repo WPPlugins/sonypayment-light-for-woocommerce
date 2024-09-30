@@ -643,7 +643,17 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 				// Redirect to 3D Secure Authentication page.
 				if ( $this->three_d_secure && $order->get_total() > 0 ) {
+					$is_block  = ( isset( $_POST['is_block'] ) && (boolean) $_POST['is_block'] );
 					$post_data = wp_unslash( $_POST );
+					if ( $is_block && ! isset( $post_data['woocommerce_checkout_place_order'] ) ) {// ブロックの決済処理.
+						$post_data['order_id']                         = $order_id;
+						$post_data['is_block']                         = true;
+						$post_data['woocommerce_checkout_place_order'] = '';
+						$post_data['sonypayment_token_code']           = $token;
+						$paytype                                       = ( isset( $_POST['sonypayment-light_card_paytype'] ) ) ? wp_unslash( $_POST['sonypayment-light_card_paytype'] ) : '01';
+						$post_data['sonypayment-light_card_paytype']   = $paytype;
+						$post_data['_wpnonce']                         = wp_create_nonce( 'woocommerce-process_checkout' );
+					}
 					// if ( ! WC()->session->has_session() ) {
 					// WC()->session->set_customer_session_cookie( true );
 					// }
@@ -696,6 +706,22 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					<?php
 					$redirect_form = ob_get_contents();
 					ob_end_clean();
+
+					if ( $is_block ) { // ブロックの決済処理.
+						$key = uniqid( mt_rand() );
+						$order->update_meta_data( 'wc_sonypayment-light_block_process_payment_transfer_' . $key, $redirect_form );
+						$order->save();
+
+						return array(
+							'result'   => 'success',
+							'redirect' => str_replace( 'http://', 'https://', add_query_arg( array(
+								'wc-api'   => 'wc_sonypayment-light_transfer',
+								'order_id' => $order_id,
+								'key'      => $key,
+							), home_url( '/' ) ) )
+						,
+						);
+					}
 					echo $redirect_form;
 					exit;
 				}
@@ -775,7 +801,6 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					}
 				}
 			}
-
 			if ( $order->get_total() > 0 ) {
 				$paytype    = ( isset( $_POST['sonypayment-light_card_paytype'] ) ) ? wp_unslash( $_POST['sonypayment-light_card_paytype'] ) : '01';
 				$operate_id = apply_filters( 'spfwc_card_operate_id', $this->operate_id, $order );
@@ -840,7 +865,8 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 		if ( 'OK' === $response_data['ResponseCd'] && ! empty( $response_data['MerchantFree1'] ) ) {
 			$order_id   = $order->get_id();
 			$trans_code = $response_data['MerchantFree1'];
-			update_post_meta( $order_id, '_spfwc_trans_code', $trans_code );
+			$order->update_meta_data( '_spfwc_trans_code', $trans_code );
+			$order->save();
 
 			SPFWC_Payment_Logger::add_log( $response_data, $order_id, $trans_code );
 
