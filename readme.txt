@@ -2,9 +2,9 @@
 Contributors: uscnanbu, sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
 Requires at least: 5.6
-Tested up to: 6.6
+Tested up to: 6.7
 Requires PHP: 7.0 - 8.1
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,7 +35,7 @@ In order to use this plugin you will need a merchant services account.
 Sony Payment Services offers merchant accounts. 
 Please go to the signup page by clicking the link below to create a new account.
 
-Signup page: https://form.sonypaymentservices.jp/input_woocommerce_light.html
+Signup page: https://registration.sonypaymentservices.jp/input_woocommerce_light.html
 
 = Credit Card Payment =
 
@@ -83,6 +83,9 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 2.0.1 - 2025-01-08 =
+* Update - Updated readme.
 
 = 2.0.0 - 2024-09-30 =
 * Added support for blocking certain payment methods.
