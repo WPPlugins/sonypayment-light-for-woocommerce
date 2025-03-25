@@ -3,8 +3,8 @@ Contributors: uscnanbu, sonypaymentservices
 Tags: credit card, payment, woocommerce, sonypayment
 Requires at least: 5.6
 Tested up to: 6.7
-Requires PHP: 7.0 - 8.1
-Stable tag: 2.0.1
+Requires PHP: 7.4
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,7 @@ https://www.collne.com/dl/woo/sony-payment-services-light-for-woocommerce.pdf
 = Minimum Requirements =
 
 * WooCommerce 3.0 or greater
-* PHP 7.0 or greater
+* PHP 7.4 or greater
 
 = Automatic installation =
 
@@ -83,6 +83,12 @@ Please apply for "Payment result notification URL" to Sony Payment Services.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 2.0.2 - 2025-03-25 =
+* Feedback - Fixed the bug where the form becomes unresponsive when a credit card payment fails.
+* Fix - Fixed PHP errors.
+* Update - WordPress tested up to 6.7
+* Update - WC tested up to 9.7
 
 = 2.0.1 - 2025-01-08 =
 * Update - Updated readme.

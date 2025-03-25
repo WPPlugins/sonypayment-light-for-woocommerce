@@ -6,8 +6,8 @@ jQuery( function($) {
 
 		init: function() {
 
-			if ( $( 'form.woocommerce-checkout' ).length ) {
-				this.form = $( 'form.woocommerce-checkout' );
+			if ( $( 'form.checkout' ).length ) {
+				this.form = $( 'form.checkout' );
 			}
 
 			$( document.body ).on( 'click', '#place_order', function() {
@@ -65,7 +65,9 @@ jQuery( function($) {
 
 		unblock: function() {
 			spfwc_payment.form.unblock();
-			$.unblockUI(); // If arriving via Payment Request Button.
+			$( 'form.checkout, #order_review, .processing' ).removeClass( 'processing' ).unblock();
+			$( '.blockUI, .blockOverlay, .blockMsg' ).remove();
+			$.unblockUI();
 		},
 
 		reset: function() {
@@ -126,9 +128,10 @@ jQuery( function($) {
 			$( '.woocommerce-NoticeGroup-checkout, .woocommerce-error, .woocommerce-message' ).remove();
 			spfwc_payment.form.prepend( '<div class="woocommerce-NoticeGroup woocommerce-NoticeGroup-checkout">' + error_message + '</div>' );
 			spfwc_payment.form.removeClass( 'processing' ).unblock();
-			spfwc_payment.form.find( '.input-text, select, input:checkbox' ).trigger( 'validate' ).blur();
+			spfwc_payment.form.find( '.input-text, select, input:checkbox' ).trigger( 'validate' ).trigger( 'blur' );
 			spfwc_payment.scroll_to_notices();
 			$( document.body ).trigger( 'checkout_error' );
+			spfwc_payment.unblock();
 		},
 
 		scroll_to_notices: function() {
@@ -154,13 +157,21 @@ jQuery( function($) {
 	};
 
 	spfwc_payment.init();
-});
-let spfwc_light_payment_block_page = false;
 
+	$( document ).ajaxComplete( function( event, xhr, settings ) {
+		if ( settings.url.indexOf( 'wc-ajax' ) > -1 ) {
+			setTimeout( function() {
+				spfwc_payment.unblock();
+			}, 100 );
+		}
+	});
+});
+
+let spfwc_light_payment_block_page = false;
 function setToken( token, card ) {
 	document.getElementById( "sonypayment-token-code" ).value = token;
 	document.getElementById( "sonypayment-billing-name" ).value = document.getElementById( "sonypayment-light-card-name" ).value;
-	if( spfwc_light_payment_block_page ) {
+	if ( spfwc_light_payment_block_page ) {
 		return;
 	}
 	var place_order = document.createElement( "input" );

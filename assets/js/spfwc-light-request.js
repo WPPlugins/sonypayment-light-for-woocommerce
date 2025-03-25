@@ -35,7 +35,9 @@ jQuery( document ).ready( function($) {
 					spfwc_request.changePayType( retVal.cardfirst4 );
 				}
 			}).fail( function( retVal ) {
-				window.console.log( retVal );
+				$( 'form.checkout, #order_review, .processing' ).removeClass( 'processing' ).unblock();
+				$( '.blockUI, .blockOverlay, .blockMsg' ).remove();
+				$.unblockUI();
 			});
 			return false;
 		},

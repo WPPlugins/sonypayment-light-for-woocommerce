@@ -324,7 +324,7 @@ class SPFWC_Payment_Response_Handler {
 	}
 
 	/**
-	 * ブロックでの支払い処理.画面表示用.
+	 * Payment processing in blocks.
 	 *
 	 * @return void
 	 */
@@ -333,7 +333,7 @@ class SPFWC_Payment_Response_Handler {
 		$key      = ( isset( $_GET['key'] ) ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : '';
 		$order_id = ( isset( $_GET['order_id'] ) ) ? (int) wc_clean( wp_unslash( $_GET['order_id'] ) ) : 0;
 		if ( empty( $key ) || empty( $order_id ) ) {
-			wc_add_notice( 'パラメータが不正です。', 'error' ); // todo not working
+			wc_add_notice( __( 'Invalid parameter.', 'sonypayment-light-for-woocommerce' ), 'error' ); // todo not working.
 			$checkout_page_id = get_option( 'woocommerce_checkout_page_id' );
 			wp_safe_redirect( get_page_link( $checkout_page_id ) );
 			die();
@@ -342,7 +342,7 @@ class SPFWC_Payment_Response_Handler {
 		$order         = wc_get_order( $order_id );
 		$redirect_form = $order->get_meta( 'wc_sonypayment-light_block_process_payment_transfer_' . $key, true );
 		if ( empty( $redirect_form ) ) {
-			wc_add_notice( 'パラメータが不正です。', 'error' ); // todo not working
+			wc_add_notice( __( 'Invalid parameter.', 'sonypayment-light-for-woocommerce' ), 'error' ); // todo not working.
 			$checkout_page_id = get_option( 'woocommerce_checkout_page_id' );
 			wp_safe_redirect( get_page_link( $checkout_page_id ) );
 			die();

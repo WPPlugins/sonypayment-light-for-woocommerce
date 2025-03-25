@@ -19,6 +19,55 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 
 	/**
+	 * Enable Test mode.
+	 *
+	 * @var bool
+	 */
+	public $testmode;
+
+	/**
+	 * Merchant ID.
+	 *
+	 * @var string
+	 */
+	public $merchant_id;
+
+	/**
+	 * Merchant Password.
+	 *
+	 * @var string
+	 */
+	public $merchant_pass;
+
+	/**
+	 * Due date for payment.
+	 *
+	 * @var string
+	 */
+	public $paylimit;
+
+	/**
+	 * Set the settlement fee.
+	 *
+	 * @var string
+	 */
+	public $settlement_fee;
+
+	/**
+	 * Order Status.
+	 *
+	 * @var string
+	 */
+	public $order_status;
+
+	/**
+	 * Save the log.
+	 *
+	 * @var bool
+	 */
+	public $logging;
+
+	/**
 	 * Constructor for the gateway.
 	 */
 	public function __construct() {

@@ -19,6 +19,97 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 	/**
+	 * Enable Test mode.
+	 *
+	 * @var bool
+	 */
+	public $testmode;
+
+	/**
+	 * Merchant ID.
+	 *
+	 * @var string
+	 */
+	public $merchant_id;
+
+	/**
+	 * Merchant Password.
+	 *
+	 * @var string
+	 */
+	public $merchant_pass;
+
+	/**
+	 * Tenant ID.
+	 *
+	 * @var string
+	 */
+	public $tenant_id;
+
+	/**
+	 * Token settlement auth code.
+	 *
+	 * @var string
+	 */
+	public $token_code;
+
+	/**
+	 * Use 3D Secure authentication.
+	 *
+	 * @var bool
+	 */
+	public $three_d_secure;
+
+	/**
+	 * Security code.
+	 *
+	 * @var bool
+	 */
+	public $seccd;
+
+	/**
+	 * Card Members.
+	 *
+	 * @var bool
+	 */
+	public $cardmember;
+
+	/**
+	 * Always registering as a card member.
+	 *
+	 * @var bool
+	 */
+	public $always_save;
+
+	/**
+	 * Operation mode.
+	 *
+	 * @var string
+	 */
+	public $operate_id;
+
+	/**
+	 * The number of installments.
+	 *
+	 * @var string
+	 */
+	public $howtopay;
+
+	/**
+	 * Order Status.
+	 *
+	 * @var string
+	 */
+	public $order_status;
+
+	/**
+	 * Save the log.
+	 *
+	 * @var bool
+	 */
+	public $logging;
+
+	/**
 	 * Constructor for the gateway.
 	 */
 	public function __construct() {

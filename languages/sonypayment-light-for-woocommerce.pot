@@ -1608,3 +1608,6 @@ msgstr "入金後「完了」にする"
 
 msgid "If a non-virtual item is purchased, it will be 'Processing' even if 'Completed' is selected."
 msgstr "「完了」を選択しても、バーチャル商品以外を購入した場合は「処理中」となります。"
+
+msgid "Invalid parameter."
+msgstr "パラメータが不正です。"
