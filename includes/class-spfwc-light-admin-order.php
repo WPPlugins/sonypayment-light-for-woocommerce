@@ -2,7 +2,7 @@
 /**
  * SPFWC_Admin_Order class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 
@@ -115,7 +115,7 @@ class SPFWC_Admin_Order {
 				? wc_get_page_screen_id( 'shop-order' )
 				: 'shop_order';
 
-			add_meta_box( 'spfwc-settlement-actions', __( 'SonyPayment', 'sonypayment-light-for-woocommerce' ), array( $this, 'settlement_actions_box' ), $screen, 'side' );
+			add_meta_box( 'spfwc-settlement-actions', __( 'e-SCOTT Credit Card Payment', 'sonypayment-light-for-woocommerce' ), array( $this, 'settlement_actions_box' ), $screen, 'side' );
 		}
 	}
 

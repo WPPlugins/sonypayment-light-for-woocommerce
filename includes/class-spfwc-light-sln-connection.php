@@ -2,7 +2,7 @@
 /**
  * SPFWC_SLN_Connection class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 
@@ -259,7 +259,7 @@ class SPFWC_SLN_Connection {
 			// Socket connection.
 			$fp = @stream_socket_client( 'tlsv1.2://' . $url['host'] . ':443', $errno, $errstr, $this->connection_timeout, STREAM_CLIENT_CONNECT, $context );
 			if ( false === $fp ) {
-				SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: ' . __( 'TLS 1.2 connection failed.', 'sonypayment-light-for-woocommerce' ) );
+				SPFWC_Logger::add_log( 'e-SCOTT SLN Connection error: ' . __( 'TLS 1.2 connection failed.', 'sonypayment-light-for-woocommerce' ) );
 				return $return_value;
 			}
 
@@ -288,17 +288,17 @@ class SPFWC_SLN_Connection {
 							// Get response data.
 							$return_value = $response_data;
 						} else {
-							SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: ' . __( 'Timeout occurred during communication.', 'sonypayment-light-for-woocommerce' ) );
+							SPFWC_Logger::add_log( 'e-SCOTT SLN Connection error: ' . __( 'Timeout occurred during communication.', 'sonypayment-light-for-woocommerce' ) );
 						}
 					} else {
-						SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: ' . __( 'Failed to disconnect from SLN.', 'sonypayment-light-for-woocommerce' ) );
+						SPFWC_Logger::add_log( 'e-SCOTT SLN Connection error: ' . __( 'Failed to disconnect from SLN.', 'sonypayment-light-for-woocommerce' ) );
 					}
 				} else {
-					SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: ' . __( 'Timeout setting failed.', 'sonypayment-light-for-woocommerce' ) );
+					SPFWC_Logger::add_log( 'e-SCOTT SLN Connection error: ' . __( 'Timeout setting failed.', 'sonypayment-light-for-woocommerce' ) );
 				}
 			}
 		} else {
-			SPFWC_Logger::add_log( 'SonyPayment SLN Connection error: ' . __( 'Invalid request parameter specification.', 'sonypayment-light-for-woocommerce' ) );
+			SPFWC_Logger::add_log( 'e-SCOTT SLN Connection error: ' . __( 'Invalid request parameter specification.', 'sonypayment-light-for-woocommerce' ) );
 		}
 
 		return $return_value;

@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Sony Payment Services light for WooCommerce\n"
+"Project-Id-Version: e-SCOTT Smart Services light for WooCommerce\n"
 "POT-Creation-Date: 2020-04-13 10:00:00+00:00\n"
-"PO-Revision-Date: 2025-03-24 18:11+0900\n"
+"PO-Revision-Date: 2025-10-01 16:48+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -10,21 +10,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.7\n"
 
 #: woo-sonypayment-light.php
-msgid "When using Sony Payment Services, the payment of credit card, convenience store, bank ATM, online banking will be available."
-msgstr "ソニーペイメントサービスを利用すると、クレジットカード、コンビニエンスストア、銀行ATM、オンラインバンキングでのお支払いが可能となります。"
+msgid "When using e-SCOTT, the payment of credit card, convenience store, bank ATM, online banking will be available."
+msgstr "e-SCOTT を利用すると、クレジットカード、コンビニエンスストア、銀行ATM、オンラインバンキングでのお支払いが可能となります。"
 
 #: includes/class-spfwc-light.php
 msgid "Settings"
 msgstr "設定"
 
-msgid "SonyPayment"
-msgstr "ソニーペイメント"
+msgid "e-SCOTT Credit Card Payment"
+msgstr "e-SCOTT クレジットカード決済"
 
-msgid "SonyPayment Online Payment Collection Agency Service"
-msgstr "ソニーペイメント オンライン収納代行サービス"
+msgid "e-SCOTT Online Payment Collection Agency Service"
+msgstr "e-SCOTT オンライン収納代行サービス"
 
 msgid "The %1$s version could not be activated because the %2$s version has been activated. The light version and the pro version cannot be activated at the same time."
 msgstr "%2$s版が有効化されているため、%1$s版を有効化できませんでした。light版とpro版は同時に有効化することができません。"
@@ -203,8 +203,8 @@ msgid "Are you sure you want to delete card member?"
 msgstr "カード会員情報を削除してもよろしいですか？"
 
 #: includes/class-spfwc-light-payment-gateway.php
-msgid "Contract with Sony Payment Services, credit card payment will be available."
-msgstr "ソニーペイメントサービスとのご契約で、クレジットカードでのお支払いが可能となります。"
+msgid "Contract with SP.LINKS, credit card payment will be available."
+msgstr "SP.LINKS とのご契約で、クレジットカードでのお支払いが可能となります。"
 
 msgid "Continue to payment"
 msgstr "支払いを続ける"
@@ -212,14 +212,14 @@ msgstr "支払いを続ける"
 msgid "Gateway disabled"
 msgstr "ゲートウェイが無効"
 
-msgid "SonyPayment does not support your store currency."
-msgstr "ソニーペイメントでは、あなたのショップの通貨をサポートしていません。"
+msgid "e-SCOTT does not support your store currency."
+msgstr "e-SCOTT では、あなたのショップの通貨をサポートしていません。"
 
 msgid "Enable/Disable"
 msgstr "有効化/無効化"
 
-msgid "Enable SonyPayment"
-msgstr "ソニーペイメントを有効化"
+msgid "Enable e-SCOTT Credit Card Payment"
+msgstr "e-SCOTT クレジットカード決済を有効化"
 
 msgid "Title"
 msgstr "タイトル"
@@ -251,41 +251,35 @@ msgstr "テスト環境に接続し、テストモードで稼働します。"
 msgid "Connect type"
 msgstr "接続方式"
 
-msgid "Connect with External link type"
-msgstr "外部リンク型で接続する"
-
-msgid "In case of external link type, a processing of payment runs after transitioning to the payment screen of SonyPayment. In case of usual, it completes in store's site only."
-msgstr "外部リンク型では、ソニーペイメントの決済画面に遷移して支払いを行います。通常はショップのサイト内で支払いが完結します。"
-
 msgid "Merchant ID"
 msgstr "マーチャントID"
 
-msgid "Enter 'Merchant ID' (single-byte numbers only) issued from Sony Payment Services."
-msgstr "契約時にソニーペイメントサービスから発行されるマーチャントID（半角数字）を入力してください。"
+msgid "Enter 'Merchant ID' (single-byte numbers only) issued from SP.LINKS."
+msgstr "契約時に SP.LINKS から発行されるマーチャントID（半角数字）を入力してください。"
 
 msgid "Merchant Password"
 msgstr "マーチャントパスワード"
 
-msgid "Enter 'Merchant Password' (single-byte alphanumeric characters only) issued from Sony Payment Services."
-msgstr "契約時にソニーペイメントサービスから発行されるマーチャントパスワード（半角英数字）を入力してください。"
+msgid "Enter 'Merchant Password' (single-byte alphanumeric characters only) issued from SP.LINKS."
+msgstr "契約時に SP.LINKS から発行されるマーチャントパスワード（半角英数字）を入力してください。"
 
 msgid "Tenant ID"
 msgstr "店舗コード"
 
-msgid "Enter 'Tenant ID' issued from Sony Payment Services. If the number of contracting shop is only one, enter '0001'."
-msgstr "契約時にソニーペイメントサービスから発行される店舗コードを入力してください。契約するショップがひとつだけの場合は、0001 と入力してください。"
+msgid "Enter 'Tenant ID' issued from SP.LINKS. If the number of contracting shop is only one, enter '0001'."
+msgstr "契約時に SP.LINKS から発行される店舗コードを入力してください。契約するショップがひとつだけの場合は、0001 と入力してください。"
 
 msgid "Settlement auth key"
 msgstr "決済認証キー"
 
-msgid "Enter 'Settlement auth key' (single-byte numbers only) issued from Sony Payment Services."
-msgstr "契約時にソニーペイメントサービスから発行される決済認証キー（半角数字）を入力してください。"
+msgid "Enter 'Settlement auth key' (single-byte numbers only) issued from SP.LINKS."
+msgstr "契約時に SP.LINKS から発行される決済認証キー（半角数字）を入力してください。"
 
 msgid "Token settlement auth code"
 msgstr "トークン決済認証コード"
 
-msgid "Enter 'Token settlement auth code' (single-byte alphanumeric characters only) issued from Sony Payment Services."
-msgstr "契約時にソニーペイメントサービスから発行されるトークン決済認証コード（半角英数字）を入力してください。"
+msgid "Enter 'Token settlement auth code' (single-byte alphanumeric characters only) issued from SP.LINKS."
+msgstr "契約時に SP.LINKS から発行されるトークン決済認証コード（半角英数字）を入力してください。"
 
 msgid "3D Secure"
 msgstr "3Dセキュア"
@@ -293,23 +287,23 @@ msgstr "3Dセキュア"
 msgid "Use 3D Secure authentication"
 msgstr "3Dセキュア認証を利用する"
 
-msgid "3D Secure Authentication for Settlement. To use it, you need to apply to Sony Payment Services."
-msgstr "決済時の3Dセキュア認証。利用する場合はソニーペイメントサービスに申請する必要があります。"
+msgid "3D Secure Authentication for Settlement. To use it, you need to apply to SP.LINKS."
+msgstr "決済時の3Dセキュア認証。利用する場合は SP.LINKS に申請する必要があります。"
 
 msgid "Encryption Key"
 msgstr "暗号化キー"
 
-msgid "Enter 'Encryption Key' (single-byte alphanumeric characters only) issued from Sony Payment Services."
-msgstr "契約時にソニーペイメントサービスから発行される暗号化キー（半角英数字）を入力してください。"
+msgid "Enter 'Encryption Key' (single-byte alphanumeric characters only) issued from SP.LINKS."
+msgstr "契約時に SP.LINKS から発行される暗号化キー（半角英数字）を入力してください。"
 
 msgid "Initialization Vector"
 msgstr "初期化ベクトル"
 
-msgid "Enter 'Initialization Vector' (single-byte alphanumeric characters only) issued from Sony Payment Services."
-msgstr "契約時にソニーペイメントサービスから発行される初期化ベクトル（半角英数字）を入力してください。"
+msgid "Enter 'Initialization Vector' (single-byte alphanumeric characters only) issued from SP.LINKS."
+msgstr "契約時に SP.LINKS から発行される初期化ベクトル（半角英数字）を入力してください。"
 
-msgid "If you want to use 3D Secure Authentication, please apply to Sony Payment Services."
-msgstr "3Dセキュア認証を利用したい場合は、ソニーペイメントサービスにお申し込みください。"
+msgid "If you want to use 3D Secure Authentication, please apply to SP.LINKS."
+msgstr "3Dセキュア認証を利用したい場合は、SP.LINKS にお申し込みください。"
 
 msgid "Security code (authentication assist)"
 msgstr "セキュリティコード（認証アシスト）"
@@ -326,8 +320,8 @@ msgstr "カード会員"
 msgid "Enable payment via saved card"
 msgstr "登録済みカードでの支払いを有効化"
 
-msgid "When this is enabled, members can pay with saved card. Card number will be registered in SonyPayment, not in your store."
-msgstr "有効にすると、ユーザーは購入の際に登録済みのカードで支払うことができます。カード情報はあなたのショップではなく、ソニーペイメントに登録されます。"
+msgid "When this is enabled, members can pay with saved card. Card number will be registered in e-SCOTT, not in your store."
+msgstr "有効にすると、ユーザーは購入の際に登録済みのカードで支払うことができます。カード情報はあなたのショップではなく、e-SCOTT に登録されます。"
 
 msgid "Always registering as a card member"
 msgstr "常にカード会員に登録"
@@ -353,8 +347,8 @@ msgstr "分割払いを有効にする"
 msgid "Enable installment payments and bonus payments"
 msgstr "分割払いとボーナス払いを有効にする"
 
-msgid "Allow customer to choose the number of installment payments. In case of External link type,lump-sum payment only available."
-msgstr "購入時にユーザーが支払回数を選択できるようにします。外部リンク型で利用する場合は、一括払いのみとなります。"
+msgid "Allow customer to choose the number of installment payments."
+msgstr "購入時にユーザーが支払回数を選択できるようにします。"
 
 msgid "Save the log"
 msgstr "ログを保存"
@@ -438,11 +432,11 @@ msgid "Failed to return from 3D Secure authentication."
 msgstr "3Dセキュア認証からの復帰に失敗しました。"
 
 #: includes/class-spfwc-light-payment-gateway-cvs.php
-msgid "When you contract with Sony Payment Services, the payment of convenience store, bank ATM, online banking will be available. Note that sole proprietorship can not be accepted."
-msgstr "ソニーペイメントサービスとのご契約で、コンビニエンスストア、銀行ATM、オンラインバンキングでのお支払いが可能となります。ただし、個人事業主様のお申込みはお受けできません。"
+msgid "When you contract with SP.LINKS, the payment of convenience store, bank ATM, online banking will be available. Note that sole proprietorship can not be accepted."
+msgstr "SP.LINKS とのご契約で、コンビニエンスストア、銀行ATM、オンラインバンキングでのお支払いが可能となります。ただし、個人事業主様のお申込みはお受けできません。"
 
-msgid "Enable SonyPayment Online Payment Collection Agency Service"
-msgstr "ソニーペイメント オンライン収納代行サービスを有効化"
+msgid "Enable e-SCOTT Online Payment Collection Agency Service"
+msgstr "e-SCOTT オンライン収納代行サービスを有効化"
 
 msgid "Convenience store / Electronic money / Pay-easy"
 msgstr "コンビニ・電子マネー・Pay-easy"
@@ -1306,14 +1300,14 @@ msgid "Payment completed in %s."
 msgstr "%sで入金がありました。"
 
 #: includes/class-spfwc-light-payment-support.php
-msgid "SonyPayment Card Member"
-msgstr "ソニーペイメントカード会員"
+msgid "e-SCOTT Card Member"
+msgstr "e-SCOTT カード会員"
 
 msgid "Last 4 digits of the saved card number"
 msgstr "登録済みカード番号下4桁"
 
-msgid "Delete a card member information registered in SonyPayment."
-msgstr "ソニーペイメントに登録したカード会員情報を削除します。"
+msgid "Delete a card member information registered in e-SCOTT."
+msgstr "e-SCOTT に登録したカード会員情報を削除します。"
 
 msgid "Don't delete in case of the sales isn't recorded or the subscription products is ongoing."
 msgstr "売上計上されていないときと、定期購入商品の継続中は、削除しないでください。"

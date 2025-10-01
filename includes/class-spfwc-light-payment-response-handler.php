@@ -2,7 +2,7 @@
 /**
  * SPFWC_Payment_Response_Handler class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 
@@ -35,6 +35,11 @@ class SPFWC_Payment_Response_Handler {
 		if ( ! isset( $_GET['wc-api'] ) || ( 'wc_sonypayment' !== wp_unslash( $_GET['wc-api'] ) ) ) {
 			return;
 		}
+		// ロガーのインスタンス取得
+		$logger = wc_get_logger();
+		// ログを書き込み
+		$logger->info( 'response_handler $_REQUEST' , array( 'source' => 'my-plugin' ) );
+		$logger->info( print_r($_REQUEST, true), array( 'source' => 'my-plugin' ) );
 
 		try {
 			// Payment response.
@@ -101,6 +106,9 @@ class SPFWC_Payment_Response_Handler {
 					if ( ! $this->is_valid_3dsecure_response( $response_data ) ) {
 						throw new SPFWC_Exception( 'EncryptValue is invalid.' );
 					}
+					// ログを書き込み
+					$logger->info( 'response_handler $response_data' , array( 'source' => 'my-plugin' ) );
+					$logger->info( print_r($response_data, true), array( 'source' => 'my-plugin' ) );
 
 					// From checkout page.
 					if ( '3Secure' === $response_data['OperateId'] ) {
@@ -118,6 +126,8 @@ class SPFWC_Payment_Response_Handler {
 						}
 
 						$post3d = SPFWC_Payment_Logger::get_post_log( $response_data['MerchantFree1'] );
+						$logger->info( 'response_handler SPFWC_Payment_Logger::get_post_log' , array( 'source' => 'my-plugin' ) );
+						$logger->info( print_r($post3d, true), array( 'source' => 'my-plugin' ) );
 						if ( $post3d ) :
 							SPFWC_Payment_Logger::clear_post_log( $response_data['MerchantFree1'] );
 							if ( isset( $post3d['is_block'] ) && $post3d['is_block'] ) {

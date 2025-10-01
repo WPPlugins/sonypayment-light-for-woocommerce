@@ -2,7 +2,7 @@
 /**
  * WC_Gateway_SonyPayment class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 
@@ -116,8 +116,8 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 		$this->id                 = 'sonypayment-light';
 		$this->has_fields         = true;
-		$this->method_title       = __( 'SonyPayment', 'sonypayment-light-for-woocommerce' );
-		$this->method_description = __( 'Contract with Sony Payment Services, credit card payment will be available.', 'sonypayment-light-for-woocommerce' );
+		$this->method_title       = __( 'e-SCOTT Credit Card Payment', 'sonypayment-light-for-woocommerce' );
+		$this->method_description = __( 'Contract with SP.LINKS, credit card payment will be available.', 'sonypayment-light-for-woocommerce' );
 		$this->supports           = array(
 			'products',
 		);
@@ -171,7 +171,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			parent::admin_options();
 		} else {
 			?>
-			<div class="inline error"><p><strong><?php esc_html_e( 'Gateway disabled', 'sonypayment-light-for-woocommerce' ); ?></strong>: <?php esc_html_e( 'SonyPayment does not support your store currency.', 'sonypayment-light-for-woocommerce' ); ?></p></div>
+			<div class="inline error"><p><strong><?php esc_html_e( 'Gateway disabled', 'sonypayment-light-for-woocommerce' ); ?></strong>: <?php esc_html_e( 'e-SCOTT does not support your store currency.', 'sonypayment-light-for-woocommerce' ); ?></p></div>
 			<?php
 		}
 	}
@@ -216,7 +216,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				'enabled'        => array(
 					'title'   => __( 'Enable/Disable', 'sonypayment-light-for-woocommerce' ),
 					'type'    => 'checkbox',
-					'label'   => __( 'Enable SonyPayment', 'sonypayment-light-for-woocommerce' ),
+					'label'   => __( 'Enable e-SCOTT Credit Card Payment', 'sonypayment-light-for-woocommerce' ),
 					'default' => 'no',
 				),
 				'title'          => array(
@@ -243,7 +243,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				'merchant_id'    => array(
 					'title'       => __( 'Merchant ID', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Merchant ID\' (single-byte numbers only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Enter \'Merchant ID\' (single-byte numbers only) issued from SP.LINKS.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
 					'desc_tip'    => true,
 					'placeholder' => '',
@@ -251,7 +251,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				'merchant_pass'  => array(
 					'title'       => __( 'Merchant Password', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Merchant Password\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Enter \'Merchant Password\' (single-byte alphanumeric characters only) issued from SP.LINKS.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
 					'desc_tip'    => true,
 					'placeholder' => '',
@@ -259,7 +259,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				'tenant_id'      => array(
 					'title'       => __( 'Tenant ID', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Tenant ID\' issued from Sony Payment Services. If the number of contracting shop is only one, enter \'0001\'.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Enter \'Tenant ID\' issued from SP.LINKS. If the number of contracting shop is only one, enter \'0001\'.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '0001',
 					'desc_tip'    => true,
 					'placeholder' => '0001',
@@ -269,7 +269,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					'type'        => 'checkbox',
 					'label'       => __( 'Use 3D Secure authentication', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
-					'description' => __( '3D Secure Authentication for Settlement. To use it, you need to apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ) . '<br /><br />' .
+					'description' => __( '3D Secure Authentication for Settlement. To use it, you need to apply to SP.LINKS.', 'sonypayment-light-for-woocommerce' ) . '<br /><br />' .
 						'<strong>' . __( '[About 3D Secure]', 'sonypayment-light-for-woocommerce' ) . '</strong><br />' .
 						__( 'If you do not use 3D Secure (do not check the "Use" box), the merchant is responsible for payment due to fraudulent use of the credit card.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
 						__( 'Even if we have already paid the merchant an amount equivalent to the sales proceeds, the merchant must return the amount to us upon request for a chargeback (return of sales proceeds) from the credit card company.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
@@ -280,12 +280,12 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 						__( '* If chargebacks occur, there is no compensation or reimbursement by us or the credit card companies. The merchant is responsible for all charges.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
 						__( "* Chargebacks will be incurred regardless of whether the merchant's intentional or negligent conduct is involved.", 'sonypayment-light-for-woocommerce' ) . '<br />' .
 						__( 'Please be sure to confirm the following before starting to use the service.', 'sonypayment-light-for-woocommerce' ) . '<br />' .
-						'<a href="https://www.sonypaymentservices.jp/consider/creditcard/chargeback.html" target="_blank">' . __( 'About chargebacks', 'sonypayment-light-for-woocommerce' ) . '</a>',
+						'<a href="https://www.splinks.co.jp/yougo/chargeback.html" target="_blank">' . __( 'About chargebacks', 'sonypayment-light-for-woocommerce' ) . '</a>',
 				),
 				'key_aes'        => array(
 					'title'       => __( 'Encryption Key', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Encryption Key\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ) . __( 'If you want to use 3D Secure Authentication, please apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Enter \'Encryption Key\' (single-byte alphanumeric characters only) issued from SP.LINKS.', 'sonypayment-light-for-woocommerce' ) . __( 'If you want to use 3D Secure Authentication, please apply to SP.LINKS.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
 					'desc_tip'    => true,
 					'placeholder' => '',
@@ -293,7 +293,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				'key_iv'         => array(
 					'title'       => __( 'Initialization Vector', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Initialization Vector\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ) . __( 'If you want to use 3D Secure Authentication, please apply to Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Enter \'Initialization Vector\' (single-byte alphanumeric characters only) issued from SP.LINKS.', 'sonypayment-light-for-woocommerce' ) . __( 'If you want to use 3D Secure Authentication, please apply to SP.LINKS.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
 					'desc_tip'    => true,
 					'placeholder' => '',
@@ -301,7 +301,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				'token_code'     => array(
 					'title'       => __( 'Token settlement auth code', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Token settlement auth code\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Enter \'Token settlement auth code\' (single-byte alphanumeric characters only) issued from SP.LINKS.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
 					'desc_tip'    => true,
 					'placeholder' => '',
@@ -318,7 +318,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					'type'        => 'checkbox',
 					'label'       => __( 'Enable payment via saved card', 'sonypayment-light-for-woocommerce' ),
 					'default'     => 'yes',
-					'description' => __( 'When this is enabled, members can pay with saved card. Card number will be registered in SonyPayment, not in your store.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'When this is enabled, members can pay with saved card. Card number will be registered in e-SCOTT, not in your store.', 'sonypayment-light-for-woocommerce' ),
 				),
 				'always_save'    => array(
 					'title'       => '',
@@ -346,7 +346,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 						'3' => __( 'Enable installment payments and bonus payments', 'sonypayment-light-for-woocommerce' ),
 					),
 					'default'     => '1',
-					'description' => __( 'Allow customer to choose the number of installment payments. In case of External link type,lump-sum payment only available.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Allow customer to choose the number of installment payments.', 'sonypayment-light-for-woocommerce' ),
 				),
 				'order_status'   => array(
 					'title'       => __( 'Order Status', 'sonypayment-light-for-woocommerce' ),
@@ -745,6 +745,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 						$post_data['sonypayment-light_card_paytype']   = $paytype;
 						$post_data['_wpnonce']                         = wp_create_nonce( 'woocommerce-process_checkout' );
 					}
+//					$post_data['id']                         = $order_id;
 					// if ( ! WC()->session->has_session() ) {
 					// WC()->session->set_customer_session_cookie( true );
 					// }

@@ -2,7 +2,7 @@
 /**
  * SPFWC_Logger class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 

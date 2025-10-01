@@ -1,26 +1,26 @@
 <?php
 /**
- * Plugin Name: Sony Payment Services light for WooCommerce
+ * Plugin Name: e-SCOTT Smart light for WooCommerce
  * Plugin URI: https://ja.wordpress.org/plugins/sonypayment-light-for-woocommerce/
- * Description: When using Sony Payment Services, the payment of credit card, convenience store, bank ATM, online banking will be available.
+ * Description: When using e-SCOTT Smart, the payment of credit card, convenience store, bank ATM, online banking will be available.
  * Author: Welcart Inc.
  * Author URI: https://www.welcart.com/
- * Version: 2.0.2
+ * Version: 2.0.3
  * WC requires at least: 3.0
- * WC tested up to: 9.7
+ * WC tested up to: 10.2
  * License: GNU General Public License v2.0
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: sonypayment-light-for-woocommerce
  * Domain Path: /languages
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SPFWC_LIGHT_VERSION', '2.0.2.2503251' );
+define( 'SPFWC_LIGHT_VERSION', '2.0.3.2510011' );
 define( 'SPFWC_LIGHT_PLUGIN_FILE', __FILE__ );
 define( 'SPFWC_LIGHT_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
 define( 'SPFWC_LIGHT_PLUGIN_URL', untrailingslashit( plugin_dir_url( __FILE__ ) ) );

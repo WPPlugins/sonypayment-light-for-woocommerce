@@ -2,7 +2,7 @@
 /**
  * WC_Gateway_SonyPayment_light_CVS class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 
@@ -73,8 +73,8 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 	public function __construct() {
 		$this->id                 = 'sonypayment-light_cvs';
 		$this->has_fields         = true;
-		$this->method_title       = __( 'SonyPayment Online Payment Collection Agency Service', 'sonypayment-light-for-woocommerce' );
-		$this->method_description = __( 'When you contract with Sony Payment Services, the payment of convenience store, bank ATM, online banking will be available. Note that sole proprietorship can not be accepted.', 'sonypayment-light-for-woocommerce' );
+		$this->method_title       = __( 'e-SCOTT Online Payment Collection Agency Service', 'sonypayment-light-for-woocommerce' );
+		$this->method_description = __( 'When you contract with SP.LINKS, the payment of convenience store, bank ATM, online banking will be available. Note that sole proprietorship can not be accepted.', 'sonypayment-light-for-woocommerce' );
 		$this->supports           = array(
 			'products',
 			'refunds',
@@ -125,7 +125,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 			parent::admin_options();
 		} else {
 			?>
-			<div class="inline error"><p><strong><?php esc_html_e( 'Gateway disabled', 'sonypayment-light-for-woocommerce' ); ?></strong>: <?php esc_html_e( 'SonyPayment does not support your store currency.', 'sonypayment-light-for-woocommerce' ); ?></p></div>
+			<div class="inline error"><p><strong><?php esc_html_e( 'Gateway disabled', 'sonypayment-light-for-woocommerce' ); ?></strong>: <?php esc_html_e( 'e-SCOTT does not support your store currency.', 'sonypayment-light-for-woocommerce' ); ?></p></div>
 			<?php
 		}
 	}
@@ -197,7 +197,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				'enabled'              => array(
 					'title'   => __( 'Enable/Disable', 'sonypayment-light-for-woocommerce' ),
 					'type'    => 'checkbox',
-					'label'   => __( 'Enable SonyPayment Online Payment Collection Agency Service', 'sonypayment-light-for-woocommerce' ),
+					'label'   => __( 'Enable e-SCOTT Online Payment Collection Agency Service', 'sonypayment-light-for-woocommerce' ),
 					'default' => 'no',
 				),
 				'title'                => array(
@@ -224,7 +224,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				'merchant_id'          => array(
 					'title'       => __( 'Merchant ID', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Merchant ID\' (single-byte numbers only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Enter \'Merchant ID\' (single-byte numbers only) issued from SP.LINKS.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
 					'desc_tip'    => true,
 					'placeholder' => '',
@@ -232,7 +232,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				'merchant_pass'        => array(
 					'title'       => __( 'Merchant Password', 'sonypayment-light-for-woocommerce' ),
 					'type'        => 'text',
-					'description' => __( 'Enter \'Merchant Password\' (single-byte alphanumeric characters only) issued from Sony Payment Services.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Enter \'Merchant Password\' (single-byte alphanumeric characters only) issued from SP.LINKS.', 'sonypayment-light-for-woocommerce' ),
 					'default'     => '',
 					'desc_tip'    => true,
 					'placeholder' => '',

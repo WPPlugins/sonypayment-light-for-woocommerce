@@ -2,7 +2,7 @@
 /**
  * Woo_SonyPayment_light class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 
@@ -211,8 +211,8 @@ class Woo_SonyPayment_light {
 	public function get_sections_checkout( $sections ) {
 		unset( $sections['sonypayment-light'] );
 		unset( $sections['sonypayment-light_cvs'] );
-		$sections['sonypayment-light']     = __( 'SonyPayment', 'sonypayment-light-for-woocommerce' );
-		$sections['sonypayment-light_cvs'] = __( 'SonyPayment Online Payment Collection Agency Service', 'sonypayment-light-for-woocommerce' );
+		$sections['sonypayment-light']     = __( 'e-SCOTT Credit Card Payment', 'sonypayment-light-for-woocommerce' );
+		$sections['sonypayment-light_cvs'] = __( 'e-SCOTT Online Payment Collection Agency Service', 'sonypayment-light-for-woocommerce' );
 		return $sections;
 	}
 }

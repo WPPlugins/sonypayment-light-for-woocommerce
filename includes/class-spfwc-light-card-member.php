@@ -2,7 +2,7 @@
 /**
  * SPFWC_Card_Member class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 
@@ -18,14 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SPFWC_Card_Member {
 
 	/**
-	 * SonyPayment Member ID
+	 * e-SCOTT Member ID
 	 *
 	 * @var string
 	 */
 	private $member_id = '';
 
 	/**
-	 * SonyPayment Member password
+	 * e-SCOTT Member password
 	 *
 	 * @var string
 	 */
@@ -50,7 +50,7 @@ class SPFWC_Card_Member {
 	}
 
 	/**
-	 * Member ID in SonyPayment.
+	 * Member ID in e-SCOTT.
 	 *
 	 * @return string
 	 */
@@ -60,7 +60,7 @@ class SPFWC_Card_Member {
 	}
 
 	/**
-	 * Member password in SonyPayment.
+	 * Member password in e-SCOTT.
 	 *
 	 * @return string
 	 */
@@ -79,7 +79,7 @@ class SPFWC_Card_Member {
 	}
 
 	/**
-	 * Set Member ID used by SonyPayment.
+	 * Set Member ID used by e-SCOTT.
 	 *
 	 * @param string $member_id Member ID.
 	 */
@@ -89,7 +89,7 @@ class SPFWC_Card_Member {
 	}
 
 	/**
-	 * Set Member password used by SonyPayment.
+	 * Set Member password used by e-SCOTT.
 	 *
 	 * @param string $member_pass Member password.
 	 */
@@ -108,7 +108,7 @@ class SPFWC_Card_Member {
 	}
 
 	/**
-	 * Is member of SonyPayment?
+	 * Is member of e-SCOTT?
 	 *
 	 * @return bool
 	 */
@@ -136,7 +136,7 @@ class SPFWC_Card_Member {
 	}
 
 	/**
-	 * Search of members for SonyPayment.
+	 * Search of members for e-SCOTT.
 	 *
 	 * @param  array $param_list Parameters.
 	 * @return array
@@ -166,7 +166,7 @@ class SPFWC_Card_Member {
 	}
 
 	/**
-	 * Creation of members for SonyPayment.
+	 * Creation of members for e-SCOTT.
 	 *
 	 * @param  array $param_list Parameters.
 	 * @return array
@@ -201,7 +201,7 @@ class SPFWC_Card_Member {
 	}
 
 	/**
-	 * Update of members for SonyPayment.
+	 * Update of members for e-SCOTT.
 	 *
 	 * @param  array $param_list Parameters.
 	 * @return array
@@ -230,7 +230,7 @@ class SPFWC_Card_Member {
 	}
 
 	/**
-	 * Delete of members for SonyPayment.
+	 * Delete of members for e-SCOTT.
 	 *
 	 * @param  array $param_list Parameters.
 	 * @return array

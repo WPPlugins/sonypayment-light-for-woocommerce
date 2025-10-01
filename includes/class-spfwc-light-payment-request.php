@@ -2,7 +2,7 @@
 /**
  * SPFWC_Payment_Request class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 
@@ -44,7 +44,7 @@ class SPFWC_Payment_Request {
 	public function payment_scripts() {
 
 		if ( ! is_ssl() ) {
-			SPFWC_Logger::add_log( 'SonyPayment requires SSL.' );
+			SPFWC_Logger::add_log( 'e-SCOTT requires SSL.' );
 		}
 
 		if ( ! is_product() && ! is_cart() && ! is_checkout() && ! isset( $_GET['pay_for_order'] ) ) {

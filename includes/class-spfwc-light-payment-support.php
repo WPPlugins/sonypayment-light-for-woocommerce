@@ -2,7 +2,7 @@
 /**
  * WC_Payment_Support class.
  *
- * @package Sony Payment Services light for WooCommerce
+ * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
  */
 
@@ -101,7 +101,7 @@ class WC_Payment_Support {
 				$cardlast4 = substr( $response_member['CardNo'], -4 );
 			}
 			?>
-		<h2><?php esc_html_e( 'SonyPayment Card Member', 'sonypayment-light-for-woocommerce' ); ?></h2>
+		<h2><?php esc_html_e( 'e-SCOTT Card Member', 'sonypayment-light-for-woocommerce' ); ?></h2>
 		<table class="form-table" id="fieldset-sonypayment-card-member'">
 			<?php if ( ! empty( $cardlast4 ) ) : ?>
 			<tr>
@@ -112,7 +112,7 @@ class WC_Payment_Support {
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Delete the saved card member', 'sonypayment-light-for-woocommerce' ); ?></th>
 				<td>
-					<label for="sonypayment-card-member-delete"><input name="sonypayment_card_member_delete" type="checkbox" id="sonypayment-card-member-delete" value="false"><?php esc_html_e( 'Delete a card member information registered in SonyPayment.', 'sonypayment-light-for-woocommerce' ); ?></label>
+					<label for="sonypayment-card-member-delete"><input name="sonypayment_card_member_delete" type="checkbox" id="sonypayment-card-member-delete" value="false"><?php esc_html_e( 'Delete a card member information registered in e-SCOTT.', 'sonypayment-light-for-woocommerce' ); ?></label>
 					<br/>
 					<span class="description"><?php esc_html_e( 'Don\'t delete in case of the sales isn\'t recorded or the subscription products is ongoing.', 'sonypayment-light-for-woocommerce' ); ?></span>
 				</td>

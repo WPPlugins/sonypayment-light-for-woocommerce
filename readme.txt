@@ -1,41 +1,41 @@
-=== Sony Payment Services light for WooCommerce ===
+=== e-SCOTT Smart light for WooCommerce ===
 Contributors: uscnanbu, sonypaymentservices
-Tags: credit card, payment, woocommerce, sonypayment
+Tags: credit card, payment, woocommerce, e-scott
 Requires at least: 5.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
-Sony Payment Services light for WooCommerce plugin allows you to accept Credit Cards, Convenience Stores, Pay-easy, E-money Payments via e-SCOTT Smart system Powered by Sony Payment Services.
+e-SCOTT Smart light for WooCommerce plugin allows you to accept Credit Cards, Convenience Stores, Pay-easy, E-money Payments via e-SCOTT Smart system Powered by SP.LINKS.
 This plugin acts as an addon to add a payment method on WooCommerce checkout page.
 On the checkout page, our plugin connects to e-SCOTT Smart system.
 
-Sony Payment Services light for WooCommerce is currently only available for customers having their registered office in Japan.
+e-SCOTT Smart light for WooCommerce is currently only available for customers having their registered office in Japan.
 And available currency is only JPY.
 
-= The diffrence between "Sony Payment Services light for WooCommerce" and "Sony Payment Services Pro for WooCommerce" =
+= The diffrence between "e-SCOTT Smart light for WooCommerce" and "e-SCOTT Smart Pro for WooCommerce" =
 
-1. Sony Payment Services light doesn't support a recurring payment.
-2. In Sony Payment Services light, you can't update the status and the amounts in the WooCommerce admin page. You must update them in each system.
+1. e-SCOTT Smart light doesn't support a recurring payment.
+2. In e-SCOTT Smart light, you can't update the status and the amounts in the WooCommerce admin page. You must update them in each system.
 
 = About e-SCOTT Smart system =
 
-e-SCOTT Smart system is an online payment gateway Powered by Sony Payment Services that allows both individuals and businesses to accept payments over the Internet.
+e-SCOTT Smart system is an online payment gateway Powered by SP.LINKS that allows both individuals and businesses to accept payments over the Internet.
 The highest level of security of payments processed by e-SCOTT Smart system is verified by PCI DSS.
 System guarantees convenience and instant order execution. 
 
-Service: https://www.sonypaymentservices.jp/
-Privacy Policy: https://www.sonypaymentservices.jp/policy/
+Service: https://www.splinks.co.jp/
+Privacy Policy: https://www.splinks.co.jp/policy/
 
 In order to use this plugin you will need a merchant services account.
-Sony Payment Services offers merchant accounts. 
+SP.LINKS offers merchant accounts. 
 Please go to the signup page by clicking the link below to create a new account.
 
-Signup page: https://registration.sonypaymentservices.jp/input_woocommerce_light.html
+Signup page: https://registration.splinks.co.jp/input_woocommerce_light.html
 
 = Credit Card Payment =
 
@@ -44,7 +44,7 @@ Either token payment(non-passage) type or external link type can be chosen for c
 = Online Payment Collection Agency Service(Convenience Stores, Pay-easy, E-money Payments) =
 
 Online Payment Collection Agency Service is only available for legal entity.
-Your customers will choose the settlement type on the checkout page provided from Sony Payment Services.(Extrnal link type.) 
+Your customers will choose the settlement type on the checkout page provided from SP.LINKS.(Extrnal link type.) 
 Payment status automatically changed to "Paid" when the customers payments has been confirmed.
 
 = User Manual =
@@ -60,9 +60,9 @@ https://www.collne.com/dl/woo/sony-payment-services-light-for-woocommerce.pdf
 
 = Automatic installation =
 
-Automatic installation is the easiest option as WordPress handles the file transfers itself and you don't need to leave your web browser. To do an automatic install of Sony Payment Services light for WooCommerce, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
+Automatic installation is the easiest option as WordPress handles the file transfers itself and you don't need to leave your web browser. To do an automatic install of e-SCOTT Smart light for WooCommerce, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
 
-In the search field type Sony Payment Services light for WooCommerce and click Search Plugins. Once you've found our plugin you can view details about it such as the the rating and description. Most importantly, of course, you can install it by simply clicking Install Now.
+In the search field type e-SCOTT Smart light for WooCommerce and click Search Plugins. Once you've found our plugin you can view details about it such as the the rating and description. Most importantly, of course, you can install it by simply clicking Install Now.
 
 = Manual installation =
 
@@ -71,18 +71,22 @@ https://ja.wordpress.org/plugins/sonypayment-light-for-woocommerce/
 
 1.Go to WordPress Plugins > Add New
 2.Click Upload Plugin Zip File
-3.Upload the zipped Sony Payment Services light for WooCommerce file and click "Upload Now"
+3.Upload the zipped e-SCOTT Smart light for WooCommerce file and click "Upload Now"
 4.Go to Installed Plugins
-5.Activate the "Sony Payment Services light for WooCommerce"
+5.Activate the "e-SCOTT Smart light for WooCommerce"
 
 == Frequently Asked Questions ==
 
 = In case of convinience store payment, payment status doesn't change to "Paid" althogh the customers payments has been confirmed. =
 
-Please apply for "Payment result notification URL" to Sony Payment Services.
+Please apply for "Payment result notification URL" to SP.LINKS.
 If you already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 2.0.3 - 2025-10-01 =
+* Update - Changed plugin name from "Sony Payment Services light for WooCommerce" to "e-SCOTT Smart light for WooCommerce" due to company rebranding.
+* Update - Changed company name from "Sony Payment Services" to "SP.LINKS".
 
 = 2.0.2 - 2025-03-25 =
 * Feedback - Fixed the bug where the form becomes unresponsive when a credit card payment fails.
