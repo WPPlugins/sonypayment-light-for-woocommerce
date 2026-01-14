@@ -2,9 +2,9 @@
 Contributors: uscnanbu, sonypaymentservices
 Tags: credit card, payment, woocommerce, e-scott
 Requires at least: 5.6
-Tested up to: 6.7
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ On the checkout page, our plugin connects to e-SCOTT Smart system.
 e-SCOTT Smart light for WooCommerce is currently only available for customers having their registered office in Japan.
 And available currency is only JPY.
 
-= The diffrence between "e-SCOTT Smart light for WooCommerce" and "e-SCOTT Smart Pro for WooCommerce" =
+= The difference between "e-SCOTT Smart light for WooCommerce" and "e-SCOTT Smart pro for WooCommerce" =
 
 1. e-SCOTT Smart light doesn't support a recurring payment.
 2. In e-SCOTT Smart light, you can't update the status and the amounts in the WooCommerce admin page. You must update them in each system.
@@ -39,24 +39,26 @@ Signup page: https://registration.splinks.co.jp/input_woocommerce_light.html
 
 = Credit Card Payment =
 
-Either token payment(non-passage) type or external link type can be chosen for credit card payment.
+Either token payment (non-passage) type or external link type can be chosen for credit card payment.
 
-= Online Payment Collection Agency Service(Convenience Stores, Pay-easy, E-money Payments) =
+= Online Payment Collection Agency Service (Convenience Stores, Pay-easy, E-money Payments) =
 
 Online Payment Collection Agency Service is only available for legal entity.
-Your customers will choose the settlement type on the checkout page provided from SP.LINKS.(Extrnal link type.) 
-Payment status automatically changed to "Paid" when the customers payments has been confirmed.
+Your customers will choose the settlement type on the checkout page provided by SP.LINKS. (External link type.)
+Payment status is automatically changed to "Paid" when the customer's payment has been confirmed.
 
 = User Manual =
 
-https://www.collne.com/dl/woo/sony-payment-services-light-for-woocommerce.pdf
+https://www.collne.com/dl/woo/e-SCOTT-Smart-light-for-woocommerce.pdf
 
 == Installation ==
 
 = Minimum Requirements =
 
-* WooCommerce 3.0 or greater
-* PHP 7.4 or greater
+* WordPress 5.6 or newer.
+* PHP 7.4 or newer.
+* WooCommerce 3.0 or newer.
+* SSL certificate required (SHA2 algorithm, TLS 1.2 only).
 
 = Automatic installation =
 
@@ -77,12 +79,16 @@ https://ja.wordpress.org/plugins/sonypayment-light-for-woocommerce/
 
 == Frequently Asked Questions ==
 
-= In case of convinience store payment, payment status doesn't change to "Paid" althogh the customers payments has been confirmed. =
+= In case of convenience store payment, payment status doesn't change to "Paid" although the customer's payment has been confirmed. =
 
 Please apply for "Payment result notification URL" to SP.LINKS.
-If you already applied for it, please confirm that there are no mistakes.
+If you have already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 2.0.4 - 2026-01-14 =
+* Update - WordPress tested up to 6.9
+* Update - WC tested up to 10.4
 
 = 2.0.3 - 2025-10-01 =
 * Update - Changed plugin name from "Sony Payment Services light for WooCommerce" to "e-SCOTT Smart light for WooCommerce" due to company rebranding.

@@ -5,9 +5,9 @@
  * Description: When using e-SCOTT Smart, the payment of credit card, convenience store, bank ATM, online banking will be available.
  * Author: Welcart Inc.
  * Author URI: https://www.welcart.com/
- * Version: 2.0.3
+ * Version: 2.0.4
  * WC requires at least: 3.0
- * WC tested up to: 10.2
+ * WC tested up to: 10.4
  * License: GNU General Public License v2.0
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: sonypayment-light-for-woocommerce
@@ -20,9 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SPFWC_LIGHT_VERSION', '2.0.3.2510011' );
+define( 'SPFWC_LIGHT_VERSION', '2.0.4.2601141' );
 define( 'SPFWC_LIGHT_PLUGIN_FILE', __FILE__ );
-define( 'SPFWC_LIGHT_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
+define( 'SPFWC_LIGHT_PLUGIN_DIR', untrailingslashit( __DIR__ ) );
 define( 'SPFWC_LIGHT_PLUGIN_URL', untrailingslashit( plugin_dir_url( __FILE__ ) ) );
 define( 'SPFWC_LIGHT_PLUGIN_BASENAME', untrailingslashit( plugin_basename( __FILE__ ) ) );
 
@@ -33,17 +33,21 @@ if ( ! class_exists( 'Woo_SonyPayment_light' ) ) {
 global $spfwc_light;
 $spfwc_light = Woo_SonyPayment_light::get_instance();
 
-add_action( 'woocommerce_blocks_loaded', 'woocommerce_gateway_spfwc_light_woocommerce_block_support' );
+/**
+ * WooCommerce Block Support for e-SCOTT.
+ *
+ * @return void
+ */
 function woocommerce_gateway_spfwc_light_woocommerce_block_support() {
 	if ( class_exists( 'Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType' ) ) {
-		require_once dirname( __FILE__ ) . '/includes/class-spfwc-light-blocks-support.php';
+		require_once SPFWC_LIGHT_PLUGIN_DIR . '/includes/class-spfwc-light-blocks-support.php';
 		add_action(
 			'woocommerce_blocks_payment_method_type_registration',
 			function( Automattic\WooCommerce\Blocks\Payments\PaymentMethodRegistry $payment_method_registry ) {
 				$payment_method_registry->register( new SPFWC_Blocks_Support() );
 			}
 		);
-		require_once dirname( __FILE__ ) . '/includes/class-spfwc-light-blocks-support-cvs.php';
+		require_once SPFWC_LIGHT_PLUGIN_DIR . '/includes/class-spfwc-light-blocks-support-cvs.php';
 		add_action(
 			'woocommerce_blocks_payment_method_type_registration',
 			function( Automattic\WooCommerce\Blocks\Payments\PaymentMethodRegistry $payment_method_registry ) {
@@ -52,9 +56,13 @@ function woocommerce_gateway_spfwc_light_woocommerce_block_support() {
 		);
 	}
 }
+add_action( 'woocommerce_blocks_loaded', 'woocommerce_gateway_spfwc_light_woocommerce_block_support' );
 
-add_action( 'before_woocommerce_init', function() {
-	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
-		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
 	}
-} );
+);

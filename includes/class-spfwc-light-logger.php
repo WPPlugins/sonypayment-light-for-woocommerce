@@ -34,7 +34,7 @@ class SPFWC_Logger {
 	public static function add_log( $message, $level = 'info' ) {
 
 		$settings = get_option( 'woocommerce_sonypayment-light_settings' );
-		if ( empty( $settings ) || isset( $settings['logging'] ) && 'yes' !== $settings['logging'] ) {
+		if ( empty( $settings ) || ( isset( $settings['logging'] ) && 'yes' !== $settings['logging'] ) ) {
 			return;
 		}
 
@@ -42,13 +42,13 @@ class SPFWC_Logger {
 			if ( empty( self::$logger ) ) {
 				self::$logger = new WC_Logger();
 			}
-			self::$logger->add( 'sonypayment-light', $message );
+			self::$logger->add( 'escott-light', $message );
 
 		} else {
 			if ( empty( self::$logger ) ) {
 				self::$logger = wc_get_logger();
 			}
-			self::$logger->log( $level, $message, array( 'source' => 'sonypayment-light' ) );
+			self::$logger->log( $level, $message, array( 'source' => 'escott-light' ) );
 		}
 	}
 }
