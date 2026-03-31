@@ -12,36 +12,38 @@ jQuery( function($) {
 
 			// Control token retrieval via checkout_place_order event
 			// (standard WooCommerce tokenized payment pattern)
-			this.form.on( 'checkout_place_order_sonypayment-light', function() {
-				if ( spfwc_payment.hasToken() ) {
-					// Token already acquired - proceed with WooCommerce AJAX submission
-					return true;
-				}
-
-				// 3D Secure agreement check
-				if ( sonypayment_params.is_3d_secure && ! $( '#sonypayment_agree' ).prop( 'checked' ) ) {
-					spfwc_payment.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_agree + '</div>' );
-					return false;
-				}
-
-				if ( sonypayment_params.is_user_logged_in && sonypayment_params.cardmember && sonypayment_params.is_card_member ) {
-					var card_member = spfwc_payment.getCardMemberOption();
-					if ( 'saved' === card_member ) {
-						// Pay with saved card - no token needed, proceed
+			if ( this.form ) {
+				this.form.on( 'checkout_place_order_sonypayment-light', function() {
+					if ( spfwc_payment.hasToken() ) {
+						// Token already acquired - proceed with WooCommerce AJAX submission
 						return true;
-					} else if ( 'unsaved' === card_member || 'change' === card_member ) {
-						spfwc_payment.getToken();
-						return false;
-					} else {
-						spfwc_payment.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_card_member_option + '</div>' );
+					}
+
+					// 3D Secure agreement check
+					if ( sonypayment_params.is_3d_secure && ! $( '#sonypayment_agree' ).prop( 'checked' ) ) {
+						spfwc_payment.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_agree + '</div>' );
 						return false;
 					}
-				}
 
-				// No token yet - start token retrieval, halt submission
-				spfwc_payment.getToken();
-				return false;
-			});
+					if ( sonypayment_params.is_user_logged_in && sonypayment_params.cardmember && sonypayment_params.is_card_member ) {
+						var card_member = spfwc_payment.getCardMemberOption();
+						if ( 'saved' === card_member ) {
+							// Pay with saved card - no token needed, proceed
+							return true;
+						} else if ( 'unsaved' === card_member || 'change' === card_member ) {
+							spfwc_payment.getToken();
+							return false;
+						} else {
+							spfwc_payment.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_card_member_option + '</div>' );
+							return false;
+						}
+					}
+
+					// No token yet - start token retrieval, halt submission
+					spfwc_payment.getToken();
+					return false;
+				});
+			}
 		},
 
 		hasToken: function() {
@@ -62,17 +64,21 @@ jQuery( function($) {
 		},
 
 		block: function() {
-			spfwc_payment.form.block( {
-				message: null,
-				overlayCSS: {
-					background: '#fff',
-					opacity: 0.6
-				}
-			});
+			if ( spfwc_payment.form ) {
+				spfwc_payment.form.block( {
+					message: null,
+					overlayCSS: {
+						background: '#fff',
+						opacity: 0.6
+					}
+				});
+			}
 		},
 
 		unblock: function() {
-			spfwc_payment.form.unblock();
+			if ( spfwc_payment.form ) {
+				spfwc_payment.form.unblock();
+			}
 			$( 'form.woocommerce-checkout, #order_review, .processing' ).removeClass( 'processing' ).unblock();
 			$( '.blockUI, .blockOverlay, .blockMsg' ).remove();
 			$.unblockUI();

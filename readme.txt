@@ -4,7 +4,7 @@ Tags: credit card, payment, woocommerce, e-scott
 Requires at least: 5.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,9 @@ Please apply for "Payment result notification URL" to SP.LINKS.
 If you have already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 2.0.6 - 2026-03-31 =
+* Fix - Fixed the bug that unable to complete payment with saved card on block-based checkout.
 
 = 2.0.5 - 2026-03-31 =
 * Fix - Fixed the bug that the order completion page was not displayed after 3D Secure authentication on the block-based checkout page.

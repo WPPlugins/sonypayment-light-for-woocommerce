@@ -744,7 +744,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 						$paytype                                       = ( isset( $_POST['sonypayment-light_card_paytype'] ) ) ? wp_unslash( $_POST['sonypayment-light_card_paytype'] ) : '01';
 						$post_data['sonypayment-light_card_paytype']   = $paytype;
 						$post_data['_wpnonce']                         = wp_create_nonce( 'woocommerce-process_checkout' );
-					} elseif ( wp_doing_ajax() ) {
+					} elseif ( $is_block || wp_doing_ajax() ) {
 						$post_data['order_id']                           = $order_id;
 						$post_data['woocommerce_checkout_place_order']   = '';
 						$post_data['woocommerce-process-checkout-nonce'] = wp_create_nonce( 'woocommerce-process_checkout' );
