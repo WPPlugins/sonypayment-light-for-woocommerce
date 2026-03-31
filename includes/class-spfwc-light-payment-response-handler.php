@@ -35,11 +35,6 @@ class SPFWC_Payment_Response_Handler {
 		if ( ! isset( $_GET['wc-api'] ) || ( 'wc_sonypayment' !== wp_unslash( $_GET['wc-api'] ) ) ) {
 			return;
 		}
-		// ロガーのインスタンス取得
-		$logger = wc_get_logger();
-		// ログを書き込み
-		$logger->info( 'response_handler $_REQUEST' , array( 'source' => 'my-plugin' ) );
-		$logger->info( print_r($_REQUEST, true), array( 'source' => 'my-plugin' ) );
 
 		try {
 			// Payment response.
@@ -106,9 +101,6 @@ class SPFWC_Payment_Response_Handler {
 					if ( ! $this->is_valid_3dsecure_response( $response_data ) ) {
 						throw new SPFWC_Exception( 'EncryptValue is invalid.' );
 					}
-					// ログを書き込み
-					$logger->info( 'response_handler $response_data' , array( 'source' => 'my-plugin' ) );
-					$logger->info( print_r($response_data, true), array( 'source' => 'my-plugin' ) );
 
 					// From checkout page.
 					if ( '3Secure' === $response_data['OperateId'] ) {
@@ -123,20 +115,29 @@ class SPFWC_Payment_Response_Handler {
 							$localized_message = __( '3D Secure authentication failed.', 'sonypayment-light-for-woocommerce' );
 							wc_add_notice( $localized_message, 'error' );
 							wp_safe_redirect( wc_get_checkout_url() );
+							exit;
 						}
 
 						$post3d = SPFWC_Payment_Logger::get_post_log( $response_data['MerchantFree1'] );
-						$logger->info( 'response_handler SPFWC_Payment_Logger::get_post_log' , array( 'source' => 'my-plugin' ) );
-						$logger->info( print_r($post3d, true), array( 'source' => 'my-plugin' ) );
 						if ( $post3d ) :
 							SPFWC_Payment_Logger::clear_post_log( $response_data['MerchantFree1'] );
 							if ( isset( $post3d['is_block'] ) && $post3d['is_block'] ) {
 								$meta_value                                     = array();
 								$meta_value['woocommerce_checkout_place_order'] = $post3d['woocommerce_checkout_place_order'];
-								$meta_value['sonypayment_token_code']           = $post3d['sonypayment_token_code'];
-								$meta_value['sonypayment-light_card_paytype']   = $post3d['sonypayment-light_card_paytype'];
-								$meta_value                                     = array_merge( $meta_value, $response_data );
-								$key                                            = uniqid( mt_rand() );
+								if ( isset( $post3d['sonypayment_token_code'] ) ) {
+									$meta_value['sonypayment_token_code'] = $post3d['sonypayment_token_code'];
+								}
+								if ( isset( $post3d['sonypayment-light_card_paytype'] ) ) {
+									$meta_value['sonypayment-light_card_paytype'] = $post3d['sonypayment-light_card_paytype'];
+								}
+								if ( isset( $post3d['sonypayment-light_card_member_option'] ) ) {
+									$meta_value['sonypayment-light_card_member_option'] = $post3d['sonypayment-light_card_member_option'];
+								}
+								if ( isset( $post3d['sonypayment-light_save_payment_method'] ) ) {
+									$meta_value['sonypayment-light_save_payment_method'] = $post3d['sonypayment-light_save_payment_method'];
+								}
+								$meta_value = array_merge( $meta_value, $response_data );
+								$key        = uniqid( mt_rand() );
 
 								$order = wc_get_order( $post3d['order_id'] );
 								$order->update_meta_data( 'wc_sonypayment-light_block_process_payment_retransfer_' . $key, $meta_value );
@@ -146,6 +147,39 @@ class SPFWC_Payment_Response_Handler {
 									'key'      => $key,
 								), wc_get_checkout_url() ) );
 								exit;
+							}
+
+							// AJAX checkout: process payment directly without re-running process_checkout().
+							if ( isset( $post3d['order_id'] ) && ! empty( $post3d['order_id'] ) ) {
+								$ajax_order_id = absint( $post3d['order_id'] );
+								$ajax_order    = wc_get_order( $ajax_order_id );
+								if ( $ajax_order ) {
+									// Set $_POST for process_payment done3d branch.
+									// Ensure user is logged in for card member processing.
+									$order_customer_id = $ajax_order->get_customer_id();
+									if ( $order_customer_id && ! is_user_logged_in() ) {
+										wp_set_current_user( $order_customer_id );
+									}
+
+									$_POST           = $post3d;
+									$_POST['done3d'] = '1';
+									foreach ( $response_data as $rkey => $rval ) {
+										$_POST[ $rkey ] = $rval;
+									}
+
+									$gateways = WC()->payment_gateways->get_available_payment_gateways();
+									if ( isset( $gateways['sonypayment-light'] ) ) {
+										$result = $gateways['sonypayment-light']->process_payment( $ajax_order_id );
+										if ( isset( $result['result'] ) && 'success' === $result['result'] ) {
+											wp_safe_redirect( $result['redirect'] );
+											exit;
+										} else {
+											wc_add_notice( __( 'Payment processing failed. Please retry.', 'sonypayment-light-for-woocommerce' ), 'error' );
+											wp_safe_redirect( wc_get_checkout_url() );
+											exit;
+										}
+									}
+								}
 							}
 							?>
 							<!DOCTYPE html>
@@ -230,6 +264,7 @@ class SPFWC_Payment_Response_Handler {
 							$localized_message = __( '3D Secure authentication failed.', 'sonypayment-light-for-woocommerce' );
 							SPFWC_Payment_Logger::add_notice_log( $localized_message, $response_data['MerchantFree1'] );
 							wp_safe_redirect( add_query_arg( 'transaction_code', $response_data['MerchantFree1'], $redirect_url ) );
+							exit;
 						}
 
 						$post3d = SPFWC_Payment_Logger::get_post_log( $response_data['MerchantFree1'] );

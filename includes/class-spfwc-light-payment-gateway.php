@@ -498,7 +498,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 		}
 		if ( $this->always_save ) {
 			if ( $is_card_member ) {
-				$save = '';
+				$save = 'change';
 			} else {
 				$save = 'add';
 			}
@@ -736,7 +736,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				if ( $this->three_d_secure && $order->get_total() > 0 ) {
 					$is_block  = ( isset( $_POST['is_block'] ) && (boolean) $_POST['is_block'] );
 					$post_data = wp_unslash( $_POST );
-					if ( $is_block && ! isset( $post_data['woocommerce_checkout_place_order'] ) ) {// ブロックの決済処理.
+					if ( $is_block && ! isset( $post_data['woocommerce_checkout_place_order'] ) ) { // ブロックの決済処理.
 						$post_data['order_id']                         = $order_id;
 						$post_data['is_block']                         = true;
 						$post_data['woocommerce_checkout_place_order'] = '';
@@ -744,6 +744,11 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 						$paytype                                       = ( isset( $_POST['sonypayment-light_card_paytype'] ) ) ? wp_unslash( $_POST['sonypayment-light_card_paytype'] ) : '01';
 						$post_data['sonypayment-light_card_paytype']   = $paytype;
 						$post_data['_wpnonce']                         = wp_create_nonce( 'woocommerce-process_checkout' );
+					} elseif ( wp_doing_ajax() ) {
+						$post_data['order_id']                           = $order_id;
+						$post_data['woocommerce_checkout_place_order']   = '';
+						$post_data['woocommerce-process-checkout-nonce'] = wp_create_nonce( 'woocommerce-process_checkout' );
+						$post_data['_wpnonce']                           = wp_create_nonce( 'woocommerce-process_checkout' );
 					}
 //					$post_data['id']                         = $order_id;
 					// if ( ! WC()->session->has_session() ) {
@@ -799,7 +804,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					$redirect_form = ob_get_contents();
 					ob_end_clean();
 
-					if ( $is_block ) { // ブロックの決済処理.
+					if ( $is_block || wp_doing_ajax() ) {
 						$key = uniqid( mt_rand() );
 						$order->update_meta_data( 'wc_sonypayment-light_block_process_payment_transfer_' . $key, $redirect_form );
 						$order->save();

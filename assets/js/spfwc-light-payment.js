@@ -6,39 +6,47 @@ jQuery( function($) {
 
 		init: function() {
 
-			if ( $( 'form.checkout' ).length ) {
-				this.form = $( 'form.checkout' );
+			if ( $( 'form.woocommerce-checkout' ).length ) {
+				this.form = $( 'form.woocommerce-checkout' );
 			}
 
-			$( document.body ).on( 'click', '#place_order', function() {
-				if ( spfwc_payment.isSonyPaymentChosen() ) {
-					if ( sonypayment_params.is_3d_secure && ! $( '#sonypayment_agree' ).prop( 'checked' ) ) {
-						spfwc_payment.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_agree + '</div>' );
-						return false;
-					}
-					if ( sonypayment_params.is_user_logged_in && sonypayment_params.cardmember && sonypayment_params.is_card_member ) {
-						var card_member = spfwc_payment.getCardMemberOption();
-						if ( card_member == 'saved' ) {
-							$( '<input>', {
-								type: 'hidden',
-								name: 'woocommerce_checkout_place_order',
-								value: ''
-							}).appendTo( this.form );
-							this.form.submit();
-							return false;
-						} else if ( card_member == 'unsaved' || card_member == 'change' ) {
-							spfwc_payment.getToken();
-							return false;
-						} else {
-							spfwc_payment.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_card_member_option + '</div>' );
-							return false;
-						}
-					} else {
+			// Control token retrieval via checkout_place_order event
+			// (standard WooCommerce tokenized payment pattern)
+			this.form.on( 'checkout_place_order_sonypayment-light', function() {
+				if ( spfwc_payment.hasToken() ) {
+					// Token already acquired - proceed with WooCommerce AJAX submission
+					return true;
+				}
+
+				// 3D Secure agreement check
+				if ( sonypayment_params.is_3d_secure && ! $( '#sonypayment_agree' ).prop( 'checked' ) ) {
+					spfwc_payment.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_agree + '</div>' );
+					return false;
+				}
+
+				if ( sonypayment_params.is_user_logged_in && sonypayment_params.cardmember && sonypayment_params.is_card_member ) {
+					var card_member = spfwc_payment.getCardMemberOption();
+					if ( 'saved' === card_member ) {
+						// Pay with saved card - no token needed, proceed
+						return true;
+					} else if ( 'unsaved' === card_member || 'change' === card_member ) {
 						spfwc_payment.getToken();
+						return false;
+					} else {
+						spfwc_payment.submit_error( '<div class="woocommerce-error">' + sonypayment_params.message.error_card_member_option + '</div>' );
 						return false;
 					}
 				}
+
+				// No token yet - start token retrieval, halt submission
+				spfwc_payment.getToken();
+				return false;
 			});
+		},
+
+		hasToken: function() {
+			var token = $( '#sonypayment-token-code' ).val();
+			return ( typeof token === 'string' && token.length > 0 );
 		},
 
 		isSonyPaymentChosen: function() {
@@ -65,7 +73,7 @@ jQuery( function($) {
 
 		unblock: function() {
 			spfwc_payment.form.unblock();
-			$( 'form.checkout, #order_review, .processing' ).removeClass( 'processing' ).unblock();
+			$( 'form.woocommerce-checkout, #order_review, .processing' ).removeClass( 'processing' ).unblock();
 			$( '.blockUI, .blockOverlay, .blockMsg' ).remove();
 			$.unblockUI();
 		},
@@ -139,7 +147,7 @@ jQuery( function($) {
 				isSmoothScrollSupported = 'scrollBehavior' in document.documentElement.style;
 
 			if ( ! scrollElement.length ) {
-				scrollElement = $( '.form.checkout' );
+				scrollElement = $( 'form.woocommerce-checkout' );
 			}
 
 			if ( scrollElement.length ) {
@@ -158,6 +166,11 @@ jQuery( function($) {
 
 	spfwc_payment.init();
 
+	// Clear token on payment failure so it will be re-acquired on the next attempt
+	$( document.body ).on( 'checkout_error', function() {
+		$( '#sonypayment-token-code' ).val( '' );
+	});
+
 	$( document ).ajaxComplete( function( event, xhr, settings ) {
 		if ( settings.url.indexOf( 'wc-ajax' ) > -1 ) {
 			setTimeout( function() {
@@ -174,11 +187,11 @@ function setToken( token, card ) {
 	if ( spfwc_light_payment_block_page ) {
 		return;
 	}
-	var place_order = document.createElement( "input" );
-	place_order.value = "";
-	place_order.name = "woocommerce_checkout_place_order";
-	document.checkout.appendChild( place_order );
-	document.checkout.submit();
+
+	// Re-submit the form with the token set.
+	// Since hasToken() now returns true, the checkout_place_order handler
+	// will return true, allowing WooCommerce's normal AJAX checkout to proceed.
+	jQuery( 'form.woocommerce-checkout' ).submit();
 }
 
 function isValidInput( input ) {
