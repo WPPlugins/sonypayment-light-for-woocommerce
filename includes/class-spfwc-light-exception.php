@@ -32,6 +32,7 @@ class SPFWC_Exception extends Exception {
 	 * @param string $localized_message user-friendly translated error message.
 	 */
 	public function __construct( $error_message = '', $localized_message = '' ) {
+
 		$this->localized_message = $localized_message;
 		parent::__construct( $error_message );
 	}
@@ -42,6 +43,7 @@ class SPFWC_Exception extends Exception {
 	 * @return string
 	 */
 	public function getLocalizedMessage() {
+
 		return $this->localized_message;
 	}
 }

@@ -33,8 +33,13 @@ class SPFWC_Logger {
 	 */
 	public static function add_log( $message, $level = 'info' ) {
 
-		$settings = get_option( 'woocommerce_sonypayment-light_settings' );
-		if ( empty( $settings ) || ( isset( $settings['logging'] ) && 'yes' !== $settings['logging'] ) ) {
+		$settings     = get_option( 'woocommerce_sonypayment-light_settings', array() );
+		$cvs_settings = get_option( 'woocommerce_sonypayment-light_cvs_settings', array() );
+
+		$logging_enabled = ( ! empty( $settings ) && isset( $settings['logging'] ) && 'yes' === $settings['logging'] )
+			|| ( ! empty( $cvs_settings ) && isset( $cvs_settings['logging'] ) && 'yes' === $cvs_settings['logging'] );
+
+		if ( ! $logging_enabled ) {
 			return;
 		}
 

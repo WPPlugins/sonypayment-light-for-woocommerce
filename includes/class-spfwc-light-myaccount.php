@@ -45,6 +45,7 @@ class SPFWC_MyAccount {
 	 * @return array
 	 */
 	public function get_query_vars( $query_vars ) {
+
 		$query_vars['edit-cardmember'] = 'edit-cardmember';
 		return $query_vars;
 	}
@@ -56,6 +57,7 @@ class SPFWC_MyAccount {
 	 * @return array
 	 */
 	public function account_menu_items( $items ) {
+
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		if ( isset( $settings['cardmember'] ) && 'yes' === $settings['cardmember'] ) {
 			$customer_id = get_current_user_id();
@@ -73,6 +75,7 @@ class SPFWC_MyAccount {
 	 * Display "Edit card member page".
 	 */
 	public function account_edit_endpoint() {
+
 		$deletable   = false;
 		$settings    = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$customer_id = get_current_user_id();
@@ -110,6 +113,7 @@ class SPFWC_MyAccount {
 	 * @return string
 	 */
 	public function get_endpoint_title( $title ) {
+
 		$customer_id = get_current_user_id();
 		$member      = new SPFWC_Card_Member( $customer_id );
 		if ( $member->is_card_member() ) {
@@ -264,7 +268,7 @@ class SPFWC_MyAccount {
 						<?php
 						$redirect_form = ob_get_contents();
 						ob_end_clean();
-						echo $redirect_form;
+						echo $redirect_form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						exit;
 
 					} catch ( SPFWC_Exception $e ) {
@@ -280,7 +284,6 @@ class SPFWC_MyAccount {
 			}
 		}
 	}
-
 
 	/**
 	 * Update card information.

@@ -23,10 +23,11 @@ class SPFWC_Admin_Order {
 	 * Constructor.
 	 */
 	public function __construct() {
+
 		add_filter( 'manage_shop_order_posts_columns', array( $this, 'define_columns' ), 20 );
-		add_filter( 'manage_woocommerce_page_wc-orders_columns', array( $this, 'define_columns' ), 20 ); // HPOS
+		add_filter( 'manage_woocommerce_page_wc-orders_columns', array( $this, 'define_columns' ), 20 );
 		add_filter( 'manage_shop_order_posts_custom_column', array( $this, 'render_columns' ), 20, 2 );
-		add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( $this, 'render_columns' ), 20, 2 ); // HPOS
+		add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( $this, 'render_columns' ), 20, 2 );
 
 		add_action( 'add_meta_boxes', array( $this, 'meta_box' ) );
 	}
@@ -38,6 +39,7 @@ class SPFWC_Admin_Order {
 	 * @return array
 	 */
 	public function define_columns( $columns ) {
+
 		$columns['spfwc_status'] = __( 'Receipt Status', 'sonypayment-light-for-woocommerce' );
 		return $columns;
 	}
@@ -111,25 +113,27 @@ class SPFWC_Admin_Order {
 
 		$payment_method = $order->get_payment_method();
 		if ( 'sonypayment-light' === $payment_method || 'sonypayment-light_cvs' === $payment_method ) {
-			$screen = class_exists( '\Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController' ) && wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled()
+			$screen   = class_exists( '\Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController' ) && wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled()
 				? wc_get_page_screen_id( 'shop-order' )
 				: 'shop_order';
-
-			add_meta_box( 'spfwc-settlement-actions', __( 'e-SCOTT Credit Card Payment', 'sonypayment-light-for-woocommerce' ), array( $this, 'settlement_actions_box' ), $screen, 'side' );
+			$gateways = WC()->payment_gateways->payment_gateways();
+			$gateway  = $gateways[ $payment_method ];
+			add_meta_box( 'spfwc-settlement-actions', $gateway->method_title, array( $this, 'settlement_actions_box' ), $screen, 'side' );
 		}
 	}
 
 	/**
 	 * Settlement actions metabox content.
 	 *
-	 * @param int|WC_Order  $post_or_order_object  Post ID or WC_Order being shown.
+	 * @param  int|WC_Order $post_or_order_object  Post ID or WC_Order being shown.
 	 */
 	public function settlement_actions_box( $post_or_order_object ) {
+
 		$order = ( $post_or_order_object instanceof WP_Post ) ? wc_get_order( $post_or_order_object->ID ) : $post_or_order_object;
 		if ( empty( $order ) ) {
 			return;
 		}
-		$order_id = $order->get_id();
+		$order_id       = $order->get_id();
 		$payment_method = $order->get_payment_method();
 		$trans_code     = $order->get_meta( '_spfwc_trans_code', true );
 		if ( empty( $trans_code ) ) {

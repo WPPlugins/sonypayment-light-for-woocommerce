@@ -21,6 +21,7 @@ class WC_Payment_Support {
 	 * Constructor.
 	 */
 	public function __construct() {
+
 		$this->add_user_profile();
 		$this->add_kana_fields();
 
@@ -37,6 +38,7 @@ class WC_Payment_Support {
 	 * @param array $response Parameters.
 	 */
 	public function delete_card_member( $param_list, $response ) {
+
 		if ( 'K71' === $response['ResponseCd'] && isset( $response['MerchantFree3'] ) ) {
 			$customer_id = absint( $response['MerchantFree3'] );
 			delete_user_meta( $customer_id, '_spfwc_member_id' );
@@ -49,6 +51,7 @@ class WC_Payment_Support {
 	 * The administrator can delete the card member information of the user.
 	 */
 	public function add_user_profile() {
+
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		if ( ( isset( $settings['enabled'] ) && 'no' !== $settings['enabled'] ) &&
 			( isset( $settings['cardmember'] ) && 'yes' === $settings['cardmember'] ) ) {
@@ -64,6 +67,7 @@ class WC_Payment_Support {
 	 * Only when "Woo Commerce For Japan" is not effective.
 	 */
 	public function add_kana_fields() {
+
 		$settings = get_option( 'woocommerce_sonypayment-light_cvs_settings', array() );
 		if ( isset( $settings['enabled'] ) && 'no' !== $settings['enabled'] ) {
 			if ( ! get_option( 'wc4jp-yomigana' ) ) {
@@ -182,6 +186,7 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function address_replacements( $fields, $args ) {
+
 		$fields['{first_name_kana}'] = ( isset( $args['first_name_kana'] ) ) ? $args['first_name_kana'] : '';
 		$fields['{last_name_kana}']  = ( isset( $args['last_name_kana'] ) ) ? $args['last_name_kana'] : '';
 		return apply_filters( 'spfwc_formatted_address_replacements', $fields );
@@ -194,6 +199,7 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function address_formats( $fields ) {
+
 		$fields['JP'] = "{postcode}\n{state} {city} {address_1}\n{address_2}\n{company}\n{last_name} {first_name}\n{last_name_kana} {first_name_kana}\n{country}";
 		return apply_filters( 'spfwc_localisation_address_formats', $fields );
 	}
@@ -207,6 +213,7 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function formatted_address( $address, $customer_id, $address_type ) {
+
 		$address['first_name_kana'] = get_user_meta( $customer_id, $address_type . '_first_name_kana', true );
 		$address['last_name_kana']  = get_user_meta( $customer_id, $address_type . '_last_name_kana', true );
 		return apply_filters( 'spfwc_my_account_my_address_formatted_address', $address, $customer_id, $address_type );
@@ -220,6 +227,7 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function billing_address( $address, $order ) {
+
 		$address['first_name_kana'] = $order->get_meta( '_billing_first_name_kana', true );
 		$address['last_name_kana']  = $order->get_meta( '_billing_last_name_kana', true );
 		return apply_filters( 'spfwc_order_formatted_billing_address', $address, $order );
@@ -233,6 +241,7 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function shipping_address( $address, $order ) {
+
 		$address['first_name_kana'] = $order->get_meta( '_shipping_first_name_kana', true );
 		$address['last_name_kana']  = $order->get_meta( '_shipping_last_name_kana', true );
 		return apply_filters( 'spfwc_order_formatted_shipping_address', $address, $order );
@@ -247,6 +256,7 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function get_order_address( $address, $address_type, $order ) {
+
 		if ( 'billing' === $address_type ) {
 			$address['first_name_kana'] = $order->get_meta( '_billing_first_name_kana', true );
 			$address['last_name_kana']  = $order->get_meta( '_billing_last_name_kana', true );
@@ -264,6 +274,7 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function customer_meta_fields( $fields ) {
+
 		$customer_meta_fields                     = array();
 		$customer_meta_fields['billing']['title'] = $fields['billing']['title'];
 		foreach ( $fields['billing']['fields'] as $key => $field ) {
@@ -303,6 +314,7 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function admin_billing_fields( $fields ) {
+
 		$billing_fields = array();
 		foreach ( $fields as $key => $field ) {
 			if ( strpos( $key, 'company' ) !== false ) {
@@ -327,6 +339,7 @@ class WC_Payment_Support {
 	 * @return array
 	 */
 	public function admin_shipping_fields( $fields ) {
+
 		$shipping_fields = array();
 		foreach ( $fields as $key => $field ) {
 			if ( strpos( $key, 'company' ) !== false ) {

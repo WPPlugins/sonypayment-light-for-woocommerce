@@ -35,6 +35,7 @@ class Woo_SonyPayment_light {
 	 * Constructor.
 	 */
 	public function __construct() {
+
 		$this->error = new WP_Error();
 
 		add_action( 'admin_init', array( $this, 'admin_init' ) );
@@ -50,6 +51,7 @@ class Woo_SonyPayment_light {
 	 * Return an instance of this class.
 	 */
 	public static function get_instance() {
+
 		if ( is_null( self::$instance ) ) {
 			self::$instance = new self();
 		}
@@ -60,6 +62,7 @@ class Woo_SonyPayment_light {
 	 * Run when plugin is activated.
 	 */
 	public function activate() {
+
 		if ( ! in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) && ! is_plugin_active_for_network( 'woocommerce/woocommerce.php' ) ) {
 			deactivate_plugins( SPFWC_LIGHT_PLUGIN_BASENAME );
 		} elseif ( in_array( 'woo-sonypayment/woo-sonypayment.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
@@ -83,13 +86,13 @@ class Woo_SonyPayment_light {
 	 * Run when plugin is deactivated.
 	 */
 	public function deactivate() {
-
 	}
 
 	/**
 	 * This function is hooked into admin_init to affect admin only.
 	 */
 	public function admin_init() {
+
 		if ( ! is_plugin_active( SPFWC_LIGHT_PLUGIN_BASENAME ) ) {
 			return;
 		}
@@ -104,6 +107,7 @@ class Woo_SonyPayment_light {
 	 * Initial processing.
 	 */
 	public function init() {
+
 		if ( ! defined( 'WC_VERSION' ) ) {
 			return;
 		}
@@ -184,6 +188,7 @@ class Woo_SonyPayment_light {
 	 * @return array
 	 */
 	public function add_gateways( $methods ) {
+
 		$methods[] = 'WC_Gateway_SonyPayment_light';
 		$methods[] = 'WC_Gateway_SonyPayment_light_CVS';
 		return $methods;
@@ -196,6 +201,7 @@ class Woo_SonyPayment_light {
 	 * @return array
 	 */
 	public function plugin_action_links( $links ) {
+
 		$plugin_links = array(
 			'<a href="admin.php?page=wc-settings&tab=checkout&section=sonypayment-light">' . esc_html__( 'Settings', 'sonypayment-light-for-woocommerce' ) . '</a>',
 		);
@@ -209,6 +215,7 @@ class Woo_SonyPayment_light {
 	 * @return array
 	 */
 	public function get_sections_checkout( $sections ) {
+
 		unset( $sections['sonypayment-light'] );
 		unset( $sections['sonypayment-light_cvs'] );
 		$sections['sonypayment-light']     = __( 'e-SCOTT Credit Card Payment', 'sonypayment-light-for-woocommerce' );

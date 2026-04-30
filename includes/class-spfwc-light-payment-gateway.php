@@ -1,6 +1,6 @@
 <?php
 /**
- * WC_Gateway_SonyPayment class.
+ * WC_Gateway_SonyPayment_light class.
  *
  * @package e-SCOTT Smart light for WooCommerce
  * @since 1.0.0
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * WC_Gateway_SonyPayment class.
+ * WC_Gateway_SonyPayment_light class.
  *
  * @extends WC_Payment_Gateway
  * @since 1.0.0
@@ -385,7 +385,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				$description .= ' ' . __( 'TESTMODE RUNNING.', 'sonypayment-light-for-woocommerce' );
 				$description  = trim( $description );
 			}
-			echo apply_filters( 'spfwc_payment_description', wpautop( wp_kses_post( $description ) ), $this->id );
+			echo apply_filters( 'spfwc_payment_description', wpautop( wp_kses_post( $description ) ), $this->id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		$this->elements_form();
 		if ( apply_filters( 'spfwc_display_save_payment_method_checkbox', $display_save_payment_method ) && ! is_add_payment_method_page() && ! isset( $_GET['change_payment_method'] ) ) {
@@ -427,7 +427,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			<label for="' . esc_attr( $this->id ) . '-card-name">' . esc_html__( 'Card name', 'sonypayment-light-for-woocommerce' ) . ' <span class="required">*</span></label>
 			<input id="' . esc_attr( $this->id ) . '-card-name" class="input-text" inputmode="text" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="text" placeholder="TARO&nbsp;YAMADA" />
 		</p>';
-		$howtopay = apply_filters( 'spfwc_display_howtopay_select', $this->howtopay );
+		$howtopay                          = apply_filters( 'spfwc_display_howtopay_select', $this->howtopay );
 		if ( '1' !== $howtopay ) {
 			$paytype_select_field                  = $this->paytype_select_field();
 			$default_fields['card-howtopay-field'] = '<p class="form-row form-row-wide">
@@ -474,7 +474,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			endif;
 		endif;
 		foreach ( $fields as $field ) {
-			echo $field;
+			echo $field; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		?>
 			<div class="sonypayment-errors" role="alert"></div>
@@ -568,7 +568,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				<option value="20"' . ( ( '20' == $paytype ) ? ' selected="selected"' : '' ) . '>20' . esc_html__( '-installments', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="24"' . ( ( '24' == $paytype ) ? ' selected="selected"' : '' ) . '>24' . esc_html__( '-installments', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="88"' . ( ( '88' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Revolving payment', 'sonypayment-light-for-woocommerce' ) . '</option>';
-		if ( 3 == $this->howtopay ) {
+		if ( 3 === (int) $this->howtopay ) {
 			$field .= '
 				<option value="80"' . ( ( '80' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Pay for it out of a bonus', 'sonypayment-light-for-woocommerce' ) . '</option>';
 		}
@@ -586,7 +586,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				<option value="18"' . ( ( '18' == $paytype ) ? ' selected="selected"' : '' ) . '>18' . esc_html__( '-installments', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="20"' . ( ( '20' == $paytype ) ? ' selected="selected"' : '' ) . '>20' . esc_html__( '-installments', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="24"' . ( ( '24' == $paytype ) ? ' selected="selected"' : '' ) . '>24' . esc_html__( '-installments', 'sonypayment-light-for-woocommerce' ) . '</option>';
-		if ( 3 == $this->howtopay ) {
+		if ( 3 === (int) $this->howtopay ) {
 			$field .= '
 				<option value="80"' . ( ( '80' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Pay for it out of a bonus', 'sonypayment-light-for-woocommerce' ) . '</option>';
 		}
@@ -596,7 +596,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			<select id="' . esc_attr( $this->id ) . '-card-paytype-36" name="' . esc_attr( $this->id ) . '_card_paytype" style="display:none;" disabled="disabled" >
 				<option value="01"' . ( ( '01' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Lump-sum payment', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="88"' . ( ( '88' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Revolving payment', 'sonypayment-light-for-woocommerce' ) . '</option>';
-		if ( 3 == $this->howtopay ) {
+		if ( 3 === (int) $this->howtopay ) {
 			$field .= '
 				<option value="80"' . ( ( '80' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Pay for it out of a bonus', 'sonypayment-light-for-woocommerce' ) . '</option>';
 		}
@@ -721,7 +721,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					$params['send_url']      = $sln->send_url_token();
 					$response_token          = $sln->connection( $params );
 					if ( 'OK' !== $response_token['ResponseCd'] || 'OK' !== $response_token['TokenResponseCd'] ) {
-						$responsecd        = explode( '|', $response_token['ResponseCd'] . '|' . $response_token['TokenResponseCd'] );
+						$responsecd = explode( '|', $response_token['ResponseCd'] . '|' . $response_token['TokenResponseCd'] );
 						foreach ( (array) $responsecd as $cd ) {
 							if ( 'OK' !== $cd ) {
 								$response_token[ $cd ] = SPFWC_Payment_Message::response_message( $cd );
@@ -736,7 +736,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				if ( $this->three_d_secure && $order->get_total() > 0 ) {
 					$is_block  = ( isset( $_POST['is_block'] ) && (boolean) $_POST['is_block'] );
 					$post_data = wp_unslash( $_POST );
-					if ( $is_block && ! isset( $post_data['woocommerce_checkout_place_order'] ) ) { // ブロックの決済処理.
+					if ( $is_block && ! isset( $post_data['woocommerce_checkout_place_order'] ) ) {
 						$post_data['order_id']                         = $order_id;
 						$post_data['is_block']                         = true;
 						$post_data['woocommerce_checkout_place_order'] = '';
@@ -750,7 +750,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 						$post_data['woocommerce-process-checkout-nonce'] = wp_create_nonce( 'woocommerce-process_checkout' );
 						$post_data['_wpnonce']                           = wp_create_nonce( 'woocommerce-process_checkout' );
 					}
-//					$post_data['id']                         = $order_id;
+					// $post_data['id']                         = $order_id;
 					// if ( ! WC()->session->has_session() ) {
 					// WC()->session->set_customer_session_cookie( true );
 					// }
@@ -811,15 +811,21 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 						return array(
 							'result'   => 'success',
-							'redirect' => str_replace( 'http://', 'https://', add_query_arg( array(
-								'wc-api'   => 'wc_sonypayment-light_transfer',
-								'order_id' => $order_id,
-								'key'      => $key,
-							), home_url( '/' ) ) )
-						,
+							'redirect' => str_replace(
+								'http://',
+								'https://',
+								add_query_arg(
+									array(
+										'wc-api'   => 'wc_sonypayment-light_transfer',
+										'order_id' => $order_id,
+										'key'      => $key,
+									),
+									home_url( '/' )
+								)
+							),
 						);
 					}
-					echo $redirect_form;
+					echo $redirect_form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					exit;
 				}
 			}
@@ -969,7 +975,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 			$order->payment_complete( $trans_code );
 
-			$message = __( 'Paymeint is completed.', 'sonypayment-light-for-woocommerce' );
+			$message = __( 'Payment is completed.', 'sonypayment-light-for-woocommerce' );
 			$order->add_order_note( $message );
 		}
 

@@ -13,6 +13,7 @@
  * @return string
  */
 function spfwc_get_transaction_code( $digits = 12 ) {
+
 	$num              = str_repeat( '9', $digits );
 	$transaction_code = apply_filters( 'spfwc_transaction_code', sprintf( '%0' . $digits . 'd', wp_rand( 1, (int) $num ) ), $num );
 	return $transaction_code;
@@ -25,6 +26,7 @@ function spfwc_get_transaction_code( $digits = 12 ) {
  * @return string
  */
 function spfwc_init_transaction_code( $digits = 12 ) {
+
 	$transaction_code = apply_filters( 'spfwc_init_transaction_code', str_repeat( '9', $digits ) );
 	return $transaction_code;
 }
@@ -35,6 +37,7 @@ function spfwc_init_transaction_code( $digits = 12 ) {
  * @return string 'yyyymmdd'
  */
 function spfwc_get_transaction_date() {
+
 	$transaction_date = date_i18n( 'Ymd', current_time( 'timestamp' ) );
 	return $transaction_date;
 }
@@ -47,6 +50,7 @@ function spfwc_get_transaction_date() {
  * @return string
  */
 function spfwc_get_formatted_date( $date, $localize = true ) {
+
 	if ( 14 === strlen( $date ) ) {
 		$formatted_date = substr( $date, 0, 4 ) . '-' . substr( $date, 4, 2 ) . '-' . substr( $date, 6, 2 ) . ' ' . substr( $date, 8, 2 ) . ':' . substr( $date, 10, 2 ) . ':' . substr( $date, 12, 2 );
 		if ( $localize ) {
@@ -76,6 +80,7 @@ function spfwc_get_formatted_date( $date, $localize = true ) {
  * @return mixed Value of order property.
  */
 function spfwc_get_order_prop( $order, $key ) {
+
 	$getter = array( $order, 'get_' . $key );
 	return is_callable( $getter ) ? call_user_func( $getter ) : $order->{ $key };
 }
@@ -97,12 +102,13 @@ if ( ! function_exists( 'is_edit_cardmember_page' ) ) {
 /**
  * Operation name.
  *
- * @param  string $OperateId Operation ID.
+ * @param  string $operate_id Operation ID.
  * @return string
  */
-function spfwc_get_operation_name( $OperateId ) {
+function spfwc_get_operation_name( $operate_id ) {
+
 	$operation_name = '';
-	switch ( $OperateId ) {
+	switch ( $operate_id ) {
 		case '1Check':
 			$operation_name = __( 'Card check', 'sonypayment-light-for-woocommerce' );
 			break;
@@ -176,11 +182,12 @@ function spfwc_get_operation_name( $OperateId ) {
 /**
  * Storage agency name.
  *
- * @param  string $CvsCd Convenience store code.
+ * @param  string $cvs_cd Convenience store code.
  * @return string
  */
-function spfwc_get_cvs_name( $CvsCd ) {
-	switch ( trim( $CvsCd ) ) {
+function spfwc_get_cvs_name( $cvs_cd ) {
+
+	switch ( trim( $cvs_cd ) ) {
 		case 'LSN':
 			$cvs_name = __( 'Lawson', 'sonypayment-light-for-woocommerce' );
 			break;
@@ -239,7 +246,7 @@ function spfwc_get_cvs_name( $CvsCd ) {
 			$cvs_name = __( 'JCB Premo', 'sonypayment-light-for-woocommerce' );
 			break;
 		default:
-			$cvs_name = $CvsCd;
+			$cvs_name = $cvs_cd;
 	}
 	return $cvs_name;
 }
@@ -247,11 +254,12 @@ function spfwc_get_cvs_name( $CvsCd ) {
 /**
  * The number of installments.
  *
- * @param  string $PayType Number of payments.
+ * @param  string $paytype Number of payments.
  * @return string
  */
-function spfwc_get_paytype( $PayType ) {
-	switch ( $PayType ) {
+function spfwc_get_paytype( $paytype ) {
+
+	switch ( $paytype ) {
 		case '01':
 			$paytype_name = __( 'Lump-sum payment', 'sonypayment-light-for-woocommerce' );
 			break;
@@ -265,7 +273,7 @@ function spfwc_get_paytype( $PayType ) {
 		case '18':
 		case '20':
 		case '24':
-			$times        = (int) $PayType;
+			$times        = (int) $paytype;
 			$paytype_name = $times . __( '-installments', 'sonypayment-light-for-woocommerce' );
 			break;
 		case '80':
@@ -330,6 +338,7 @@ function spfwc_get_customer_active_card_orders( $customer_id ) {
  * @return string
  */
 function spfwc_consent_message() {
+
 	$message = __( '* Cautions on Use of Credit Cards', 'sonypayment-light-for-woocommerce' ) . "\n" .
 		__( 'In order to prevent unauthorized use of your credit card through theft of information such as your credit card number, we use "EMV 3D Secure," an identity authentication service recommended by international brands.', 'sonypayment-light-for-woocommerce' ) . "\n" .
 		__( 'In order to use EMV 3D Secure, it is necessary to send information about you to the card issuer.', 'sonypayment-light-for-woocommerce' ) . "\n" .

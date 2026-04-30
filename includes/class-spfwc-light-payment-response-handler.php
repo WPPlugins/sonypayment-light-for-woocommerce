@@ -21,6 +21,7 @@ class SPFWC_Payment_Response_Handler {
 	 * Constructor.
 	 */
 	public function __construct() {
+
 		add_action( 'woocommerce_api_wc_sonypayment', array( $this, 'response_handler' ) );
 		add_action( 'woocommerce_api_wc_sonypayment-light_transfer', array( $this, 'block_process_payment_transfer' ) );
 	}
@@ -142,10 +143,15 @@ class SPFWC_Payment_Response_Handler {
 								$order = wc_get_order( $post3d['order_id'] );
 								$order->update_meta_data( 'wc_sonypayment-light_block_process_payment_retransfer_' . $key, $meta_value );
 								$order->save();
-								wp_safe_redirect( add_query_arg( array(
-									'order_id' => $post3d['order_id'],
-									'key'      => $key,
-								), wc_get_checkout_url() ) );
+								wp_safe_redirect(
+									add_query_arg(
+										array(
+											'order_id' => $post3d['order_id'],
+											'key'      => $key,
+										),
+										wc_get_checkout_url()
+									)
+								);
 								exit;
 							}
 
@@ -194,40 +200,40 @@ class SPFWC_Payment_Response_Handler {
 							foreach ( (array) $post3d as $key => $value ) {
 								if ( is_array( $value ) ) {
 									foreach ( (array) $value as $k => $v ) {
-										echo '<input type="hidden" name="' . $key . '[' . $k . ']" value="' . $v . '" />' . "\n";
+										echo '<input type="hidden" name="' . $key . '[' . $k . ']" value="' . $v . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 									}
 								} else {
-									echo '<input type="hidden" name="' . $key . '" value="' . $value . '" />' . "\n";
+									echo '<input type="hidden" name="' . $key . '" value="' . $value . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 								}
 							}
 
 							// Send 3D Secure Authentication results.
 							if ( isset( $response_data['EncodeXId3D'] ) ) {
-								echo '<input type="hidden" name="EncodeXId3D" value="' . $response_data['EncodeXId3D'] . '" />' . "\n";
+								echo '<input type="hidden" name="EncodeXId3D" value="' . $response_data['EncodeXId3D'] . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							if ( isset( $response_data['MessageVersionNo3D'] ) ) {
-								echo '<input type="hidden" name="MessageVersionNo3D" value="' . $response_data['MessageVersionNo3D'] . '" />' . "\n";
+								echo '<input type="hidden" name="MessageVersionNo3D" value="' . $response_data['MessageVersionNo3D'] . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							if ( isset( $response_data['TransactionStatus3D'] ) ) {
-								echo '<input type="hidden" name="TransactionStatus3D" value="' . $response_data['TransactionStatus3D'] . '" />' . "\n";
+								echo '<input type="hidden" name="TransactionStatus3D" value="' . $response_data['TransactionStatus3D'] . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							if ( isset( $response_data['CAVVAlgorithm3D'] ) ) {
-								echo '<input type="hidden" name="CAVVAlgorithm3D" value="' . $response_data['CAVVAlgorithm3D'] . '" />' . "\n";
+								echo '<input type="hidden" name="CAVVAlgorithm3D" value="' . $response_data['CAVVAlgorithm3D'] . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							if ( isset( $response_data['ECI3D'] ) ) {
-								echo '<input type="hidden" name="ECI3D" value="' . $response_data['ECI3D'] . '" />' . "\n";
+								echo '<input type="hidden" name="ECI3D" value="' . $response_data['ECI3D'] . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							if ( isset( $response_data['CAVV3D'] ) ) {
-								echo '<input type="hidden" name="CAVV3D" value="' . $response_data['CAVV3D'] . '" />' . "\n";
+								echo '<input type="hidden" name="CAVV3D" value="' . $response_data['CAVV3D'] . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							if ( isset( $response_data['SecureResultCode'] ) ) {
-								echo '<input type="hidden" name="SecureResultCode" value="' . $response_data['SecureResultCode'] . '" />' . "\n";
+								echo '<input type="hidden" name="SecureResultCode" value="' . $response_data['SecureResultCode'] . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							if ( isset( $response_data['DSTransactionId'] ) ) {
-								echo '<input type="hidden" name="DSTransactionId" value="' . $response_data['DSTransactionId'] . '" />' . "\n";
+								echo '<input type="hidden" name="DSTransactionId" value="' . $response_data['DSTransactionId'] . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							if ( isset( $response_data['ThreeDSServerTransactionId'] ) ) {
-								echo '<input type="hidden" name="ThreeDSServerTransactionId" value="' . $response_data['ThreeDSServerTransactionId'] . '" />' . "\n";
+								echo '<input type="hidden" name="ThreeDSServerTransactionId" value="' . $response_data['ThreeDSServerTransactionId'] . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							}
 							// 3D Secure Authentication complete.
 							?>
@@ -283,10 +289,10 @@ class SPFWC_Payment_Response_Handler {
 							foreach ( (array) $post3d as $key => $value ) {
 								if ( is_array( $value ) ) {
 									foreach ( (array) $value as $k => $v ) {
-										echo '<input type="hidden" name="' . $key . '[' . $k . ']" value="' . $v . '" />' . "\n";
+										echo '<input type="hidden" name="' . $key . '[' . $k . ']" value="' . $v . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 									}
 								} else {
-									echo '<input type="hidden" name="' . $key . '" value="' . $value . '" />' . "\n";
+									echo '<input type="hidden" name="' . $key . '" value="' . $value . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 								}
 							}
 
@@ -394,7 +400,7 @@ class SPFWC_Payment_Response_Handler {
 		}
 		$order->delete_meta_data( 'wc_sonypayment-light_block_process_payment_transfer_' . $key );
 		$order->save();
-		echo $redirect_form;
+		echo $redirect_form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		exit;
 	}
 }

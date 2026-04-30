@@ -1,4 +1,11 @@
 <?php
+/**
+ * SPFWC_Blocks_Support class.
+ *
+ * @package e-SCOTT Smart light for WooCommerce
+ * @since 2.0.0
+ */
+
 use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType;
 use Automattic\WooCommerce\Blocks\Payments\PaymentResult;
 use Automattic\WooCommerce\Blocks\Payments\PaymentContext;
@@ -6,11 +13,12 @@ use Automattic\WooCommerce\Blocks\Payments\PaymentContext;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * WC_Stripe_Blocks_Support class.
+ * SPFWC_Blocks_Support class.
  *
  * @extends AbstractPaymentMethodType
  */
 final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
+
 	/**
 	 * The gateway instance.
 	 *
@@ -29,7 +37,8 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 	 * Initializes the payment method type.
 	 */
 	public function initialize() {
-		$this->settings = get_option( 'woocommerce_sonypayment-light_settings', [] );
+
+		$this->settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$gateways       = WC()->payment_gateways->payment_gateways();
 		$this->gateway  = $gateways[ $this->name ];
 	}
@@ -40,6 +49,7 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 	 * @return boolean
 	 */
 	public function is_active() {
+
 		return $this->gateway->is_available();
 	}
 
@@ -53,27 +63,26 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 		$script_path       = '/build/index.js';
 		$script_asset_path = SPFWC_LIGHT_PLUGIN_DIR . '/build/index.asset.php';
 		$script_asset      = file_exists( $script_asset_path )
-			? require( $script_asset_path )
+			? require $script_asset_path
 			: array(
 				'dependencies' => array(),
-				'version'      => '1.2.0'
+				'version'      => SPFWC_LIGHT_VERSION,
 			);
 		$script_url        = SPFWC_LIGHT_PLUGIN_URL . $script_path;
 
 		wp_register_script(
-			'wc-sonypayment-light-payments-blocks',
+			'wc-sonypayment-light-card-blocks',
 			$script_url,
-			$script_asset[ 'dependencies' ],
-			$script_asset[ 'version' ],
+			$script_asset['dependencies'],
+			$script_asset['version'],
 			true
 		);
 
 		if ( function_exists( 'wp_set_script_translations' ) ) {
-//			wp_set_script_translations( 'wc-sonypayment-light-payments-blocks', 'sonypayment-light-for-woocommerce', SPFWC_LIGHT_PLUGIN_URL . '/languages');
-			wp_set_script_translations( 'wc-sonypayment-light-payments-blocks', 'sonypayment-light-for-woocommerce');
+			wp_set_script_translations( 'wc-sonypayment-light-card-blocks', 'sonypayment-light-for-woocommerce' );
 		}
 
-		return [ 'wc-sonypayment-light-payments-blocks' ];
+		return array( 'wc-sonypayment-light-card-blocks' );
 	}
 
 	/**
@@ -82,16 +91,14 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 	 * @return array
 	 */
 	public function get_payment_method_data() {
-		$customer_id = get_current_user_id();
 
-		$description     = $this->get_setting( 'description' );
-		$test_mode       = 'yes' === $this->gateway->get_option( 'testmode' );
-
+		$description      = $this->get_setting( 'description' );
 		$checkout_page_id = get_option( 'woocommerce_checkout_page_id' );
+
 		if ( $description ) {
-			if ( $test_mode ) {
+			if ( $this->gateway->testmode ) {
 				$description .= ' ' . __( 'TESTMODE RUNNING.', 'sonypayment-light-for-woocommerce' );
-				$description = trim( $description );
+				$description  = trim( $description );
 			}
 			$description = apply_filters( 'spfwc_payment_description', wpautop( wp_kses_post( $description ) ), $this->name );
 		}
@@ -102,9 +109,9 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 			ob_start();
 			$this->gateway->elements_form();
 			$display_save_payment_method = is_checkout() && $this->gateway->cardmember;
-
-			if ( apply_filters( 'spfwc_display_save_payment_method_checkbox',
-					$display_save_payment_method ) && ! is_add_payment_method_page() && ! isset( $_GET['change_payment_method'] ) ) {
+			$show_save_method            = apply_filters( 'spfwc_display_save_payment_method_checkbox', $display_save_payment_method );
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( $show_save_method && ! is_add_payment_method_page() && ! isset( $_GET['change_payment_method'] ) ) {
 				if ( $this->gateway->cardmember ) {
 					$this->gateway->save_payment_method_checkbox();
 				}
@@ -115,8 +122,8 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 			ob_start();
 			$this->gateway->obtain_consent();
 			$three_d_secure_html = ob_get_contents();
-
 			ob_end_clean();
+
 			if ( isset( $_GET['order_id'] ) && isset( $_GET['key'] ) ) {
 				$key              = ( isset( $_GET['key'] ) ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : '';
 				$order_id         = ( isset( $_GET['order_id'] ) ) ? (int) wc_clean( wp_unslash( $_GET['order_id'] ) ) : 0;
@@ -134,7 +141,7 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 		$data = array(
 			'title'               => $this->get_setting( 'title' ),
 			'description'         => $description,
-			'supports'            => array_filter( $this->gateway->supports, [ $this->gateway, 'supports' ] ),
+			'supports'            => array_filter( $this->gateway->supports, array( $this->gateway, 'supports' ) ),
 			'cardlast4'           => '',
 			'seccd'               => 'yes' === $this->get_setting( 'seccd', 'yes' ),
 			'cardmember'          => 'yes' === $this->get_setting( 'cardmember', 'yes' ),

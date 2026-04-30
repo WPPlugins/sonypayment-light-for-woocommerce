@@ -65,6 +65,7 @@ class SPFWC_SLN_Connection {
 	 * Construct.
 	 */
 	public function __construct() {
+
 		$settings                 = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$this->testmode           = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? true : false;
 		$this->connection_url     = '';
@@ -77,6 +78,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public function send_url() {
+
 		$url = ( $this->testmode ) ? self::TEST_SEND_URL : self::SEND_URL;
 		return $url;
 	}
@@ -87,6 +89,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public function send_url_member() {
+
 		$url = ( $this->testmode ) ? self::TEST_SEND_URL_MEMBER : self::SEND_URL_MEMBER;
 		return $url;
 	}
@@ -97,6 +100,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public static function api_token_url() {
+
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$url      = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? self::TEST_API_TOKEN_URL : self::API_TOKEN_URL;
 		return $url;
@@ -108,6 +112,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public function send_url_token() {
+
 		$url = ( $this->testmode ) ? self::TEST_SEND_URL_TOKEN : self::SEND_URL_TOKEN;
 		return $url;
 	}
@@ -118,6 +123,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public static function send_url_3dsecure() {
+
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$url      = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? self::TEST_SEND_URL_3DSECURE : self::SEND_URL_3DSECURE;
 		return $url;
@@ -129,6 +135,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public static function send_url_link() {
+
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$url      = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? self::TEST_SEND_URL_LINK : self::SEND_URL_LINK;
 		return $url;
@@ -140,6 +147,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public function send_url_cvs() {
+
 		$url = ( $this->testmode ) ? self::TEST_SEND_URL_CVS : self::SEND_URL_CVS;
 		return $url;
 	}
@@ -150,6 +158,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public static function redirect_url_cvs() {
+
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$url      = ( ! empty( $settings['testmode'] ) && 'yes' === $settings['testmode'] ) ? self::TEST_REDIRECT_URL_CVS : self::REDIRECT_URL_CVS;
 		return $url;
@@ -161,6 +170,7 @@ class SPFWC_SLN_Connection {
 	 * @param string $connection_url URL.
 	 */
 	public function set_connection_url( $connection_url ) {
+
 		$this->connection_url = $connection_url;
 	}
 
@@ -170,6 +180,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public function get_connection_url() {
+
 		return $this->connection_url;
 	}
 
@@ -179,6 +190,7 @@ class SPFWC_SLN_Connection {
 	 * @param int $connection_timeout Time limit (sec).
 	 */
 	public function set_connection_timeout( $connection_timeout = 0 ) {
+
 		$this->connection_timeout = $connection_timeout;
 	}
 
@@ -188,6 +200,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public function get_connection_timeout() {
+
 		return $this->connection_timeout;
 	}
 
@@ -311,6 +324,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public static function get_encrypt_value( $data ) {
+
 		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
 		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
@@ -326,6 +340,7 @@ class SPFWC_SLN_Connection {
 	 * @return array
 	 */
 	public static function get_decrypt_value( $data ) {
+
 		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
 		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
@@ -340,6 +355,7 @@ class SPFWC_SLN_Connection {
 	 * @return string
 	 */
 	public static function get_encrypt_value_3dsecure( $data ) {
+
 		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
 		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
@@ -356,6 +372,7 @@ class SPFWC_SLN_Connection {
 	 * @return array
 	 */
 	public static function get_decrypt_value_3dsecure( $data ) {
+
 		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
 		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
 		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;

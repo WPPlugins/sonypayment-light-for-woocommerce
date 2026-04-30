@@ -44,6 +44,7 @@ class SPFWC_Card_Member {
 	 * @param int $customer_id The WP user ID.
 	 */
 	public function __construct( $customer_id = 0 ) {
+
 		if ( 0 < $customer_id ) {
 			self::set_customer_id( $customer_id );
 		}
@@ -55,6 +56,7 @@ class SPFWC_Card_Member {
 	 * @return string
 	 */
 	public function get_member_id() {
+
 		$this->member_id = get_user_meta( $this->get_customer_id(), '_spfwc_member_id', true );
 		return $this->member_id;
 	}
@@ -65,6 +67,7 @@ class SPFWC_Card_Member {
 	 * @return string
 	 */
 	public function get_member_pass() {
+
 		$this->member_pass = get_user_meta( $this->get_customer_id(), '_spfwc_member_pass', true );
 		return $this->member_pass;
 	}
@@ -75,6 +78,7 @@ class SPFWC_Card_Member {
 	 * @return int
 	 */
 	public function get_customer_id() {
+
 		return absint( $this->customer_id );
 	}
 
@@ -84,6 +88,7 @@ class SPFWC_Card_Member {
 	 * @param string $member_id Member ID.
 	 */
 	public function set_member_id( $member_id ) {
+
 		$this->member_id = $member_id;
 		update_user_meta( $this->get_customer_id(), '_spfwc_member_id', $this->member_id );
 	}
@@ -94,6 +99,7 @@ class SPFWC_Card_Member {
 	 * @param string $member_pass Member password.
 	 */
 	public function set_member_pass( $member_pass ) {
+
 		$this->member_pass = $member_pass;
 		update_user_meta( $this->get_customer_id(), '_spfwc_member_pass', $this->member_pass );
 	}
@@ -104,6 +110,7 @@ class SPFWC_Card_Member {
 	 * @param int $customer_id The WP user ID.
 	 */
 	public function set_customer_id( $customer_id ) {
+
 		$this->customer_id = absint( $customer_id );
 	}
 
@@ -113,6 +120,7 @@ class SPFWC_Card_Member {
 	 * @return bool
 	 */
 	public function is_card_member() {
+
 		$member_id   = $this->get_member_id();
 		$member_pass = $this->get_member_pass();
 		return ( ! empty( $member_id ) && ! empty( $member_pass ) ) ? true : false;
@@ -124,6 +132,7 @@ class SPFWC_Card_Member {
 	 * @return array
 	 */
 	protected function set_palam_list() {
+
 		$settings                      = get_option( 'woocommerce_sonypayment-light_settings' );
 		$param_list                    = array();
 		$param_list['MerchantId']      = $settings['merchant_id'];
@@ -142,6 +151,7 @@ class SPFWC_Card_Member {
 	 * @return array
 	 */
 	public function search_card_member( $param_list = array() ) {
+
 		if ( empty( $param_list ) ) {
 			$param_list = $this->set_palam_list();
 		}
@@ -172,6 +182,7 @@ class SPFWC_Card_Member {
 	 * @return array
 	 */
 	public function create_card_member( $param_list = array() ) {
+
 		if ( empty( $param_list ) ) {
 			$param_list = $this->set_palam_list();
 		}
@@ -207,6 +218,7 @@ class SPFWC_Card_Member {
 	 * @return array
 	 */
 	public function update_card_member( $param_list = array() ) {
+
 		if ( empty( $param_list ) ) {
 			$param_list = $this->set_palam_list();
 		}
@@ -236,6 +248,7 @@ class SPFWC_Card_Member {
 	 * @return array
 	 */
 	public function delete_card_member( $param_list = array() ) {
+
 		if ( empty( $param_list ) ) {
 			$param_list = $this->set_palam_list();
 		}
@@ -269,6 +282,7 @@ class SPFWC_Card_Member {
 	 * @return string
 	 */
 	public function make_member_id( $customer_id, $digits = 7 ) {
+
 		$num = str_repeat( '9', $digits );
 		$id  = sprintf( '%0' . $digits . 'd', wp_rand( 1, (int) $num ) );
 		return 'wc' . $customer_id . 'i' . $id;
@@ -280,6 +294,7 @@ class SPFWC_Card_Member {
 	 * @return string
 	 */
 	public function make_member_pass() {
+
 		$pass = sprintf( '%012d', wp_rand() );
 		return $pass;
 	}

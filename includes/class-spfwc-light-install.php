@@ -41,18 +41,18 @@ class SPFWC_Install {
 
 		if ( $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}spfwc_log';" ) != $wpdb->prefix . 'spfwc_log' ) {
 			$query = "CREATE TABLE {$wpdb->prefix}spfwc_log (
-  `log_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  `timestamp` DATETIME NOT NULL,
-  `trans_code` CHAR( 20 ) NOT NULL,
-  `operate_id` CHAR( 20 ) NOT NULL,
-  `response` LONGTEXT NOT NULL,
-  `order_id` BIGINT UNSIGNED NULL,
-  `payment_type` CHAR( 20 ) NULL,
-  `log_type` CHAR( 20 ) NULL,
-  PRIMARY KEY ( `log_id` ),
-  KEY `trans_code` ( `trans_code` ),
-  KEY `order_trans` ( `order_id`, `trans_code` ),
-  KEY `order_id` ( `order_id` )
+`log_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+`timestamp` DATETIME NOT NULL,
+`trans_code` CHAR( 20 ) NOT NULL,
+`operate_id` CHAR( 20 ) NOT NULL,
+`response` LONGTEXT NOT NULL,
+`order_id` BIGINT UNSIGNED NULL,
+`payment_type` CHAR( 20 ) NULL,
+`log_type` CHAR( 20 ) NULL,
+PRIMARY KEY ( `log_id` ),
+KEY `trans_code` ( `trans_code` ),
+KEY `order_trans` ( `order_id`, `trans_code` ),
+KEY `order_id` ( `order_id` )
 ) $collate;";
 			dbDelta( $query );
 		}

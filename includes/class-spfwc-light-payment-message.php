@@ -20,12 +20,12 @@ class SPFWC_Payment_Message {
 	/**
 	 * Response code message.
 	 *
-	 * @param  string $ResponseCd Response code.
+	 * @param  string $response_cd Response code.
 	 * @return string
 	 */
-	public static function response_message( $ResponseCd ) {
+	public static function response_message( $response_cd ) {
 
-		switch ( $ResponseCd ) {
+		switch ( $response_cd ) {
 			case 'K01':
 				$message = __( 'Online trading message scrutiny error', 'sonypayment-light-for-woocommerce' );
 				break;
@@ -615,7 +615,7 @@ class SPFWC_Payment_Message {
 				$message = __( 'Other exception error', 'sonypayment-light-for-woocommerce' );
 				break;
 			default:
-				$message = $ResponseCd;
+				$message = $response_cd;
 		}
 		return $message;
 	}
@@ -623,12 +623,12 @@ class SPFWC_Payment_Message {
 	/**
 	 * Error code message.
 	 *
-	 * @param  string $ResponseCd Response code.
+	 * @param  string $response_cd Response code.
 	 * @return string
 	 */
-	public static function error_message( $ResponseCd ) {
+	public static function error_message( $response_cd ) {
 
-		switch ( $ResponseCd ) {
+		switch ( $response_cd ) {
 			case 'K01':
 			case 'K02':
 			case 'K03':

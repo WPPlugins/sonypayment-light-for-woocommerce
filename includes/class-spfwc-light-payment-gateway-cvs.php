@@ -71,6 +71,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 	 * Constructor for the gateway.
 	 */
 	public function __construct() {
+
 		$this->id                 = 'sonypayment-light_cvs';
 		$this->has_fields         = true;
 		$this->method_title       = __( 'e-SCOTT Online Payment Collection Agency Service', 'sonypayment-light-for-woocommerce' );
@@ -256,7 +257,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				'settlement_fee_table' => array(
 					'type'        => 'hidden',
 					'default'     => '',
-					'description' => __( 'Please set the settlement fee by the amount including tax. In case of the the online payment collection agency, the settlement fee is added to the total amount which is included shipping and consumption tax.', 'sonypayment-light-for-woocommerce' ),
+					'description' => __( 'Please set the settlement fee by the amount including tax. In case of the online payment collection agency, the settlement fee is added to the total amount, which includes shipping and consumption tax.', 'sonypayment-light-for-woocommerce' ),
 				),
 				'order_status'         => array(
 					'title'       => __( 'Order Status', 'sonypayment-light-for-woocommerce' ),
@@ -294,7 +295,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				$description .= ' ' . __( 'TESTMODE RUNNING.', 'sonypayment-light-for-woocommerce' );
 				$description  = trim( $description );
 			}
-			echo apply_filters( 'spfwc_payment_description_cvs', wpautop( wp_kses_post( $description ) ), $this->id );
+			echo apply_filters( 'spfwc_payment_description_cvs', wpautop( wp_kses_post( $description ) ), $this->id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		if ( $this->settlement_fee ) {
 			$cart_totals = WC()->session->get( 'cart_totals' );
@@ -482,7 +483,6 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 			$order_id   = $order->get_id();
 			$trans_code = $response_data['MerchantFree1'];
 			$order->update_meta_data( '_spfwc_trans_code', $trans_code );
-			$order->save();
 
 			$response_data['PayLimit'] = $params['param_list']['PayLimit'];
 			$response_data['Amount']   = $params['param_list']['Amount'];
@@ -530,7 +530,6 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 			return;
 		}
 
-		$order_id           = $order->get_id();
 		$url                = $order->get_meta( '_spfwc_cvs_url', true );
 		$paylimit           = $order->get_meta( '_spfwc_cvs_paylimit', true );
 		$paylimit_formatted = ( $paylimit ) ? spfwc_get_formatted_date( $paylimit ) : $paylimit;
@@ -560,7 +559,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 				</td></tr>
 			</table>';
 		}
-		echo apply_filters( 'spfwc_email_payment_detail_cvs', $payment_detail, $order, $plain_text );
+		echo apply_filters( 'spfwc_email_payment_detail_cvs', $payment_detail, $order, $plain_text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	/**
@@ -570,6 +569,7 @@ class WC_Gateway_SonyPayment_light_CVS extends WC_Payment_Gateway {
 	 * @return string $amount Fee amount.
 	 */
 	public function get_settlement_fee( $amount ) {
+
 		$fee                 = 0;
 		$cvs_settlement_fees = get_option( 'spfwc_cvs_settlement_fees', array() );
 		foreach ( $cvs_settlement_fees as $fees ) {

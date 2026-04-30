@@ -34,6 +34,7 @@ class SPFWC_Payment_Request {
 	 * Initialize hooks.
 	 */
 	public function init() {
+
 		add_action( 'wp_enqueue_scripts', array( $this, 'payment_scripts' ) );
 		add_action( 'wc_ajax_spfwc_get_card_member', array( $this, 'ajax_get_card_member' ) );
 	}
@@ -68,6 +69,7 @@ class SPFWC_Payment_Request {
 	 * Get card member info.
 	 */
 	public function ajax_get_card_member() {
+
 		check_ajax_referer( 'spfwc-get_card_member', 'security' );
 
 		$data        = array();

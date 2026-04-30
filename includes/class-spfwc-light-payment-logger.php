@@ -21,6 +21,7 @@ class SPFWC_Payment_Logger {
 	 * Constructor.
 	 */
 	public function __construct() {
+
 		add_action( 'woocommerce_delete_order_item', array( $this, 'clear_log' ) );
 		add_action( 'woocommerce_deleted_order_items', array( $this, 'clear_log' ) );
 	}
@@ -60,7 +61,7 @@ class SPFWC_Payment_Logger {
 			$order_id,
 			$payment_type
 		);
-		$res   = $wpdb->query( $query );
+		$res   = $wpdb->query( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	/**
@@ -78,7 +79,7 @@ class SPFWC_Payment_Logger {
 			$order_id,
 			$trans_code
 		);
-		$log_data = $wpdb->get_results( $query, ARRAY_A );
+		$log_data = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		return $log_data;
 	}
 
@@ -143,7 +144,7 @@ class SPFWC_Payment_Logger {
 			$order_id,
 			$trans_code
 		);
-		$first_log = $wpdb->get_row( $query, ARRAY_A );
+		$first_log = $wpdb->get_row( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		return $first_log;
 	}
 
@@ -162,7 +163,7 @@ class SPFWC_Payment_Logger {
 			$order_id,
 			$trans_code
 		);
-		$log_data = $wpdb->get_row( $query, ARRAY_A );
+		$log_data = $wpdb->get_row( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		if ( $log_data ) {
 			$response  = json_decode( $log_data['response'], true );
 			$operateid = ( isset( $response['OperateId'] ) ) ? $response['OperateId'] : '';
@@ -201,7 +202,7 @@ class SPFWC_Payment_Logger {
 			json_encode( $log ),
 			'post'
 		);
-		$res   = $wpdb->query( $query );
+		$res   = $wpdb->query( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	/**
@@ -219,7 +220,7 @@ class SPFWC_Payment_Logger {
 			$trans_code,
 			'post'
 		);
-		$log   = $wpdb->get_var( $query );
+		$log   = $wpdb->get_var( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		return json_decode( $log, true );
 	}
 
@@ -253,7 +254,7 @@ class SPFWC_Payment_Logger {
 			json_encode( $log ),
 			'notice'
 		);
-		$res   = $wpdb->query( $query );
+		$res   = $wpdb->query( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	/**
@@ -271,7 +272,7 @@ class SPFWC_Payment_Logger {
 			$trans_code,
 			'notice'
 		);
-		$log   = $wpdb->get_var( $query );
+		$log   = $wpdb->get_var( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		return json_decode( $log, true );
 	}
 
