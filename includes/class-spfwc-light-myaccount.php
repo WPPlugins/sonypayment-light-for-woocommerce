@@ -150,8 +150,14 @@ class SPFWC_MyAccount {
 				if ( isset( $_POST['SecureResultCode'] ) && isset( $_POST['ResponseCd'] ) && 'OK' === $_POST['ResponseCd'] ) {
 					$member = new SPFWC_Card_Member( $customer_id );
 					// Search of card member.
-					$response_member = $member->search_card_member( $param_list );
-					if ( 'OK' !== $response_member['ResponseCd'] ) {
+					$response_member = $member->search_card_member();
+					if ( 'OK' === $response_member['ResponseCd'] ) {
+						if ( isset( $_POST['spfwc_is_cardmember'] ) && '0' === $_POST['spfwc_is_cardmember'] ) {
+							wc_add_notice( __( 'Card member saved successfully.', 'sonypayment-light-for-woocommerce' ) );
+						} else {
+							wc_add_notice( __( 'Card member updated successfully.', 'sonypayment-light-for-woocommerce' ) );
+						}
+					} else {
 						delete_user_meta( $customer_id, '_spfwc_member_id' );
 						delete_user_meta( $customer_id, '_spfwc_member_pass' );
 					}
@@ -222,16 +228,16 @@ class SPFWC_MyAccount {
 						}
 
 						$post_data = wp_unslash( $_POST );
-						SPFWC_Payment_Logger::add_post_log( $post_data, $param_list['MerchantFree1'] );
-						$customer = get_user_by( 'id', absint( $customer_id ) );
-
-						$member = new SPFWC_Card_Member( $customer_id );
+						$customer  = get_user_by( 'id', absint( $customer_id ) );
+						$member    = new SPFWC_Card_Member( $customer_id );
 						if ( $member->is_card_member() ) {
+							$post_data['spfwc_is_cardmember'] = '1';
 							// Update card member.
 							$param_list['OperateId'] = '4MemChg';
 							$param_list['KaiinId']   = $member->get_member_id();
 							$param_list['KaiinPass'] = $member->get_member_pass();
 						} else {
+							$post_data['spfwc_is_cardmember'] = '0';
 							// Register card member.
 							$member_id               = $member->make_member_id( $customer_id );
 							$member_pass             = $member->make_member_pass();
@@ -241,6 +247,7 @@ class SPFWC_MyAccount {
 							$member->set_member_id( $member_id );
 							$member->set_member_pass( $member_pass );
 						}
+						SPFWC_Payment_Logger::add_post_log( $post_data, $param_list['MerchantFree1'] );
 
 						// Redirect to 3D Secure Authentication page.
 						$param_list['ProcNo']          = spfwc_get_transaction_code( 7 );

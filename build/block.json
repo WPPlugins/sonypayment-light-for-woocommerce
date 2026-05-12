@@ -2,10 +2,9 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "sonypayment-light-for-woocommerce/checkout",
-  "version": "0.1.0",
-  "title": "Sony Payment Services light for WooCommerce",
+  "title": "e-SCOTT Smart light for WooCommerce",
   "category": "woocommerce",
-  "description": "Example block scaffolded with Create Block tool.",
+  "description": "Payment block for e-SCOTT Smart light for WooCommerce.",
   "example": {},
   "supports": {
     "html": false,

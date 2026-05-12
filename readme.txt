@@ -4,11 +4,11 @@ Tags: credit card, payment, woocommerce, e-scott
 Requires at least: 5.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.7
+Stable tag: 2.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-e-SCOTT Smart light for WooCommerce plugin allows you to accept Credit Cards, Convenience Stores, Pay-easy, E-money Payments via e-SCOTT Smart system Powered by SP.LINKS.
+Accept online payments for WooCommerce via e-SCOTT Smart. Powered by SP.LINKS.
 
 == Description ==
 
@@ -87,6 +87,9 @@ Please apply for "Payment result notification URL" to SP.LINKS.
 If you have already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 2.0.8 - 2026-05-12 =
+* Fix - Fixed the bug that the card member registration/update completion message was not displayed on the my account page when using 3D Secure.
 
 = 2.0.7 - 2026-04-30 =
 * Fix - Fixed the bug that error logs were not saved when a payment error occurred with online payment collection agency transactions.
