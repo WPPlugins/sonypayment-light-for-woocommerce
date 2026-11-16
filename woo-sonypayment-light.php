@@ -5,9 +5,9 @@
  * Description: When using e-SCOTT Smart, the payment of credit card, convenience store, bank ATM, online banking will be available.
  * Author: Welcart Inc.
  * Author URI: https://www.welcart.com/
- * Version: 2.0.8
+ * Version: 2.0.9
  * WC requires at least: 3.0
- * WC tested up to: 10.7
+ * WC tested up to: 11.3
  * License: GNU General Public License v2.0
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: sonypayment-light-for-woocommerce
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SPFWC_LIGHT_VERSION', '2.0.8.2605121' );
+define( 'SPFWC_LIGHT_VERSION', '2.0.9.2611161' );
 define( 'SPFWC_LIGHT_PLUGIN_FILE', __FILE__ );
 define( 'SPFWC_LIGHT_PLUGIN_DIR', untrailingslashit( __DIR__ ) );
 define( 'SPFWC_LIGHT_PLUGIN_URL', untrailingslashit( plugin_dir_url( __FILE__ ) ) );

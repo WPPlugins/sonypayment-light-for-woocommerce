@@ -413,9 +413,9 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			<input id="' . esc_attr( $this->id ) . '-card-number" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
 		</p>';
 		$default_fields['card-expmm-field']  = '<p class="form-row form-row-wide">
-			<label>' . esc_html__( 'Expiry (MM/YY)', 'sonypayment-light-for-woocommerce' ) . ' <span class="required">*</span></label>
+			<label id="' . esc_attr( $this->id ) . '-card-exp-label" for="' . esc_attr( $this->id ) . '-card-expmm">' . esc_html__( 'Expiry (MM/YY)', 'sonypayment-light-for-woocommerce' ) . ' <span class="required">*</span></label>
 			<input id="' . esc_attr( $this->id ) . '-card-expmm" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="' . esc_attr__( 'MM', 'sonypayment-light-for-woocommerce' ) . '" />&nbsp;/&nbsp;
-			<input id="' . esc_attr( $this->id ) . '-card-expyy" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="' . esc_attr__( 'YY', 'sonypayment-light-for-woocommerce' ) . '" />
+			<input id="' . esc_attr( $this->id ) . '-card-expyy" aria-labelledby="' . esc_attr( $this->id ) . '-card-exp-label" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="' . esc_attr__( 'YY', 'sonypayment-light-for-woocommerce' ) . '" />
 		</p>';
 		if ( $this->seccd ) {
 			$default_fields['card-seccd-field'] = '<p class="form-row form-row-wide">
@@ -427,11 +427,23 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			<label for="' . esc_attr( $this->id ) . '-card-name">' . esc_html__( 'Card name', 'sonypayment-light-for-woocommerce' ) . ' <span class="required">*</span></label>
 			<input id="' . esc_attr( $this->id ) . '-card-name" class="input-text" inputmode="text" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="text" placeholder="TARO&nbsp;YAMADA" />
 		</p>';
-		$howtopay                          = apply_filters( 'spfwc_display_howtopay_select', $this->howtopay );
+
+		$is_card_member  = false;
+		$response_member = array();
+		if ( is_user_logged_in() && $this->cardmember ) {
+			$customer_id    = get_current_user_id();
+			$member         = new SPFWC_Card_Member( $customer_id );
+			$is_card_member = $member->is_card_member();
+			if ( $is_card_member ) {
+				$response_member = $member->search_card_member();
+			}
+		}
+		$saved_cardno = ( isset( $response_member['ResponseCd'] ) && 'OK' === $response_member['ResponseCd'] && isset( $response_member['CardNo'] ) ) ? $response_member['CardNo'] : '';
+		$howtopay     = apply_filters( 'spfwc_display_howtopay_select', $this->howtopay );
 		if ( '1' !== $howtopay ) {
-			$paytype_select_field                  = $this->paytype_select_field();
+			$paytype_select_field                  = $this->paytype_select_field( '', $saved_cardno );
 			$default_fields['card-howtopay-field'] = '<p class="form-row form-row-wide">
-				<label for="' . esc_attr( $this->id ) . '-card-howtopay">' . esc_html__( 'The number of installments', 'sonypayment-light-for-woocommerce' ) . ' <span class="required">*</span></label>
+				<label id="' . esc_attr( $this->id ) . '-card-howtopay-label" for="' . esc_attr( $this->id ) . '-card-paytype-' . esc_attr( $this->get_active_paytype( $saved_cardno ) ) . '">' . esc_html__( 'The number of installments', 'sonypayment-light-for-woocommerce' ) . ' <span class="required">*</span></label>
 				<span>' . $paytype_select_field . '</span>
 			</p>';
 		}
@@ -441,18 +453,15 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 		<?php do_action( 'woocommerce_credit_card_form_start', $this->id ); ?>
 		<?php
 		if ( is_user_logged_in() && $this->cardmember ) :
-			$customer_id = get_current_user_id();
-			$member      = new SPFWC_Card_Member( $customer_id );
-			if ( $member->is_card_member() ) :
-				$response_member = $member->search_card_member();
-				$cardlast4       = ( 'OK' === $response_member['ResponseCd'] && isset( $response_member['CardNo'] ) ) ? substr( $response_member['CardNo'], -4 ) : '****';
+			if ( $is_card_member ) :
+				$cardlast4 = ( 'OK' === $response_member['ResponseCd'] && isset( $response_member['CardNo'] ) ) ? substr( $response_member['CardNo'], -4 ) : '****';
 				?>
 			<p class="form-row form-row-wide">
-				<input id="<?php echo esc_attr( $this->id ); ?>-card-member-option-saved" name="<?php echo esc_attr( $this->id ); ?>_card_member_option" type="radio" class="input-radio" value="saved" />
+				<input id="<?php echo esc_attr( $this->id ); ?>-card-member-option-saved" name="<?php echo esc_attr( $this->id ); ?>_card_member_option" type="radio" class="input-radio" value="saved" data-cardfirst="<?php echo esc_attr( substr( $saved_cardno, 0, 2 ) ); ?>"<?php checked( 'OK' === $response_member['ResponseCd'] ); ?> />
 				<label for="<?php echo esc_attr( $this->id ); ?>-card-member-option-saved" style="display:inline;"><?php esc_html_e( 'Using the saved credit card.', 'sonypayment-light-for-woocommerce' ); ?></label>
 			</p>
 			<p class="form-row form-row-wide">
-				<label for="<?php echo esc_attr( $this->id ); ?>-card-member-cardlast4" style="display:inline;"><?php esc_html_e( 'Last 4 digits of the saved card number: ', 'sonypayment-light-for-woocommerce' ); ?></label>
+				<span style="display:inline;"><?php esc_html_e( 'Last 4 digits of the saved card number: ', 'sonypayment-light-for-woocommerce' ); ?></span>
 				<span id="<?php echo esc_attr( $this->id ); ?>-card-member-cardlast4"><?php echo esc_html( $cardlast4 ); ?></span>
 			</p>
 				<?php
@@ -534,7 +543,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 		if ( $this->three_d_secure ) {
 			echo '<div id="sonypayment-consent-message">
-				<textarea class="sonypayment_agreement_message" rows="5" readonly>' . wp_kses_post( spfwc_consent_message() ) . '</textarea>
+				<textarea id="sonypayment-agreement-message" class="sonypayment_agreement_message" rows="5" readonly aria-label="' . esc_attr__( 'Handling of personal information', 'sonypayment-light-for-woocommerce' ) . '">' . wp_kses_post( spfwc_consent_message() ) . '</textarea>
 				<p class="sonypayment-consent-area">
 					<input type="checkbox" id="sonypayment_agree" value="agree" /><label for="sonypayment_agree">' . esc_html__( 'I agree to the handling of personal information', 'sonypayment-light-for-woocommerce' ) . '</label>
 				</p>
@@ -543,19 +552,54 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 	}
 
 	/**
+	 * Returns the key of the installments field to display first.
+	 *
+	 * @since 2.0.9
+	 *
+	 * @param string $cardno Card number.
+	 * @return string 'default', '4535', '37' or '36'.
+	 */
+	public function get_active_paytype( $cardno = '' ) {
+
+		$first_c  = substr( $cardno, 0, 1 );
+		$first_cc = substr( $cardno, 0, 2 );
+		if ( '4' === $first_c || '5' === $first_c || '35' === $first_cc ) {
+			$active = '4535';
+		} elseif ( '36' === $first_cc ) {
+			$active = '36';
+		} elseif ( '37' === $first_cc ) {
+			$active = '37';
+		} else {
+			$active = 'default';
+		}
+		return $active;
+	}
+
+	/**
 	 * Selection of installments field.
 	 *
 	 * @param string $paytype Number of payments.
+	 * @param string $cardno  Card number used to select the initial installments field.
 	 */
-	public function paytype_select_field( $paytype = '' ) {
+	public function paytype_select_field( $paytype = '', $cardno = '' ) {
+
+		$active                 = $this->get_active_paytype( $cardno );
+		$hidden_attr            = ' style="display:none;" disabled="disabled"';
+		$select_attr            = array(
+			'default' => $hidden_attr,
+			'4535'    => $hidden_attr,
+			'37'      => $hidden_attr,
+			'36'      => $hidden_attr,
+		);
+		$select_attr[ $active ] = '';
 
 		$field  = '<input type="hidden" name="' . esc_attr( $this->id ) . '_card_paytype" value="01" />';
 		$field .= '
-			<select id="' . esc_attr( $this->id ) . '-card-paytype-default" name="' . esc_attr( $this->id ) . '_card_paytype" >
+			<select id="' . esc_attr( $this->id ) . '-card-paytype-default" aria-labelledby="' . esc_attr( $this->id ) . '-card-howtopay-label" name="' . esc_attr( $this->id ) . '_card_paytype"' . $select_attr['default'] . ' >
 				<option value="01"' . ( ( '01' == $paytype ) ? ' selected="selected"' : ' ' ) . '>' . esc_html__( 'Lump-sum payment', 'sonypayment-light-for-woocommerce' ) . '</option>
 			</select>';
 		$field .= '
-			<select id="' . esc_attr( $this->id ) . '-card-paytype-4535" name="' . esc_attr( $this->id ) . '_card_paytype" style="display:none;" disabled="disabled" >
+			<select id="' . esc_attr( $this->id ) . '-card-paytype-4535" aria-labelledby="' . esc_attr( $this->id ) . '-card-howtopay-label" name="' . esc_attr( $this->id ) . '_card_paytype"' . $select_attr['4535'] . ' >
 				<option value="01"' . ( ( '01' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Lump-sum payment', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="02"' . ( ( '02' == $paytype ) ? ' selected="selected"' : '' ) . '>2' . esc_html__( '-installments', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="03"' . ( ( '03' == $paytype ) ? ' selected="selected"' : '' ) . '>3' . esc_html__( '-installments', 'sonypayment-light-for-woocommerce' ) . '</option>
@@ -575,7 +619,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 		$field .= '
 			</select>';
 		$field .= '
-			<select id="' . esc_attr( $this->id ) . '-card-paytype-37" name="' . esc_attr( $this->id ) . '_card_paytype" style="display:none;" disabled="disabled" >
+			<select id="' . esc_attr( $this->id ) . '-card-paytype-37" aria-labelledby="' . esc_attr( $this->id ) . '-card-howtopay-label" name="' . esc_attr( $this->id ) . '_card_paytype"' . $select_attr['37'] . ' >
 				<option value="01"' . ( ( '01' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Lump-sum payment', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="03"' . ( ( '03' == $paytype ) ? ' selected="selected"' : '' ) . '>3' . esc_html__( '-installments', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="05"' . ( ( '05' == $paytype ) ? ' selected="selected"' : '' ) . '>5' . esc_html__( '-installments', 'sonypayment-light-for-woocommerce' ) . '</option>
@@ -593,7 +637,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 		$field .= '
 			</select>';
 		$field .= '
-			<select id="' . esc_attr( $this->id ) . '-card-paytype-36" name="' . esc_attr( $this->id ) . '_card_paytype" style="display:none;" disabled="disabled" >
+			<select id="' . esc_attr( $this->id ) . '-card-paytype-36" aria-labelledby="' . esc_attr( $this->id ) . '-card-howtopay-label" name="' . esc_attr( $this->id ) . '_card_paytype"' . $select_attr['36'] . ' >
 				<option value="01"' . ( ( '01' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Lump-sum payment', 'sonypayment-light-for-woocommerce' ) . '</option>
 				<option value="88"' . ( ( '88' == $paytype ) ? ' selected="selected"' : '' ) . '>' . esc_html__( 'Revolving payment', 'sonypayment-light-for-woocommerce' ) . '</option>';
 		if ( 3 === (int) $this->howtopay ) {
@@ -684,6 +728,14 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			$token = ( isset( $_POST['sonypayment_token_code'] ) ) ? trim( wp_unslash( $_POST['sonypayment_token_code'] ) ) : '';
 
 			if ( $this->three_d_secure && isset( $_POST['done3d'] ) ) {
+				// Restore 3D Secure result keys lowercased by the Store API on the block checkout.
+				$keys_3d = array( 'EncodeXId3D', 'MessageVersionNo3D', 'TransactionStatus3D', 'CAVVAlgorithm3D', 'ECI3D', 'CAVV3D', 'SecureResultCode', 'DSTransactionId', 'ThreeDSServerTransactionId' );
+				foreach ( $keys_3d as $key_3d ) {
+					$key_3d_lower = strtolower( $key_3d );
+					if ( ! isset( $_POST[ $key_3d ] ) && isset( $_POST[ $key_3d_lower ] ) ) {
+						$_POST[ $key_3d ] = $_POST[ $key_3d_lower ];
+					}
+				}
 				$param_list['Token'] = $token;
 				if ( isset( $_POST['EncodeXId3D'] ) ) {
 					$param_list['EncodeXId3D'] = sanitize_text_field( wp_unslash( $_POST['EncodeXId3D'] ) );
@@ -835,11 +887,17 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				$customer_id = get_current_user_id();
 				$member      = new SPFWC_Card_Member( $customer_id );
 
+				// Set the 3D Secure authentication result only in the settlement request.
+				$member_param_list = array_diff_key(
+					$param_list,
+					array_flip( array( 'EncodeXId3D', 'MessageVersionNo3D', 'TransactionStatus3D', 'CAVVAlgorithm3D', 'ECI3D', 'CAVV3D', 'SecureResultCode', 'DSTransactionId', 'ThreeDSServerTransactionId' ) )
+				);
+
 				// Card member pay with saved card.
 				if ( isset( $_POST['sonypayment-light_card_member_option'] ) && 'saved' === wp_unslash( $_POST['sonypayment-light_card_member_option'] ) ) {
 					if ( ! isset( $param_list['KaiinId'] ) && ! isset( $param_list['KaiinPass'] ) ) {
 						// Search of card member.
-						$response_member = $member->search_card_member( $param_list );
+						$response_member = $member->search_card_member( $member_param_list );
 						if ( 'OK' !== $response_member['ResponseCd'] ) {
 							$responsecd = explode( '|', $response_member['ResponseCd'] );
 							foreach ( (array) $responsecd as $cd ) {
@@ -858,7 +916,7 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					$card_member = apply_filters( 'spfwc_save_cardmember', $card_member, $order, $customer_id );
 					if ( 'add' === $card_member ) {
 						// Register of card member.
-						$response_member = $member->create_card_member( $param_list );
+						$response_member = $member->create_card_member( $member_param_list );
 						if ( 'OK' !== $response_member['ResponseCd'] ) {
 							$responsecd = explode( '|', $response_member['ResponseCd'] );
 							foreach ( (array) $responsecd as $cd ) {
@@ -875,10 +933,10 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 						}
 					} elseif ( 'change' === $card_member ) {
 						// Search of card member.
-						$response_member = $member->search_card_member( $param_list );
+						$response_member = $member->search_card_member( $member_param_list );
 						if ( 'OK' === $response_member['ResponseCd'] ) {
 							// Update of card member.
-							$response_member = $member->update_card_member( $param_list );
+							$response_member = $member->update_card_member( $member_param_list );
 							if ( 'OK' !== $response_member['ResponseCd'] ) {
 								$responsecd = explode( '|', $response_member['ResponseCd'] );
 								foreach ( (array) $responsecd as $cd ) {
@@ -925,6 +983,10 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				if ( isset( $_POST['SecureResultCode'] ) ) {
 					$response_data['SecureResultCode'] = wp_unslash( $_POST['SecureResultCode'] );
 					$response_data['Agreement']        = '1';
+				}
+				// Keep the number of installments, because the response of the API type does not contain it.
+				if ( ! isset( $response_data['PayType'] ) ) {
+					$response_data['PayType'] = $paytype;
 				}
 				do_action( 'spfwc_process_payment', $response_data, $order );
 				$this->process_response( $response_data, $order );

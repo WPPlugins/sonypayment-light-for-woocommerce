@@ -190,7 +190,7 @@ class SPFWC_Admin_Order {
 			if ( 'sonypayment-light' === $payment_method && isset( $response['Agreement'] ) ) {
 				$latest .= '<tr><th>' . esc_html__( 'Handling of personal information', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html__( 'Agreed', 'sonypayment-light-for-woocommerce' ) . '</td></tr>';
 			}
-			if ( 'sonypayment-light' === $payment_method && isset( $response['PayType'] ) && '01' !== $response['PayType'] ) {
+			if ( 'sonypayment-light' === $payment_method && isset( $response['PayType'] ) ) {
 				$latest .= '<tr><th>' . esc_html__( 'The number of installments', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( spfwc_get_paytype( $response['PayType'] ) ) . '</td></tr>';
 			} elseif ( 'sonypayment-light_cvs' === $payment_method && ! isset( $response['NyukinDate'] ) && isset( $response['PayLimit'] ) ) {
 				$latest .= '<tr><th>' . esc_html__( 'Payment deadline', 'sonypayment-light-for-woocommerce' ) . ':</th><td>' . esc_html( spfwc_get_formatted_date( substr( $response['PayLimit'], 0, 8 ), false ) ) . '</td></tr>';

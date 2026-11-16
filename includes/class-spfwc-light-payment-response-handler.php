@@ -24,6 +24,106 @@ class SPFWC_Payment_Response_Handler {
 
 		add_action( 'woocommerce_api_wc_sonypayment', array( $this, 'response_handler' ) );
 		add_action( 'woocommerce_api_wc_sonypayment-light_transfer', array( $this, 'block_process_payment_transfer' ) );
+		add_action( 'template_redirect', array( $this, 'checkout_notice' ) );
+	}
+
+	/**
+	 * The error notice saved on returning from 3D Secure authentication.
+	 *
+	 * @var string|null
+	 */
+	private static $checkout_notice = null;
+
+	/**
+	 * Get the error notice saved on returning from 3D Secure authentication.
+	 *
+	 * The log is read only once and cached, because the block checkout reads the
+	 * message when the payment method data is built, after 'template_redirect'.
+	 *
+	 * @return string Empty string when there is no notice.
+	 * @since 2.0.9
+	 */
+	public static function get_checkout_notice() {
+
+		if ( null !== self::$checkout_notice ) {
+			return self::$checkout_notice;
+		}
+
+		self::$checkout_notice = '';
+
+		if ( isset( $_GET['transaction_code'] ) ) {
+			$trans_code = sanitize_text_field( wp_unslash( $_GET['transaction_code'] ) );
+			$notice     = SPFWC_Payment_Logger::get_notice_log( $trans_code );
+			if ( $notice ) {
+				self::$checkout_notice = $notice;
+				SPFWC_Payment_Logger::clear_notice_log( $trans_code );
+			}
+		}
+
+		return self::$checkout_notice;
+	}
+
+	/**
+	 * Whether the checkout page is built with the checkout block.
+	 *
+	 * @return bool
+	 * @since 2.0.9
+	 */
+	private function is_block_checkout() {
+
+		if ( ! class_exists( 'WC_Blocks_Utils' ) ) {
+			return false;
+		}
+
+		// has_block() treats a string as the content itself, so the page ID must be an integer.
+		return WC_Blocks_Utils::has_block_in_page( (int) get_option( 'woocommerce_checkout_page_id' ), 'woocommerce/checkout' );
+	}
+
+	/**
+	 * Display the error notice saved on returning from 3D Secure authentication.
+	 *
+	 * @since 2.0.9
+	 */
+	public function checkout_notice() {
+
+		if ( ! is_checkout() ) {
+			return;
+		}
+
+		// The block checkout does not render notices added by wc_add_notice().
+		// There the message is passed to the script in SPFWC_Blocks_Support instead.
+		if ( $this->is_block_checkout() ) {
+			return;
+		}
+
+		$notice = self::get_checkout_notice();
+		if ( '' !== $notice ) {
+			wc_add_notice( $notice, 'error' );
+		}
+	}
+
+	/**
+	 * Redirect with an error notice.
+	 *
+	 * The response from the 3D Secure authentication page is a cross site request,
+	 * so the session cookie is not sent and WooCommerce discards the notice added by
+	 * wc_add_notice(). Pass the message through the log table instead.
+	 *
+	 * @param string $message Error message.
+	 * @param string $trans_code Transaction code.
+	 * @param string $redirect_url Redirect URL.
+	 * @since 2.0.9
+	 */
+	private function redirect_with_notice( $message, $trans_code, $redirect_url ) {
+
+		if ( ! empty( $trans_code ) ) {
+			SPFWC_Payment_Logger::add_notice_log( $message, $trans_code );
+			$redirect_url = add_query_arg( 'transaction_code', $trans_code, $redirect_url );
+		} else {
+			wc_add_notice( $message, 'error' );
+		}
+		wp_safe_redirect( $redirect_url );
+		exit;
 	}
 
 	/**
@@ -114,9 +214,8 @@ class SPFWC_Payment_Response_Handler {
 							}
 							SPFWC_Logger::add_log( '[3Secure] Error: ' . print_r( $response_data, true ) );
 							$localized_message = __( '3D Secure authentication failed.', 'sonypayment-light-for-woocommerce' );
-							wc_add_notice( $localized_message, 'error' );
-							wp_safe_redirect( wc_get_checkout_url() );
-							exit;
+							$trans_code        = ( isset( $response_data['MerchantFree1'] ) ) ? $response_data['MerchantFree1'] : '';
+							$this->redirect_with_notice( $localized_message, $trans_code, wc_get_checkout_url() );
 						}
 
 						$post3d = SPFWC_Payment_Logger::get_post_log( $response_data['MerchantFree1'] );
@@ -180,9 +279,15 @@ class SPFWC_Payment_Response_Handler {
 											wp_safe_redirect( $result['redirect'] );
 											exit;
 										} else {
-											wc_add_notice( __( 'Payment processing failed. Please retry.', 'sonypayment-light-for-woocommerce' ), 'error' );
-											wp_safe_redirect( wc_get_checkout_url() );
-											exit;
+											// Take over the notice added by process_payment().
+											$localized_message = __( 'Payment processing failed. Please retry.', 'sonypayment-light-for-woocommerce' );
+											$notices           = wc_get_notices( 'error' );
+											if ( ! empty( $notices ) ) {
+												$notice            = end( $notices );
+												$localized_message = ( is_array( $notice ) && isset( $notice['notice'] ) ) ? $notice['notice'] : $notice;
+											}
+											wc_clear_notices();
+											$this->redirect_with_notice( $localized_message, $response_data['MerchantFree1'], wc_get_checkout_url() );
 										}
 									}
 								}
@@ -246,8 +351,8 @@ class SPFWC_Payment_Response_Handler {
 						else :
 							SPFWC_Logger::add_log( '[3Secure] Error: ' . print_r( $response_data, true ) );
 							$localized_message = __( 'Failed to return from 3D Secure authentication.', 'sonypayment-light-for-woocommerce' );
-							wc_add_notice( $localized_message, 'error' );
-							wp_safe_redirect( wc_get_checkout_url() );
+							$trans_code        = ( isset( $response_data['MerchantFree1'] ) ) ? $response_data['MerchantFree1'] : '';
+							$this->redirect_with_notice( $localized_message, $trans_code, wc_get_checkout_url() );
 						endif;
 						exit;
 

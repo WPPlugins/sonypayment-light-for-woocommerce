@@ -11,6 +11,14 @@ jQuery( document ).ready( function($) {
 			$( document ).on( 'change', '#sonypayment-light-card-number', function() {
 				spfwc_request.changePayType( $( this ).val() );
 			});
+
+			$( document ).on( 'change', 'input[name="sonypayment-light_card_member_option"]', function() {
+				if ( 'saved' === $( this ).val() ) {
+					spfwc_request.changePayType( String( $( this ).data( 'cardfirst' ) || '' ) );
+				} else if ( '' === $( '#sonypayment-light-card-number' ).val() ) {
+					spfwc_request.changePayType( '' );
+				}
+			});
 		},
 
 		getAjaxURL: function( endpoint ) {
@@ -56,21 +64,25 @@ jQuery( document ).ready( function($) {
 				$( '#sonypayment-light-card-paytype-4535' ).prop( 'disabled', false ).css( 'display', 'inline' );
 				$( '#sonypayment-light-card-paytype-37' ).prop( 'disabled', true ).css( 'display', 'none' );
 				$( '#sonypayment-light-card-paytype-36' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-light-card-howtopay-label' ).attr( 'for', 'sonypayment-light-card-paytype-4535' );
 			} else if ( '3' == first_c && '6' == second_c ) {
 				$( '#sonypayment-light-card-paytype-default' ).prop( 'disabled', true ).css( 'display', 'none' );
 				$( '#sonypayment-light-card-paytype-4535' ).prop( 'disabled', true ).css( 'display', 'none' );
 				$( '#sonypayment-light-card-paytype-37' ).prop( 'disabled', true ).css( 'display', 'none' );
 				$( '#sonypayment-light-card-paytype-36' ).prop( 'disabled', false ).css( 'display', 'inline' );
+				$( '#sonypayment-light-card-howtopay-label' ).attr( 'for', 'sonypayment-light-card-paytype-36' );
 			} else if ( '3' == first_c && '7' == second_c ) {
 				$( '#sonypayment-light-card-paytype-default' ).prop( 'disabled', true ).css( 'display', 'none' );
 				$( '#sonypayment-light-card-paytype-4535' ).prop( 'disabled', true ).css( 'display', 'none' );
 				$( '#sonypayment-light-card-paytype-37' ).prop( 'disabled', false ).css( 'display', 'inline' );
 				$( '#sonypayment-light-card-paytype-36' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-light-card-howtopay-label' ).attr( 'for', 'sonypayment-light-card-paytype-37' );
 			} else {
 				$( '#sonypayment-light-card-paytype-default' ).prop( 'disabled', false ).css( 'display', 'inline' );
 				$( '#sonypayment-light-card-paytype-4535' ).prop( 'disabled', true ).css( 'display', 'none' );
 				$( '#sonypayment-light-card-paytype-37' ).prop( 'disabled', true ).css( 'display', 'none' );
 				$( '#sonypayment-light-card-paytype-36' ).prop( 'disabled', true ).css( 'display', 'none' );
+				$( '#sonypayment-light-card-howtopay-label' ).attr( 'for', 'sonypayment-light-card-paytype-default' );
 			}
 		}
 	};

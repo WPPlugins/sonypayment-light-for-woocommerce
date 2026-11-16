@@ -105,7 +105,12 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 		$form_html           = '';
 		$three_d_secure_html = '';
 		$response_data_3d    = array();
+		$card_error_message  = '';
 		if ( is_page( $checkout_page_id ) ) {
+			// The block checkout does not render notices added by wc_add_notice(),
+			// so the error message is passed to the script and displayed there.
+			$card_error_message = SPFWC_Payment_Response_Handler::get_checkout_notice();
+
 			ob_start();
 			$this->gateway->elements_form();
 			$display_save_payment_method = is_checkout() && $this->gateway->cardmember;
@@ -153,6 +158,7 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 			'three_d_secure'      => 'yes' === $this->get_setting( 'three_d_secure', 'yes' ),
 			'three_d_secure_html' => $three_d_secure_html,
 			'response_data_3d'    => $response_data_3d,
+			'card_error_message'  => $card_error_message,
 		);
 
 		return $data;

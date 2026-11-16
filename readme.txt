@@ -2,9 +2,9 @@
 Contributors: uscnanbu, sonypaymentservices
 Tags: credit card, payment, woocommerce, e-scott
 Requires at least: 5.6
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,14 @@ Please apply for "Payment result notification URL" to SP.LINKS.
 If you have already applied for it, please confirm that there are no mistakes.
 
 == Changelog ==
+
+= 2.0.9 - 2026-11-16 =
+* Fix - Fixed the bug that card information could not be registered or updated on the block-based checkout page.
+* Fix - Fixed the bug that installment payments could not be selected when paying with a saved card on the block-based checkout page.
+* Fix - Fixed the bug that the error message was not displayed when 3D Secure authentication failed.
+* Fix - Fixed the bug that the labels of the credit card input form were not correctly associated with the input fields.
+* Update - Changed to set the 3D Secure authentication result only in the settlement request.
+* Update - Changed to display the number of installments in the payment information metabox for lump-sum payments as well.
 
 = 2.0.8 - 2026-05-12 =
 * Fix - Fixed the bug that the card member registration/update completion message was not displayed on the my account page when using 3D Secure.

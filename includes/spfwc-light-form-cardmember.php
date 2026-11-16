@@ -17,7 +17,7 @@ do_action( 'spfwc_before_edit_cardmember_form' );
 	<fieldset id="sonypayment-card-form" class="wc-payment-form" style="background:transparent;">
 		<?php if ( ! empty( $cardlast4 ) ) : ?>
 		<p class="form-row form-row-wide">
-			<label for="sonypayment-card-member-cardlast4" style="display:inline;"><?php esc_html_e( 'Last 4 digits of the saved card number: ', 'sonypayment-light-for-woocommerce' ); ?></label>
+			<span style="display:inline;"><?php esc_html_e( 'Last 4 digits of the saved card number: ', 'sonypayment-light-for-woocommerce' ); ?></span>
 			<span id="sonypayment-card-member-cardlast4"><?php echo esc_html( $cardlast4 ); ?></span>
 		</p>
 		<?php endif; ?>
@@ -26,9 +26,9 @@ do_action( 'spfwc_before_edit_cardmember_form' );
 			<input id="sonypayment-card-number" name="sonypayment_card_number" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
 		</p>
 		<p class="form-row form-row-wide">
-			<label><?php esc_html_e( 'Expiry (MM/YY)', 'sonypayment-light-for-woocommerce' ); ?> <span class="required">*</span></label>
+			<label id="sonypayment-card-exp-label" for="sonypayment-card-expmm"><?php esc_html_e( 'Expiry (MM/YY)', 'sonypayment-light-for-woocommerce' ); ?> <span class="required">*</span></label>
 			<input id="sonypayment-card-expmm" name="sonypayment_card_expmm" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="<?php esc_attr_e( 'MM', 'sonypayment-light-for-woocommerce' ); ?>" />&nbsp;/&nbsp;
-			<input id="sonypayment-card-expyy" name="sonypayment_card_expyy" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="<?php esc_attr_e( 'YY', 'sonypayment-light-for-woocommerce' ); ?>" />
+			<input id="sonypayment-card-expyy" aria-labelledby="sonypayment-card-exp-label" name="sonypayment_card_expyy" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="<?php esc_attr_e( 'YY', 'sonypayment-light-for-woocommerce' ); ?>" />
 		</p>
 		<?php if ( ! empty( $settings['seccd'] ) && 'yes' === $settings['seccd'] ) : ?>
 		<p class="form-row form-row-wide">
@@ -45,7 +45,7 @@ do_action( 'spfwc_before_edit_cardmember_form' );
 	<?php do_action( 'spfwc_edit_cardmember_form' ); ?>
 	<?php if ( $is_3d_secure ) : ?>
 	<fieldset id="sonypayment-consent-message">
-		<textarea class="sonypayment_agreement_message" rows="5" readonly><?php echo wp_kses_post( spfwc_consent_message() ); ?></textarea>
+		<textarea id="sonypayment-agreement-message" class="sonypayment_agreement_message" rows="5" readonly aria-label="<?php esc_attr_e( 'Handling of personal information', 'sonypayment-light-for-woocommerce' ); ?>"><?php echo wp_kses_post( spfwc_consent_message() ); ?></textarea>
 		<p class="sonypayment-consent-area">
 			<input type="checkbox" id="sonypayment_agree" value="agree" /><label for="sonypayment_agree"><span><?php esc_html_e( 'I agree to the handling of personal information', 'sonypayment-light-for-woocommerce' ); ?></span></label>
 		</p>
