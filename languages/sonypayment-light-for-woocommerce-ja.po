@@ -425,6 +425,9 @@ msgstr "支払い処理に失敗しました。再度お試しください。"
 msgid "Payment is completed."
 msgstr "お支払いが完了しました。"
 
+msgid "A payment notification was refused because it did not match the registered transaction. Please check the payment status on the e-SCOTT management screen."
+msgstr "入金通知を受け付けませんでした。申し込みの記録と一致しません。e-SCOTT の管理画面で入金の状況を確認してください。"
+
 msgid "Please wait a moment."
 msgstr "そのまましばらくお待ちください。"
 

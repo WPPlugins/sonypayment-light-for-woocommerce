@@ -22,8 +22,8 @@ class SPFWC_Payment_Logger {
 	 */
 	public function __construct() {
 
-		add_action( 'woocommerce_delete_order_item', array( $this, 'clear_log' ) );
 		add_action( 'woocommerce_deleted_order_items', array( $this, 'clear_log' ) );
+		add_action( 'woocommerce_cleanup_sessions', array( $this, 'clear_unused_log' ) );
 	}
 
 	/**
@@ -130,6 +130,64 @@ class SPFWC_Payment_Logger {
 	}
 
 	/**
+	 * Get the ProcessPass and the latest amount of the registered online storage agency transaction.
+	 *
+	 * @param  int    $order_id Order ID.
+	 * @param  string $trans_code Transaction code.
+	 * @return array Empty strings when the transaction is not registered.
+	 * @since 2.0.10
+	 */
+	public static function get_registered_cvs_data( $order_id, $trans_code ) {
+
+		$registered = array(
+			'ProcessPass' => '',
+			'Amount'      => '',
+		);
+
+		// The log is sorted from newest to oldest.
+		foreach ( (array) self::get_log( $order_id, $trans_code ) as $data ) {
+			if ( ! in_array( $data['operate_id'], array( '2Add', '2Chg' ), true ) ) {
+				continue;
+			}
+			$response = json_decode( $data['response'], true );
+			if ( ! isset( $response['ResponseCd'] ) || 'OK' !== $response['ResponseCd'] ) {
+				continue;
+			}
+			foreach ( array_keys( $registered ) as $key ) {
+				if ( '' === $registered[ $key ] && isset( $response[ $key ] ) ) {
+					$registered[ $key ] = (string) $response[ $key ];
+				}
+			}
+		}
+
+		return $registered;
+	}
+
+	/**
+	 * Whether the payment of the registered transaction has already been recorded.
+	 *
+	 * @param  int    $order_id Order ID.
+	 * @param  string $trans_code Transaction code.
+	 * @param  string $process_pass ProcessPass of the registered transaction.
+	 * @return bool
+	 * @since 2.0.10
+	 */
+	public static function has_paid_log( $order_id, $trans_code, $process_pass ) {
+
+		foreach ( (array) self::get_log( $order_id, $trans_code ) as $data ) {
+			if ( 'paid' !== $data['operate_id'] ) {
+				continue;
+			}
+			$response = json_decode( $data['response'], true );
+			if ( isset( $response['ProcessPass'] ) && $process_pass === $response['ProcessPass'] ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * The first response data.
 	 *
 	 * @param  int    $order_id Order ID.
@@ -194,6 +252,17 @@ class SPFWC_Payment_Logger {
 	public static function add_post_log( $log, $trans_code ) {
 		global $wpdb;
 
+		// These values are not used after returning to the store.
+		unset(
+			$log['sonypayment_card_number'],
+			$log['sonypayment_card_expmm'],
+			$log['sonypayment_card_expyy'],
+			$log['sonypayment_card_seccd'],
+			$log['sonypayment_card_name'],
+			$log['sonypayment_billing_name'],
+			$log['account_password']
+		);
+
 		$query = $wpdb->prepare(
 			"INSERT INTO {$wpdb->prefix}spfwc_log ( `timestamp`, `trans_code`, `operate_id`, `response`, `log_type` ) VALUES ( %s, %s, %s, %s, %s )",
 			current_time( 'mysql' ),
@@ -221,7 +290,7 @@ class SPFWC_Payment_Logger {
 			'post'
 		);
 		$log   = $wpdb->get_var( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		return json_decode( $log, true );
+		return ( null !== $log ) ? json_decode( $log, true ) : null;
 	}
 
 	/**
@@ -234,6 +303,76 @@ class SPFWC_Payment_Logger {
 		global $wpdb;
 
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}spfwc_log WHERE `trans_code` = %s AND `log_type` = %s", $trans_code, 'post' ) );
+	}
+
+	/**
+	 * Clear the temporary data left by the previous versions. This runs only once.
+	 *
+	 * @since 2.0.10
+	 */
+	public static function clear_left_post_log() {
+		global $wpdb;
+
+		if ( get_option( 'spfwc_light_card_log_cleared' ) ) {
+			return;
+		}
+
+		$table = $wpdb->prefix . 'spfwc_log';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) === $table ) {
+			$res = $wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}spfwc_log WHERE `log_type` = %s AND ( `response` LIKE %s OR `timestamp` < %s )",
+					'post',
+					'%' . $wpdb->esc_like( '"sonypayment_card_number"' ) . '%',
+					self::get_post_log_expiry()
+				)
+			);
+			if ( false === $res ) {
+				return;
+			}
+		}
+
+		// The values saved to the orders by the previous versions.
+		foreach ( array( $wpdb->postmeta, $wpdb->prefix . 'wc_orders_meta' ) as $table ) {
+			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) !== $table ) {
+				continue;
+			}
+			$res = $wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$table} WHERE `meta_key` LIKE %s OR `meta_key` LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$wpdb->esc_like( 'wc_sonypayment-light_block_process_payment_transfer_' ) . '%',
+					$wpdb->esc_like( 'wc_sonypayment-light_block_process_payment_retransfer_' ) . '%'
+				)
+			);
+			if ( false === $res ) {
+				return;
+			}
+		}
+
+		update_option( 'spfwc_light_card_log_cleared', '1' );
+	}
+
+	/**
+	 * Clear the log data that is no longer used.
+	 *
+	 * @since 2.0.10
+	 */
+	public function clear_unused_log() {
+		global $wpdb;
+
+		// The customer did not return from the 3D Secure authentication page.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}spfwc_log WHERE `log_type` = %s AND `timestamp` < %s", 'post', self::get_post_log_expiry() ) );
+	}
+
+	/**
+	 * The date and time before which the post log data is no longer used.
+	 *
+	 * @return string
+	 * @since 2.0.10
+	 */
+	private static function get_post_log_expiry() {
+
+		return gmdate( 'Y-m-d H:i:s', strtotime( current_time( 'mysql' ) . ' UTC' ) - DAY_IN_SECONDS );
 	}
 
 	/**
@@ -261,7 +400,7 @@ class SPFWC_Payment_Logger {
 	 * Get notice log data.
 	 *
 	 * @param  string $trans_code Transaction code.
-	 * @return array
+	 * @return array|null Null when the data does not exist.
 	 * @since 1.1.0
 	 */
 	public static function get_notice_log( $trans_code ) {

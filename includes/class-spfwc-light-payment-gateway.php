@@ -177,6 +177,52 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 	}
 
 	/**
+	 * Validate the encryption key.
+	 *
+	 * @param  string $key Field key.
+	 * @param  string $value Posted value.
+	 * @return string
+	 * @since 2.0.10
+	 */
+	public function validate_key_aes_field( $key, $value ) {
+
+		return $this->validate_required_with_3dsecure( $key, $value );
+	}
+
+	/**
+	 * Validate the initialization vector.
+	 *
+	 * @param  string $key Field key.
+	 * @param  string $value Posted value.
+	 * @return string
+	 * @since 2.0.10
+	 */
+	public function validate_key_iv_field( $key, $value ) {
+
+		return $this->validate_required_with_3dsecure( $key, $value );
+	}
+
+	/**
+	 * Validate a field that is required when 3D Secure is used. The saved value is kept if the field is empty.
+	 *
+	 * @param  string $key Field key.
+	 * @param  string $value Posted value.
+	 * @return string
+	 * @since 2.0.10
+	 */
+	private function validate_required_with_3dsecure( $key, $value ) {
+
+		$value     = $this->validate_text_field( $key, $value );
+		$post_data = $this->get_post_data();
+		if ( empty( $value ) && isset( $post_data[ $this->get_field_key( 'three_d_secure' ) ] ) ) {
+			/* translators: %s: Field title. */
+			WC_Admin_Settings::add_error( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), $this->form_fields[ $key ]['title'] ) );
+			$value = $this->get_option( $key );
+		}
+		return $value;
+	}
+
+	/**
 	 * Checks if required items are set.
 	 *
 	 * @return bool
@@ -187,6 +233,9 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 			return false;
 		}
 		if ( empty( $this->token_code ) ) {
+			return false;
+		}
+		if ( $this->three_d_secure && ! SPFWC_SLN_Connection::has_encrypt_keys() ) {
 			return false;
 		}
 		return true;
@@ -727,43 +776,12 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 			$token = ( isset( $_POST['sonypayment_token_code'] ) ) ? trim( wp_unslash( $_POST['sonypayment_token_code'] ) ) : '';
 
-			if ( $this->three_d_secure && isset( $_POST['done3d'] ) ) {
-				// Restore 3D Secure result keys lowercased by the Store API on the block checkout.
-				$keys_3d = array( 'EncodeXId3D', 'MessageVersionNo3D', 'TransactionStatus3D', 'CAVVAlgorithm3D', 'ECI3D', 'CAVV3D', 'SecureResultCode', 'DSTransactionId', 'ThreeDSServerTransactionId' );
-				foreach ( $keys_3d as $key_3d ) {
-					$key_3d_lower = strtolower( $key_3d );
-					if ( ! isset( $_POST[ $key_3d ] ) && isset( $_POST[ $key_3d_lower ] ) ) {
-						$_POST[ $key_3d ] = $_POST[ $key_3d_lower ];
-					}
-				}
+			// The authentication result is saved to the order on returning from 3D Secure authentication.
+			$result_3d = ( $this->three_d_secure && isset( $_POST['done3d'] ) ) ? $this->take_3dsecure_result( $order, $token ) : array();
+
+			if ( ! empty( $result_3d ) ) {
 				$param_list['Token'] = $token;
-				if ( isset( $_POST['EncodeXId3D'] ) ) {
-					$param_list['EncodeXId3D'] = sanitize_text_field( wp_unslash( $_POST['EncodeXId3D'] ) );
-				}
-				if ( isset( $_POST['MessageVersionNo3D'] ) ) {
-					$param_list['MessageVersionNo3D'] = sanitize_text_field( wp_unslash( $_POST['MessageVersionNo3D'] ) );
-				}
-				if ( isset( $_POST['TransactionStatus3D'] ) ) {
-					$param_list['TransactionStatus3D'] = sanitize_text_field( wp_unslash( $_POST['TransactionStatus3D'] ) );
-				}
-				if ( isset( $_POST['CAVVAlgorithm3D'] ) ) {
-					$param_list['CAVVAlgorithm3D'] = sanitize_text_field( wp_unslash( $_POST['CAVVAlgorithm3D'] ) );
-				}
-				if ( isset( $_POST['ECI3D'] ) ) {
-					$param_list['ECI3D'] = sanitize_text_field( wp_unslash( $_POST['ECI3D'] ) );
-				}
-				if ( isset( $_POST['CAVV3D'] ) ) {
-					$param_list['CAVV3D'] = sanitize_text_field( wp_unslash( $_POST['CAVV3D'] ) );
-				}
-				if ( isset( $_POST['SecureResultCode'] ) ) {
-					$param_list['SecureResultCode'] = sanitize_text_field( wp_unslash( $_POST['SecureResultCode'] ) );
-				}
-				if ( isset( $_POST['DSTransactionId'] ) ) {
-					$param_list['DSTransactionId'] = wp_unslash( $_POST['DSTransactionId'] );
-				}
-				if ( isset( $_POST['ThreeDSServerTransactionId'] ) ) {
-					$param_list['ThreeDSServerTransactionId'] = wp_unslash( $_POST['ThreeDSServerTransactionId'] );
-				}
+				$param_list          = array_merge( $param_list, $result_3d );
 			} else {
 				if ( ! empty( $token ) ) {
 					// Refer to token status.
@@ -786,28 +804,32 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 
 				// Redirect to 3D Secure Authentication page.
 				if ( $this->three_d_secure && $order->get_total() > 0 ) {
-					$is_block  = ( isset( $_POST['is_block'] ) && (boolean) $_POST['is_block'] );
-					$post_data = wp_unslash( $_POST );
-					if ( $is_block && ! isset( $post_data['woocommerce_checkout_place_order'] ) ) {
-						$post_data['order_id']                         = $order_id;
-						$post_data['is_block']                         = true;
-						$post_data['woocommerce_checkout_place_order'] = '';
-						$post_data['sonypayment_token_code']           = $token;
-						$paytype                                       = ( isset( $_POST['sonypayment-light_card_paytype'] ) ) ? wp_unslash( $_POST['sonypayment-light_card_paytype'] ) : '01';
-						$post_data['sonypayment-light_card_paytype']   = $paytype;
-						$post_data['_wpnonce']                         = wp_create_nonce( 'woocommerce-process_checkout' );
-					} elseif ( $is_block || wp_doing_ajax() ) {
-						$post_data['order_id']                           = $order_id;
-						$post_data['woocommerce_checkout_place_order']   = '';
-						$post_data['woocommerce-process-checkout-nonce'] = wp_create_nonce( 'woocommerce-process_checkout' );
-						$post_data['_wpnonce']                           = wp_create_nonce( 'woocommerce-process_checkout' );
+					$is_block     = ( isset( $_POST['is_block'] ) && (bool) $_POST['is_block'] );
+					$is_order_pay = ( is_wc_endpoint_url( 'order-pay' ) || ! empty( $_POST['is_order_pay'] ) );
+					$post_data    = wp_unslash( $_POST );
+					if ( $is_block || wp_doing_ajax() || $is_order_pay ) {
+						// The payment is resumed with the order, so keep only the values used for it.
+						$log_keys = array( 'payment_method', 'sonypayment-light_card_paytype', 'sonypayment-light_card_member_option', 'sonypayment-light_save_payment_method' );
+						$log_data = array_intersect_key( $post_data, array_flip( $log_keys ) );
+
+						$log_data['order_id']                         = $order_id;
+						$log_data['is_block']                         = $is_block;
+						$log_data['woocommerce_checkout_place_order'] = '';
+						$log_data['sonypayment_token_code']           = $token;
+						if ( $is_order_pay ) {
+							$log_data['is_order_pay'] = true;
+							$log_data['payer_id']     = get_current_user_id();
+						}
+					} else {
+						$log_data = $post_data;
+						unset( $log_data['order_id'], $log_data['is_block'], $log_data['spfwc_customer_id'], $log_data['spfwc_is_cardmember'] );
 					}
-					// $post_data['id']                         = $order_id;
-					// if ( ! WC()->session->has_session() ) {
-					// WC()->session->set_customer_session_cookie( true );
-					// }
-					// WC()->session->set( 'post3d', $post_data ); // Set the POST data in SESSION.
-					SPFWC_Payment_Logger::add_post_log( $post_data, $param_list['MerchantFree1'] );
+					$log_data['spfwc_auth'] = array(
+						'order_id' => $order_id,
+						'total'    => $order->get_total(),
+						'card'     => $this->get_card_identifier( $token ),
+					);
+					SPFWC_Payment_Logger::add_post_log( $log_data, $param_list['MerchantFree1'] );
 					if ( is_user_logged_in() && $this->cardmember ) {
 						$customer_id = get_current_user_id();
 						$member      = new SPFWC_Card_Member( $customer_id );
@@ -857,9 +879,14 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					ob_end_clean();
 
 					if ( $is_block || wp_doing_ajax() ) {
-						$key = uniqid( mt_rand() );
-						$order->update_meta_data( 'wc_sonypayment-light_block_process_payment_transfer_' . $key, $redirect_form );
-						$order->save();
+						$key = bin2hex( random_bytes( 10 ) );
+						SPFWC_Payment_Logger::add_post_log(
+							array(
+								'order_id' => $order_id,
+								'transfer' => $redirect_form,
+							),
+							$key
+						);
 
 						return array(
 							'result'   => 'success',
@@ -980,8 +1007,8 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 					$localized_message = __( 'Payment processing failed. Please retry.', 'sonypayment-light-for-woocommerce' );
 					throw new SPFWC_Exception( print_r( $response_data, true ), $localized_message );
 				}
-				if ( isset( $_POST['SecureResultCode'] ) ) {
-					$response_data['SecureResultCode'] = wp_unslash( $_POST['SecureResultCode'] );
+				if ( isset( $result_3d['SecureResultCode'] ) ) {
+					$response_data['SecureResultCode'] = $result_3d['SecureResultCode'];
 					$response_data['Agreement']        = '1';
 				}
 				// Keep the number of installments, because the response of the API type does not contain it.
@@ -1017,6 +1044,44 @@ class WC_Gateway_SonyPayment_light extends WC_Payment_Gateway {
 				'redirect' => '',
 			);
 		}
+	}
+
+	/**
+	 * Take out the 3D Secure authentication result saved to the order. The result can be used only once.
+	 *
+	 * @param  WC_Order $order Order object.
+	 * @param  string   $token Token code.
+	 * @return array Empty array when the payment has not been authenticated with the same amount and card.
+	 * @since 2.0.10
+	 */
+	private function take_3dsecure_result( $order, $token ) {
+
+		$saved = $order->get_meta( '_spfwc_3dsecure_result', true );
+		if ( empty( $saved ) || ! is_array( $saved ) ) {
+			return array();
+		}
+		$order->delete_meta_data( '_spfwc_3dsecure_result' );
+		$order->save();
+
+		if ( (float) $saved['total'] !== (float) $order->get_total() || $saved['card'] !== $this->get_card_identifier( $token ) ) {
+			return array();
+		}
+		return $saved['result'];
+	}
+
+	/**
+	 * Identify the card used for the payment.
+	 *
+	 * @param  string $token Token code.
+	 * @return string
+	 * @since 2.0.10
+	 */
+	private function get_card_identifier( $token ) {
+
+		if ( is_user_logged_in() && $this->cardmember && isset( $_POST['sonypayment-light_card_member_option'] ) && 'saved' === wp_unslash( $_POST['sonypayment-light_card_member_option'] ) ) {
+			return 'saved:' . get_current_user_id();
+		}
+		return 'token:' . wp_hash( $token );
 	}
 
 	/**

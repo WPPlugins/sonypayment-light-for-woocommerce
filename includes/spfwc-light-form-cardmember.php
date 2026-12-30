@@ -23,22 +23,22 @@ do_action( 'spfwc_before_edit_cardmember_form' );
 		<?php endif; ?>
 		<p class="form-row form-row-wide">
 			<label for="sonypayment-card-number"><?php esc_html_e( 'Card number', 'sonypayment-light-for-woocommerce' ); ?> <span class="required">*</span></label>
-			<input id="sonypayment-card-number" name="sonypayment_card_number" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
+			<input id="sonypayment-card-number" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
 		</p>
 		<p class="form-row form-row-wide">
 			<label id="sonypayment-card-exp-label" for="sonypayment-card-expmm"><?php esc_html_e( 'Expiry (MM/YY)', 'sonypayment-light-for-woocommerce' ); ?> <span class="required">*</span></label>
-			<input id="sonypayment-card-expmm" name="sonypayment_card_expmm" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="<?php esc_attr_e( 'MM', 'sonypayment-light-for-woocommerce' ); ?>" />&nbsp;/&nbsp;
-			<input id="sonypayment-card-expyy" aria-labelledby="sonypayment-card-exp-label" name="sonypayment_card_expyy" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="<?php esc_attr_e( 'YY', 'sonypayment-light-for-woocommerce' ); ?>" />
+			<input id="sonypayment-card-expmm" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="<?php esc_attr_e( 'MM', 'sonypayment-light-for-woocommerce' ); ?>" />&nbsp;/&nbsp;
+			<input id="sonypayment-card-expyy" aria-labelledby="sonypayment-card-exp-label" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="2" style="width:60px" placeholder="<?php esc_attr_e( 'YY', 'sonypayment-light-for-woocommerce' ); ?>" />
 		</p>
 		<?php if ( ! empty( $settings['seccd'] ) && 'yes' === $settings['seccd'] ) : ?>
 		<p class="form-row form-row-wide">
 			<label for="sonypayment-card-seccd"><?php esc_html_e( 'Card code', 'sonypayment-light-for-woocommerce' ); ?> <span class="required">*</span></label>
-			<input id="sonypayment-card-seccd" name="sonypayment_card_seccd" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="4" style="width:80px" />
+			<input id="sonypayment-card-seccd" class="input-text" inputmode="numeric" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="tel" maxlength="4" style="width:80px" />
 		</p>
 		<?php endif; ?>
 		<p class="form-row form-row-wide">
 			<label for="sonypayment-card-name"><?php esc_html_e( 'Card name', 'sonypayment-light-for-woocommerce' ); ?> <span class="required">*</span></label>
-			<input id="sonypayment-card-name" name="sonypayment_card_name" class="input-text" inputmode="text" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="text" placeholder="TARO&nbsp;YAMADA" />
+			<input id="sonypayment-card-name" class="input-text" inputmode="text" autocomplete="off" autocorrect="no" autocapitalize="no" spellcheck="no" type="text" placeholder="TARO&nbsp;YAMADA" />
 		</p>
 		<div class="clear"></div>
 	</fieldset>

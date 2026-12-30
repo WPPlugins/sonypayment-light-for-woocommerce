@@ -130,13 +130,12 @@ final class SPFWC_Blocks_Support extends AbstractPaymentMethodType {
 			ob_end_clean();
 
 			if ( isset( $_GET['order_id'] ) && isset( $_GET['key'] ) ) {
-				$key              = ( isset( $_GET['key'] ) ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : '';
-				$order_id         = ( isset( $_GET['order_id'] ) ) ? (int) wc_clean( wp_unslash( $_GET['order_id'] ) ) : 0;
-				$order            = wc_get_order( $order_id );
-				$response_data_3d = $order->get_meta( 'wc_sonypayment-light_block_process_payment_retransfer_' . $key, true );
-				if ( $response_data_3d ) {
-					$order->delete_meta_data( 'wc_sonypayment-light_block_process_payment_retransfer_' . $key );
-					$order->save();
+				$key        = ( isset( $_GET['key'] ) ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : '';
+				$order_id   = ( isset( $_GET['order_id'] ) ) ? (int) wc_clean( wp_unslash( $_GET['order_id'] ) ) : 0;
+				$retransfer = SPFWC_Payment_Logger::get_post_log( $key );
+				if ( ! empty( $retransfer['retransfer'] ) && ! empty( $retransfer['order_id'] ) && absint( $retransfer['order_id'] ) === $order_id ) {
+					$response_data_3d = $retransfer['retransfer'];
+					SPFWC_Payment_Logger::clear_post_log( $key );
 				} else {
 					wp_safe_redirect( wc_get_checkout_url() );
 				}

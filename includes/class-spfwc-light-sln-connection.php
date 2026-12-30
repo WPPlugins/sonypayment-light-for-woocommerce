@@ -37,8 +37,6 @@ class SPFWC_SLN_Connection {
 	const TEST_REDIRECT_URL_CVS  = 'https://link.kessai.info/JLPCT/JLPcon';
 
 	const CIPHER_METHOD = 'aes-128-cbc';
-	const KEY_AES       = '7Nvpiw5gdB5Z73Pe';
-	const KEY_IV        = '4SMIwMoxm7VVhTEC';
 
 	/**
 	 * Test mode.
@@ -318,16 +316,32 @@ class SPFWC_SLN_Connection {
 	}
 
 	/**
+	 * Whether the encryption key and the initialization vector are set.
+	 *
+	 * @return bool
+	 * @since 2.0.10
+	 */
+	public static function has_encrypt_keys() {
+
+		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
+		return ( ! empty( $settings['key_aes'] ) && ! empty( $settings['key_iv'] ) );
+	}
+
+	/**
 	 * Encrypt value.
 	 *
 	 * @param  array $data Encrypt value.
-	 * @return string
+	 * @return string|false False when the encryption key is not set.
 	 */
 	public static function get_encrypt_value( $data ) {
 
+		if ( ! self::has_encrypt_keys() ) {
+			return false;
+		}
+
 		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
-		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
-		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
+		$key_aes       = $settings['key_aes'];
+		$key_iv        = $settings['key_iv'];
 		$data_query    = http_build_query( $data );
 		$encrypt_value = openssl_encrypt( $data_query, self::CIPHER_METHOD, $key_aes, false, $key_iv );
 		return $encrypt_value;
@@ -337,13 +351,17 @@ class SPFWC_SLN_Connection {
 	 * Decrypt value.
 	 *
 	 * @param  string $data Encrypt value.
-	 * @return array
+	 * @return array|false False when the encryption key is not set.
 	 */
 	public static function get_decrypt_value( $data ) {
 
+		if ( ! self::has_encrypt_keys() ) {
+			return false;
+		}
+
 		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
-		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
-		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
+		$key_aes       = $settings['key_aes'];
+		$key_iv        = $settings['key_iv'];
 		$decrypt_value = openssl_decrypt( $data, self::CIPHER_METHOD, $key_aes, false, $key_iv );
 		return $decrypt_value;
 	}
@@ -352,13 +370,17 @@ class SPFWC_SLN_Connection {
 	 * Encrypt value. ( For 3D Secure )
 	 *
 	 * @param  array $data Encrypt value.
-	 * @return string
+	 * @return string|false False when the encryption key is not set.
 	 */
 	public static function get_encrypt_value_3dsecure( $data ) {
 
+		if ( ! self::has_encrypt_keys() ) {
+			return false;
+		}
+
 		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
-		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
-		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
+		$key_aes       = $settings['key_aes'];
+		$key_iv        = $settings['key_iv'];
 		$data_query    = http_build_query( $data );
 		$encrypt_value = openssl_encrypt( $data_query, self::CIPHER_METHOD, $key_aes, OPENSSL_RAW_DATA, $key_iv );
 		$encrypt_value = base64_encode( $encrypt_value );
@@ -369,13 +391,17 @@ class SPFWC_SLN_Connection {
 	 * Decrypt value. ( For 3D Secure )
 	 *
 	 * @param  string $data Encrypt value.
-	 * @return array
+	 * @return array|false False when the encryption key is not set.
 	 */
 	public static function get_decrypt_value_3dsecure( $data ) {
 
+		if ( ! self::has_encrypt_keys() ) {
+			return false;
+		}
+
 		$settings      = get_option( 'woocommerce_sonypayment-light_settings', array() );
-		$key_aes       = ( ! empty( $settings['key_aes'] ) ) ? $settings['key_aes'] : self::KEY_AES;
-		$key_iv        = ( ! empty( $settings['key_iv'] ) ) ? $settings['key_iv'] : self::KEY_IV;
+		$key_aes       = $settings['key_aes'];
+		$key_iv        = $settings['key_iv'];
 		$data          = base64_decode( $data );
 		$decrypt_value = openssl_decrypt( $data, self::CIPHER_METHOD, $key_aes, OPENSSL_RAW_DATA, $key_iv );
 		return $decrypt_value;

@@ -43,6 +43,9 @@ class SPFWC_Logger {
 			return;
 		}
 
+		// Mask the passwords in the output of print_r().
+		$message = preg_replace( '/^(\s*\[(?:MerchantPass|KaiinPass|ProcessPass)\] => ).+$/m', '$1***', $message );
+
 		if ( version_compare( WC_VERSION, '3.0', '<' ) ) {
 			if ( empty( self::$logger ) ) {
 				self::$logger = new WC_Logger();

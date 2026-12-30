@@ -131,6 +131,8 @@ class Woo_SonyPayment_light {
 		require_once SPFWC_LIGHT_PLUGIN_DIR . '/includes/class-spfwc-light-myaccount.php';
 		require_once SPFWC_LIGHT_PLUGIN_DIR . '/includes/class-spfwc-light-exception.php';
 
+		SPFWC_Payment_Logger::clear_left_post_log();
+
 		add_filter( 'woocommerce_payment_gateways', array( $this, 'add_gateways' ) );
 		add_filter( 'plugin_action_links_' . SPFWC_LIGHT_PLUGIN_BASENAME, array( $this, 'plugin_action_links' ) );
 		if ( version_compare( WC_VERSION, '3.4', '<' ) ) {

@@ -146,52 +146,41 @@ class SPFWC_MyAccount {
 
 		if ( is_user_logged_in() && 'yes' === $settings['cardmember'] ) {
 
+			if ( empty( $_POST['action'] ) || 'save_cardmember' !== wp_unslash( $_POST['action'] ) || empty( $_POST['_wpnonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['_wpnonce'] ), 'spfwc_edit_cardmember' ) ) {
+				return;
+			}
+
 			if ( isset( $_POST['done3d_myaccount'] ) ) {
 				if ( isset( $_POST['SecureResultCode'] ) && isset( $_POST['ResponseCd'] ) && 'OK' === $_POST['ResponseCd'] ) {
-					$member = new SPFWC_Card_Member( $customer_id );
-					// Search of card member.
-					$response_member = $member->search_card_member();
-					if ( 'OK' === $response_member['ResponseCd'] ) {
-						if ( isset( $_POST['spfwc_is_cardmember'] ) && '0' === $_POST['spfwc_is_cardmember'] ) {
-							wc_add_notice( __( 'Card member saved successfully.', 'sonypayment-light-for-woocommerce' ) );
-						} else {
-							wc_add_notice( __( 'Card member updated successfully.', 'sonypayment-light-for-woocommerce' ) );
+					$member    = new SPFWC_Card_Member( $customer_id );
+					$is_member = $member->is_card_member();
+					if ( $is_member ) {
+						// Search of card member.
+						$response_member = $member->search_card_member();
+						// Delete the member ID only when it does not exist in e-SCOTT. Keep it on other errors such as a communication failure.
+						if ( 'K71' === $response_member['ResponseCd'] ) {
+							delete_user_meta( $customer_id, '_spfwc_member_id' );
+							delete_user_meta( $customer_id, '_spfwc_member_pass' );
+							$is_member = false;
 						}
-					} else {
-						delete_user_meta( $customer_id, '_spfwc_member_id' );
-						delete_user_meta( $customer_id, '_spfwc_member_pass' );
 					}
-				} else {
-					delete_user_meta( $customer_id, '_spfwc_member_id' );
-					delete_user_meta( $customer_id, '_spfwc_member_pass' );
+					if ( ! $is_member ) {
+						wc_add_notice( __( 'Update processing failed. Please retry.', 'sonypayment-light-for-woocommerce' ), 'error' );
+					} elseif ( isset( $_POST['spfwc_is_cardmember'] ) && '0' === $_POST['spfwc_is_cardmember'] ) {
+						wc_add_notice( __( 'Card member saved successfully.', 'sonypayment-light-for-woocommerce' ) );
+					} else {
+						wc_add_notice( __( 'Card member updated successfully.', 'sonypayment-light-for-woocommerce' ) );
+					}
 				}
 				wp_safe_redirect( wc_get_endpoint_url( 'edit-cardmember', '', wc_get_page_permalink( 'myaccount' ) ) );
 				exit;
 
 			} else {
 
-				if ( empty( $_POST['action'] ) || 'save_cardmember' !== wp_unslash( $_POST['action'] ) || empty( $_POST['_wpnonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['_wpnonce'] ), 'spfwc_edit_cardmember' ) ) {
-					return;
-				}
-
 				wc_nocache_headers();
 
-				if ( empty( $_POST['sonypayment_card_number'] ) ) {
-					wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Card number', 'sonypayment-light-for-woocommerce' ) ), 'error' );
-				}
-
-				if ( empty( $_POST['sonypayment_card_expmm'] ) || empty( $_POST['sonypayment_card_expyy'] ) ) {
-					wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Expiry (MM/YY)', 'sonypayment-light-for-woocommerce' ) ), 'error' );
-				}
-
-				if ( isset( $settings['seccd'] ) && 'yes' === $settings['seccd'] ) {
-					if ( empty( $_POST['sonypayment_card_seccd'] ) ) {
-						wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Card code', 'sonypayment-light-for-woocommerce' ) ), 'error' );
-					}
-				}
-
-				if ( empty( $_POST['sonypayment_card_name'] ) ) {
-					wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Card name', 'sonypayment-light-for-woocommerce' ) ), 'error' );
+				if ( empty( $_POST['sonypayment_token_code'] ) ) {
+					wc_add_notice( __( 'Your credit card information is incorrect.', 'sonypayment-light-for-woocommerce' ), 'error' );
 				}
 
 				if ( 0 === wc_notice_count( 'error' ) ) {
@@ -205,6 +194,10 @@ class SPFWC_MyAccount {
 						$param_list['MerchantFree1'] = filter_input( INPUT_POST, 'transaction_code' );
 					}
 					try {
+						if ( ! SPFWC_SLN_Connection::has_encrypt_keys() ) {
+							throw new SPFWC_Exception( 'The encryption key is not set.', __( 'Update processing failed. Please retry.', 'sonypayment-light-for-woocommerce' ) );
+						}
+
 						$token = ( isset( $_POST['sonypayment_token_code'] ) ) ? trim( wp_unslash( $_POST['sonypayment_token_code'] ) ) : '';
 						if ( ! empty( $token ) ) {
 							// Refer to token status.
@@ -228,16 +221,31 @@ class SPFWC_MyAccount {
 						}
 
 						$post_data = wp_unslash( $_POST );
-						$customer  = get_user_by( 'id', absint( $customer_id ) );
-						$member    = new SPFWC_Card_Member( $customer_id );
-						if ( $member->is_card_member() ) {
-							$post_data['spfwc_is_cardmember'] = '1';
+						// Keep only the values used after returning from 3D Secure authentication.
+						$log_data = array(
+							'action'            => $post_data['action'],
+							'_wpnonce'          => $post_data['_wpnonce'],
+							'spfwc_customer_id' => $customer_id,
+						);
+						$customer = get_user_by( 'id', absint( $customer_id ) );
+						$member   = new SPFWC_Card_Member( $customer_id );
+
+						$is_card_member = $member->is_card_member();
+						if ( $is_card_member ) {
+							// Register again when the member ID does not exist in e-SCOTT, because the previous registration was not completed.
+							$response_member = $member->search_card_member();
+							if ( 'K71' === $response_member['ResponseCd'] ) {
+								$is_card_member = false;
+							}
+						}
+						if ( $is_card_member ) {
+							$log_data['spfwc_is_cardmember'] = '1';
 							// Update card member.
 							$param_list['OperateId'] = '4MemChg';
 							$param_list['KaiinId']   = $member->get_member_id();
 							$param_list['KaiinPass'] = $member->get_member_pass();
 						} else {
-							$post_data['spfwc_is_cardmember'] = '0';
+							$log_data['spfwc_is_cardmember'] = '0';
 							// Register card member.
 							$member_id               = $member->make_member_id( $customer_id );
 							$member_pass             = $member->make_member_pass();
@@ -246,8 +254,9 @@ class SPFWC_MyAccount {
 							$param_list['KaiinPass'] = $member_pass;
 							$member->set_member_id( $member_id );
 							$member->set_member_pass( $member_pass );
+							$log_data['spfwc_member_id'] = $member_id;
 						}
-						SPFWC_Payment_Logger::add_post_log( $post_data, $param_list['MerchantFree1'] );
+						SPFWC_Payment_Logger::add_post_log( $log_data, $param_list['MerchantFree1'] );
 
 						// Redirect to 3D Secure Authentication page.
 						$param_list['ProcNo']          = spfwc_get_transaction_code( 7 );
@@ -318,22 +327,8 @@ class SPFWC_MyAccount {
 
 		$settings = get_option( 'woocommerce_sonypayment-light_settings', array() );
 
-		if ( empty( $_POST['sonypayment_card_number'] ) ) {
-			wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Card number', 'sonypayment-light-for-woocommerce' ) ), 'error' );
-		}
-
-		if ( empty( $_POST['sonypayment_card_expmm'] ) || empty( $_POST['sonypayment_card_expyy'] ) ) {
-			wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Expiry (MM/YY)', 'sonypayment-light-for-woocommerce' ) ), 'error' );
-		}
-
-		if ( isset( $settings['seccd'] ) && 'yes' === $settings['seccd'] ) {
-			if ( empty( $_POST['sonypayment_card_seccd'] ) ) {
-				wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Card code', 'sonypayment-light-for-woocommerce' ) ), 'error' );
-			}
-		}
-
-		if ( empty( $_POST['sonypayment_card_name'] ) ) {
-			wc_add_notice( sprintf( __( '%s is a required field.', 'sonypayment-light-for-woocommerce' ), __( 'Card name', 'sonypayment-light-for-woocommerce' ) ), 'error' );
+		if ( empty( $_POST['sonypayment_token_code'] ) ) {
+			wc_add_notice( __( 'Your credit card information is incorrect.', 'sonypayment-light-for-woocommerce' ), 'error' );
 		}
 
 		if ( 0 === wc_notice_count( 'error' ) ) {

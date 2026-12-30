@@ -73,9 +73,9 @@ class SPFWC_Payment_Request {
 		check_ajax_referer( 'spfwc-get_card_member', 'security' );
 
 		$data        = array();
-		$customer_id = absint( wp_unslash( $_POST['customer_id'] ) );
+		$customer_id = get_current_user_id();
 		$member      = new SPFWC_card_member( $customer_id );
-		if ( $member->is_card_member() ) {
+		if ( 0 < $customer_id && $member->is_card_member() ) {
 			$response_member = $member->search_card_member();
 			if ( 'OK' === $response_member['ResponseCd'] ) {
 				$data['cardlast4']  = substr( $response_member['CardNo'], -4 );
